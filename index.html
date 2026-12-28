@@ -270,10 +270,59 @@ footer,.dim{color:var(--muted)}
 .credits-dialog .credits-copyright{font-size:12px;color:var(--muted);margin:12px 0}
 @media(max-width:520px){.credits-grid{grid-template-columns:1fr;gap:7px}.credits-dialog{padding:18px}.credit-card{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){.switch-track,.switch-track::after{transition:none}}
+/* 智慧航線推薦 */
+.function-tabs{display:flex;gap:8px;padding:4px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.function-tab{flex:1;min-width:0;padding:10px 12px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font-weight:650}
+.function-tab.active{background:var(--active-soft);border-color:var(--border-strong);color:var(--active-text)}
+.function-tab:hover{color:var(--text)}
+.function-tab.active:hover{color:var(--active-text)}
+#recommendPanel[hidden],#functionTabs[hidden],.hero-meta[hidden],.sectors-panel[hidden],.results-panel[hidden]{display:none}
+#recommendPanel{display:flex;flex-direction:column;gap:18px;min-width:0}
+.rec-fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.rec-field{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:13px;min-width:0}
+.rec-field input,.rec-field select{width:100%;min-width:0}
+.rec-section-label{font-size:13px;color:var(--muted);font-weight:650;margin:18px 0 8px}
+.rec-map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rec-map-option{display:flex;align-items:center;gap:8px;min-width:0;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.rec-map-option input{accent-color:var(--cyan);flex:none;margin:0;width:16px;height:16px}
+.rec-map-option span{min-width:0;overflow-wrap:anywhere}
+.rec-map-option small{display:block;color:var(--muted);font-size:11px}
+.rec-map-option:has(input:checked){border-color:#477b80}
+.rec-point-settings{margin-top:12px;border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:var(--surface)}
+.rec-point-settings summary{cursor:pointer;color:var(--muted);font-size:13px}
+.rec-point-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+.rec-point-toolbar select{flex:1;min-width:130px}
+.rec-point-toolbar button{padding:7px 10px}
+.rec-point-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:5px}
+.rec-point-grid button{padding:6px 3px;border:1px solid var(--line);background:var(--panel);border-radius:5px;color:var(--muted);font-size:13px}
+.rec-point-grid button.active{background:var(--surface);border-color:#477b80;color:var(--cyan)}
+.rec-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.rec-action{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+.rec-action .primary{min-width:180px}
+.rec-progress{color:var(--muted);font-size:13px;margin:0;flex:1}
+.rec-caption{color:var(--muted);font-size:12px;line-height:1.65;margin:10px 0 0}
+.rec-results{display:grid;gap:8px}
+.rec-result{border:1px solid var(--line);border-radius:7px;background:var(--surface);overflow:hidden}
+.rec-result-top{display:grid;grid-template-columns:minmax(112px,.75fr) minmax(124px,1.4fr) minmax(110px,.95fr) minmax(96px,.75fr) minmax(105px,1fr) auto;align-items:center;gap:12px;padding:12px}
+.rec-result-top>div{min-width:0}
+.rec-result-top small{display:block;color:var(--muted);font-size:11px;margin-bottom:2px}
+.rec-result-top strong{display:block;font-size:15px;overflow-wrap:anywhere}
+.rec-result-top .rec-value{color:var(--cyan);font-size:18px;font-variant-numeric:tabular-nums}
+.rec-result-top .build-apply,#buildAppliedNote .build-apply{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--cyan);border-radius:6px;padding:7px 10px;font-size:13px}.rec-result-top .build-apply:hover,#buildAppliedNote .build-apply:hover{background:var(--surface);color:var(--text);border-color:var(--cyan)}
+.rec-route-details{padding:0 12px 10px;color:var(--muted)}
+.rec-route-details summary{font-size:12px;cursor:pointer}
+.rec-detail-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1.5fr) minmax(76px,.75fr) minmax(0,1.15fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.rec-detail-row:first-of-type{margin-top:8px}
+.rec-detail-row .rec-detail-value{text-align:right;font-variant-numeric:tabular-nums;color:var(--text)}
+.rec-detail-row .rec-detail-warning{font-size:12px;color:var(--amber)}
+.rec-detail-row .rec-detail-ok{font-size:12px;color:var(--cyan)}
+@media(max-width:1100px){.rec-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.rec-result-top{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.rec-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rec-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.rec-options{grid-template-columns:1fr}.rec-action .primary{width:100%}.rec-progress{flex-basis:100%}.rec-result-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rec-detail-row{grid-template-columns:repeat(2,minmax(0,1fr))}.rec-detail-row .rec-detail-value{text-align:left}.function-tab{padding:8px 3px;font-size:13px}}
+
 </style></head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-mark" aria-hidden="true"><i></i><b>✦</b></div><div><h1>FF14 航行探索情報站</h1><p>繁中服・7.3 航行探索資料庫</p></div></div></header>
-<section id="analyticsNotice" class="analytics-notice" aria-label="選用使用統計" hidden><span><strong>使用統計（選用）</strong>同意後，透過 Google Analytics 記錄航點、配裝與查價操作，協助改善工具。可隨時由頁尾設定關閉。</span><div class="analytics-actions"><button id="analyticsReject" class="outline">略過</button><button id="analyticsAccept" class="primary">同意統計</button></div></section>
+<section id="analyticsNotice" class="analytics-notice" aria-label="選用使用統計" hidden><span><strong>使用統計（選用）</strong>同意後，透過 Google Analytics 記錄航點、配裝、航線推薦與查價操作，協助改善工具。可隨時由頁尾設定關閉。</span><div class="analytics-actions"><button id="analyticsReject" class="outline">略過</button><button id="analyticsAccept" class="primary">同意統計</button></div></section>
 <main class="shell">
 <aside class="sidebar">
 <div class="sidebar-heading">航行類型</div><div class="mode-tabs"><button class="mode active" data-mode="sub"><span>◈</span> 潛水艇</button><button class="mode" data-mode="air"><span>✧</span> 飛空艇</button></div>
@@ -283,14 +332,42 @@ footer,.dim{color:var(--muted)}
 </aside>
 <section class="workspace">
 <div class="hero"><div><div class="eyebrow" id="breadcrumb">潛水艇 / 航區 01</div><h2 id="mapname">第一張海圖</h2><p id="mapenglish"></p></div><div class="hero-meta"><div><span>探索點</span><strong id="sectorcount">—</strong></div><div><span>需求等級</span><strong id="rankrange">—</strong></div></div></div>
+<div id="functionTabs" class="function-tabs" aria-label="工作區功能"><button type="button" id="exploreTab" class="function-tab active" aria-pressed="true">探索情報與試算</button><button type="button" id="recommendTab" class="function-tab" aria-pressed="false">智慧航線推薦</button></div>
 <section class="panel sectors-panel"><div class="panel-head"><div><h3>探索點</h3><p id="sectorHint">選擇探索點、查看全圖物品或試算航線</p></div><div class="sector-actions"><button id="routeToggle" class="outline" aria-pressed="false">航點試算</button><button id="allsectors" class="outline" aria-pressed="false">全圖掉落</button></div></div><div id="sectorGrid" class="sector-grid"></div><div id="selectedInfo" class="selected-info"></div><div id="routeControls" class="route-controls" hidden><div class="route-top"><div><h4>航線試算 <span id="routeCount" class="small"></span></h4><p>勾選同一航區的航點，依最少航行距離自動排序。</p></div><div class="route-entry"><label for="routeSpeed">巡航速度</label><input id="routeSpeed" type="number" min="1" max="9999" step="1" inputmode="numeric" aria-label="巡航速度"><button id="clearRoute" class="outline">清除航點</button></div></div><div id="routeOutput" aria-live="polite"></div><details id="buildDetails" class="build-details"><summary><span><strong>最優配裝試算</strong><small>依所選航點反推合法零件組合</small></span><span class="summary-arrow" aria-hidden="true">›</span></summary><div class="build-body"><div class="build-controls" id="buildMain"><label class="build-field" for="buildRank"><span id="buildRankLabel">潛水艇等級</span><input id="buildRank" type="number" min="1" max="135" step="1" inputmode="numeric" value="135"></label><label class="build-field goal-field" for="buildGoal">配裝目標<select id="buildGoal"><option value="rare">稀有物優先</option><option value="normal">一般回收</option><option value="optimal">最佳回收</option><option value="tier2">T2 掉落優先</option><option value="speed">航速優先</option><option value="custom">自訂門檻</option></select></label><label class="build-field" id="buildPartsField" for="buildParts">零件類型<select id="buildParts"><option value="all">不限（含混搭）</option><option value="modified">只用改型</option><option value="normal">只用一般型</option></select></label><label class="build-field" for="buildDeadline">返航目標<select id="buildDeadline"><option value="0">不限時間</option><option value="24">24 小時內</option><option value="36">36 小時內</option><option value="48">48 小時內</option></select></label><label class="build-field" for="buildSort">優先排序<select id="buildSort"><option value="speed">最快返航</option><option value="retrieval">最高回收</option><option value="fewmods">最少改型</option></select></label></div><div class="build-controls" id="buildCustom" hidden><label class="build-field" for="buildSur">探索需求<select id="buildSur"><option value="t3">T3</option><option value="t2">T2</option><option value="none">不限</option></select></label><label class="build-field" for="buildRet">回收需求<select id="buildRet"><option value="none">不限</option><option value="normal">一般回收</option><option value="opt">最佳回收</option></select></label><label class="build-field" for="buildFavor">運氣需求<select id="buildFavor"><option value="favor">達門檻</option><option value="none">不限</option></select></label></div><div class="build-controls air-custom" id="airBuildCustom" hidden><label class="build-field" for="airBuildSur">最低探索<input id="airBuildSur" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></label><label class="build-field" for="airBuildRet">最低回收<input id="airBuildRet" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></label><label class="build-field" for="airBuildFavor">最低運氣<input id="airBuildFavor" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></label></div><div id="buildOutput" aria-live="polite"></div><p id="buildAppliedNote" class="build-applied-note" aria-live="polite"></p></div></details></div></section>
 <section class="panel results-panel"><div class="panel-head results-title"><div><h3 id="resultsTitle">掉落物品與市場行情</h3><p id="resultsSub"></p></div><div class="status-wrap"><div id="status" class="status" role="status">準備查價</div><span id="lastQuery">尚未查詢</span></div></div>
 <div class="filters"><label class="search"><span>⌕</span><input type="search" id="search" placeholder="搜尋物品名稱／ID" aria-label="搜尋物品"></label><select id="kind" aria-label="交易狀態"><option value="all">全部物品</option><option value="market">可交易</option><option value="npc">NPC 變現</option><option value="untradable">不可交易</option></select><select id="sort" aria-label="排序方式"><option value="min" selected>最低價：高到低</option><option value="min:asc">最低價：低到高</option><option value="avg">平均成交價：高到低</option><option value="avg:asc">平均成交價：低到高</option><option value="vol">日均成交量：高到低</option><option value="vol:asc">日均成交量：低到高</option><option value="name">物品名稱</option></select><button id="refresh" class="primary">更新行情</button></div>
 <div class="table-wrap"><table class="market-table"><colgroup><col class="col-item"><col class="col-points"><col class="col-price"><col class="col-average"><col class="col-volume"><col class="col-world"></colgroup><thead><tr><th>物品</th><th>掉落點</th><th class="number">最低掛單單價</th><th class="number">平均成交價<br><small>近 4 天</small></th><th class="number">日均成交量<br><small>近 4 天</small></th><th>最低價伺服器</th></tr></thead><tbody id="loot"></tbody></table></div><div class="table-foot"><span id="rowcount"></span><div class="pagination"><button id="prev" class="outline">上一頁</button><span id="pageLabel">1 / 1</span><button id="next" class="outline">下一頁</button><select id="pageSize" aria-label="每頁筆數"><option value="50">50 筆</option><option value="100">100 筆</option><option value="200">200 筆</option></select></div></div></section>
+<div id="recommendPanel" hidden>
+<section class="panel">
+<div class="panel-head"><div><h3>機體數值</h3><p>輸入實際機體性能，依可取得的高價物品推薦航線。</p></div></div>
+<div class="rec-fields">
+<label class="rec-field">潛水艇等級<input id="recRank" type="number" min="1" max="135" step="1" inputmode="numeric"></label>
+<label class="rec-field">探索性能<input id="recSur" type="number" min="0" max="999" step="1" inputmode="numeric"></label>
+<label class="rec-field">回收性能<input id="recRet" type="number" min="0" max="999" step="1" inputmode="numeric"></label>
+<label class="rec-field">航行速度<input id="recSpeed" type="number" min="1" max="9999" step="1" inputmode="numeric"></label>
+<label class="rec-field">航行距離<input id="recRange" type="number" min="1" max="9999" step="1" inputmode="numeric"></label>
+<label class="rec-field">運氣<input id="recFavor" type="number" min="0" max="999" step="1" inputmode="numeric"></label>
+</div>
+<p class="rec-caption" id="recPresetNote">首次預填 R135 的 4254 全改範例，請依遊戲內實際數值調整。</p>
+<div class="rec-section-label">可探索航區</div>
+<div id="recMaps" class="rec-map-grid"></div>
+<details class="rec-point-settings"><summary>限制已解鎖航點（預設勾選全圖）</summary><div class="rec-point-toolbar"><select id="recPointMap" aria-label="選擇航區"></select><button type="button" id="recPointsAll" class="outline">全選</button><button type="button" id="recPointsNone" class="outline">清除</button></div><div id="recPoints" class="rec-point-grid"></div><p class="rec-caption">排除尚未解鎖或不想前往的航點；只會試算已勾選的航點。</p></details>
+<div class="rec-options">
+<label class="rec-field">價格依據<select id="recPrice"><option value="min">最低掛單單價</option><option value="avg">平均成交價（近 4 天）</option></select></label>
+<label class="rec-field">返航限制<select id="recDeadline"><option value="0">不限時間</option><option value="24">24 小時內</option><option value="36">36 小時內</option><option value="48">48 小時內</option><option value="60">60 小時內</option><option value="72">72 小時內</option></select></label>
+</div>
+<div class="rec-action"><button type="button" id="recRun" class="primary">取得行情並試算航線</button><p id="recProgress" class="rec-progress" role="status">尚未試算</p></div>
+</section>
+<section class="panel">
+<div class="panel-head"><div><h3>推薦航線</h3><p>潛在物品價值由高到低 · 最多 20 條</p></div><span id="recScope" class="small"></span></div>
+<p id="recResultNote" class="rec-caption">每個航點只計入符合探索門檻、具有行情或 NPC 收購價的最高單價物品各一件；不是預期收益，也不保證能取得。未標階級的物品暫按一般掉落計算；回收及運氣只標示門檻，不折算成機率。返航限制以最短航距的順序為準。</p>
+<div class="rec-results" id="recResults" aria-live="polite"><div class="callout">輸入機體數值後開始試算。</div></div>
+</section>
+</div>
 <footer><div><strong>行情說明</strong><p>市場行情由 Universalis 提供，價格為單件未稅，近 4 天成交統計依 NQ／HQ 成交量加權。沒有資料顯示「—」，不視為零。八種沉船飾品的最低掛單單價欄以「(NPC)」標示 NPC 收購價，非市場掛單價。</p><p>本站為非官方玩家工具。掉落物與門檻為社群資料整理，稀有品不保證取得。T2／T3 標示為該品在對應探索點的掉落階級，依社群紀錄整理；同時具有兩種階級會並列。</p><div class="footer-links"><button id="analyticsSettings" class="analytics-link">使用統計設定</button><button id="creditsSettings" class="analytics-link">致謝</button><a class="analytics-link" href="https://www.threads.com/@silverflag8624" target="_blank" rel="noopener noreferrer">聯絡作者：貓蟲</a></div></div><span>© SQUARE ENIX</span></footer>
 </section>
 </main>
-<dialog id="helpDialog" aria-labelledby="analyticsHeading" class="analytics-dialog"><div class="dialog-top"><h2 id="analyticsHeading">使用統計</h2><button type="button" id="closeHelp" class="dialog-close" aria-label="關閉使用統計" title="關閉"><span aria-hidden="true">×</span></button></div><p>經同意後，本站使用 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW" target="_blank" rel="noopener">Google Analytics 4</a> 記錄頁面瀏覽、航點組合、航速、配裝條件、行情與物品點擊等功能操作。Google Analytics 可能使用 Cookie 或瀏覽器識別資訊；不傳送搜尋原文、角色名稱或本機檔案路徑。不影響查價與試算功能，可隨時停用。</p><div class="analytics-control"><p id="analyticsStatus">目前關閉</p><button id="analyticsToggle" class="analytics-switch" type="button" role="switch" aria-label="使用統計" aria-checked="false"><span class="switch-track" aria-hidden="true"></span><span id="analyticsToggleLabel">關閉</span></button></div></dialog>
+<dialog id="helpDialog" aria-labelledby="analyticsHeading" class="analytics-dialog"><div class="dialog-top"><h2 id="analyticsHeading">使用統計</h2><button type="button" id="closeHelp" class="dialog-close" aria-label="關閉使用統計" title="關閉"><span aria-hidden="true">×</span></button></div><p>經同意後，本站使用 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW" target="_blank" rel="noopener">Google Analytics 4</a> 記錄頁面瀏覽、航點組合、航速、配裝條件、航線推薦、行情與物品點擊等功能操作。Google Analytics 可能使用 Cookie 或瀏覽器識別資訊；不傳送搜尋原文、角色名稱或本機檔案路徑。不影響查價與試算功能，可隨時停用。</p><div class="analytics-control"><p id="analyticsStatus">目前關閉</p><button id="analyticsToggle" class="analytics-switch" type="button" role="switch" aria-label="使用統計" aria-checked="false"><span class="switch-track" aria-hidden="true"></span><span id="analyticsToggleLabel">關閉</span></button></div></dialog>
 <dialog id="creditsDialog" aria-labelledby="creditsHeading" class="credits-dialog">
 <div class="dialog-top"><h2 id="creditsHeading">致謝</h2><button type="button" id="closeCredits" class="dialog-close" aria-label="關閉致謝" title="關閉"><span aria-hidden="true">×</span></button></div>
 <div class="credits-grid">
@@ -13503,7 +13580,7 @@ let db, prices=new Map(), cache=new Map(), requestToken=0, loading=false, active
 // GA4：只由已同意的玩家操作觸發；不在 render/refresh/設定還原中送出自訂事件。
 const ANALYTICS_ID='G-H7J35S65KZ',ANALYTICS_PREF='voyage-analytics-consent-v1';
 const ANALYTICS_DISABLE='ga-disable-'+ANALYTICS_ID;
-const analytics={enabled:false,initialized:false,pageSent:false,pending:new Map()};
+const analytics={enabled:false,initialized:false,pageSent:false,pending:new Map(),consentEpoch:0};
 window[ANALYTICS_DISABLE]=true;
 function analyticsSource(){
  return location.protocol==='file:'?'local_file':(['localhost','127.0.0.1','[::1]'].includes(location.hostname)?'local_server':'web');
@@ -13513,6 +13590,7 @@ function analyticsPage(){
  return analyticsSource()==='local_file'?'https://ff14-voyage.invalid/local/':location.origin+location.pathname;
 }
 function analyticsContext(){
+ if(workspaceView==='recommend')return recommendationAnalyticsContext();
  const routes=settings.route?map()?.sectors.filter(s=>settings.routeCodes.includes(s.code)).map(s=>s.code)||[]:[];
  return {vessel_type:settings.mode==='air'?'airship':'submarine',map_id:settings.map,
   view_mode:settings.route?'route':settings.sector==='all'?'all':'sector',
@@ -13543,6 +13621,7 @@ function renderAnalyticsChoice(){
  $('analyticsToggleLabel').textContent=analytics.enabled?'開啟':'關閉';
 }
 function setAnalyticsConsent(enabled,remember=true){
+ if(analytics.enabled!==enabled)analytics.consentEpoch++;
  if(!enabled){analytics.enabled=false;window[ANALYTICS_DISABLE]=true;for(const key of analytics.pending.keys())cancelAnalytics(key)}
  else{
   analytics.enabled=true;window[ANALYTICS_DISABLE]=false;
@@ -13741,7 +13820,12 @@ function renderBuild(){
  const ss=selectedSectors(),route=bestRoute(map(),ss),box=$('buildOutput');
  $('buildCustom').hidden=air||buildState.goal!=='custom';
  $('airBuildCustom').hidden=!air||buildState.goal!=='airCustom';
- $('buildAppliedNote').textContent=buildState.applied?'已帶入 '+buildState.applied.code+' 的巡航速度 '+buildState.applied.speed+'，航線時間已更新。':'';
+ const appliedNote=$('buildAppliedNote');
+ appliedNote.textContent=buildState.applied?'已帶入 '+buildState.applied.code+' 的巡航速度 '+buildState.applied.speed+'，航線時間已更新。':'';
+ if(!air&&buildState.applied){
+  const selected=buildResults.find(r=>r.id===buildState.applied.id);
+  if(selected){const btn=document.createElement('button');btn.type='button';btn.className='build-apply';btn.style.marginLeft='8px';btn.textContent='帶入航線推薦';btn.onclick=()=>useBuildInRecommendation(selected,Number(buildState.rank));appliedNote.append(btn)}
+ }
  if(!route){buildResults=[];box.innerHTML='<div class="callout">先選擇 1–5 個'+vessel+'航點，再搜尋配裝。</div>';return}
  const rank=Number(buildState.rank),deadline=Number(buildState.deadline),rankData=(air?db.airshipRanks:db.submarineRanks)[rank];
  if(!String(buildState.rank).trim()||!Number.isInteger(rank)||!rankData){buildResults=[];box.innerHTML='<div class="build-warning">請輸入 1–'+(air?50:135)+' 的有效'+vessel+'等級。</div>';return}
@@ -13917,11 +14001,13 @@ async function refresh(force=false){
 }
 function resetView(){settings.page=1;buildState.page=1;buildState.applied=null;renderMap();persistPreferences();refresh()}
 function switchMap(id){
- const next=db.maps.find(m=>m.id===id);if(!next||id===settings.map)return;
+ const next=db.maps.find(m=>m.id===id);if(!next)return;
+ if(id===settings.map){if(workspaceView==='recommend')switchWorkspace('explore');return}
+ if(workspaceView==='recommend'){if(recJob)resetRecommendation('已停止試算。');workspaceView='explore'}
  flushAnalytics();const oldMode=settings.mode,oldMap=settings.map;
  rememberMapView();buildState.page=1;buildState.applied=null;
  loadMapView(next);settings.page=1;settings.query='';$('search').value='';
- renderNav();renderMap();persistPreferences();refresh();
+ renderNav();setWorkspaceDisplay();renderMap();persistPreferences();refresh();
  trackAnalytics(oldMode===settings.mode?'map_select':'vessel_switch',{previous_map:oldMap});
 }
 function switchSector(code){
@@ -13945,12 +14031,372 @@ function toggleRoute(){
  else{settings.routeCodes=sector()?[sector().code]:[];settings.route=true}
  resetView();trackAnalytics('route_enable',{route_enabled:settings.route?'yes':'no'});
 }
+// 智慧航線推薦：與手動航點試算共用資料、航行公式、查價快取；不另存行情。
+const REC_STORAGE='voyage-recommend-v1';
+const REC_FIELDS=[['recRank','rank',1,135,'135'],['recSur','surveillance',0,999,'265'],['recRet','retrieval',0,999,'180'],['recSpeed','speed',1,9999,'180'],['recRange','range',1,9999,'235'],['recFavor','favor',0,999,'255']];
+let workspaceView='explore',recPrefs=null,recJob=null,recResults=[],recResultContext=null,recSerial=0;
+const recSubMaps=()=>db.maps.filter(m=>m.type==='sub');
+// 航線推薦事件只送出固定的遊戲欄位與操作結果，不送出任意輸入文字。
+function recommendationAnalyticsContext(scope=settings.world){
+ return {vessel_type:'submarine',view_mode:'recommend',market_scope:scope==='陸行鳥'?'dc':String(scope),delivery_mode:analyticsSource()};
+}
+function trackRecommendation(name,params={},scope=settings.world){
+ if(analytics.enabled)sendAnalytics(name,{...recommendationAnalyticsContext(scope),...params});
+}
+function recommendationShipParams(p){
+ return {ship_rank:Number(p.rank),ship_surveillance:Number(p.surveillance),ship_retrieval:Number(p.retrieval),ship_speed:Number(p.speed),ship_range:Number(p.range),ship_favor:Number(p.favor)};
+}
+function recommendationConditions(p){
+ return {map_ids:p.maps.join('+')||'none',map_count:p.maps.length,unlocked_point_count:p.maps.reduce((n,id)=>n+(p.points[id]?.length||0),0),price_basis:p.price,deadline_hours:Number(p.deadline)};
+}
+function recommendationRouteParams(r,i,p){
+ return {map_id:r.mapId,route_codes:r.codes.join('+'),route_count:r.codes.length,recommendation_rank:i+1,route_value:Math.round(r.score),route_range:r.range,voyage_seconds:r.seconds,price_basis:p.price};
+}
+function cleanRecPrefs(raw){
+ const maps=recSubMaps(),points={};
+ for(const m of maps){
+  const codes=m.sectors.map(s=>s.code);
+  points[m.id]=Array.isArray(raw?.points?.[m.id])?codes.filter(c=>raw.points[m.id].includes(c)):codes;
+ }
+ const result={maps:Array.isArray(raw?.maps)?maps.filter(m=>raw.maps.includes(m.id)).map(m=>m.id):maps.map(m=>m.id),points,
+  price:choose(raw?.price,['min','avg'],'min'),deadline:choose(String(raw?.deadline),['0','24','36','48','60','72'],'0'),
+  pointMap:choose(raw?.pointMap,maps.map(m=>m.id),maps[0].id)};
+ for(const [,key,min,max,def] of REC_FIELDS)result[key]=intText(raw?.[key],min,max,def);
+ return result;
+}
+function saveRecPrefs(){save(REC_STORAGE,JSON.stringify(recPrefs))}
+function recCurrentScope(){return settings.world==='陸行鳥'?'陸行鳥（資料中心）':worldName(settings.world)}
+function resetRecommendation(message='條件已變更，請重新試算。'){
+ if(recJob){
+  const old=recJob;recJob=null;old.controller.abort();old.worker?.terminate();
+ }
+ recResults=[];recResultContext=null;
+ $('recRun').textContent='取得行情並試算航線';
+ $('recProgress').textContent=message;
+ $('recResults').innerHTML='<div class="callout">'+escapeHTML(message)+'</div>';
+}
+function renderRecMaps(){
+ $('recMaps').innerHTML=recSubMaps().map((m,i)=>'<label class="rec-map-option"><input type="checkbox" data-rec-map="'+m.id+'" '+(recPrefs.maps.includes(m.id)?'checked':'')+'><span>海圖 '+String(i+1).padStart(2,'0')+' · '+escapeHTML(m.zh)+'<small>'+recPrefs.points[m.id].length+' / '+m.sectors.length+' 航點</small></span></label>').join('');
+ $('recMaps').querySelectorAll('input').forEach(el=>el.onchange=()=>{
+  recPrefs.maps=recSubMaps().filter(m=>m.id===el.dataset.recMap?el.checked:recPrefs.maps.includes(m.id)).map(m=>m.id);
+  saveRecPrefs();resetRecommendation();
+ });
+}
+function renderRecPoints(){
+ const m=recSubMaps().find(m=>m.id===recPrefs.pointMap),enabled=new Set(recPrefs.points[m.id]);
+ $('recPoints').innerHTML=m.sectors.map(s=>'<button type="button" data-rec-point="'+s.code+'" class="'+(enabled.has(s.code)?'active':'')+'" aria-pressed="'+enabled.has(s.code)+'" title="'+escapeHTML(s.zh||s.name)+'">'+s.code+'</button>').join('');
+ $('recPoints').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(enabled.has(b.dataset.recPoint))enabled.delete(b.dataset.recPoint);else enabled.add(b.dataset.recPoint);
+  recPrefs.points[m.id]=m.sectors.map(s=>s.code).filter(c=>enabled.has(c));
+  saveRecPrefs();renderRecPoints();renderRecMaps();resetRecommendation();
+ });
+}
+function renderRecFields(){
+ for(const [id,k] of REC_FIELDS)$(id).value=recPrefs[k];
+ $('recPrice').value=recPrefs.price;$('recDeadline').value=recPrefs.deadline;
+ $('recPointMap').value=recPrefs.pointMap;
+ renderRecMaps();renderRecPoints();
+}
+function initRecommendation(){
+ let raw=null;try{raw=JSON.parse(getLocal(REC_STORAGE,'null'))}catch{}
+ recPrefs=cleanRecPrefs(raw);
+ $('recPresetNote').hidden=!!raw;
+ $('recPointMap').innerHTML=recSubMaps().map(m=>'<option value="'+m.id+'">'+escapeHTML(m.label+' · '+m.zh)+'</option>').join('');
+ renderRecFields();
+ for(const [id,k,min,max] of REC_FIELDS)$(id).oninput=()=>{
+  const valid=intText($(id).value,min,max,null);
+  if(valid!==null){recPrefs[k]=valid;saveRecPrefs()}
+  $('recPresetNote').hidden=true;resetRecommendation();
+ };
+ $('recPrice').onchange=e=>{recPrefs.price=e.target.value;saveRecPrefs();resetRecommendation()};
+ $('recDeadline').onchange=e=>{recPrefs.deadline=e.target.value;saveRecPrefs();resetRecommendation()};
+ $('recPointMap').onchange=e=>{recPrefs.pointMap=e.target.value;saveRecPrefs();renderRecPoints()};
+ const setAll=all=>{
+  const m=recSubMaps().find(m=>m.id===recPrefs.pointMap);
+  recPrefs.points[m.id]=all?m.sectors.map(s=>s.code):[];
+  saveRecPrefs();renderRecPoints();renderRecMaps();resetRecommendation();
+ };
+ $('recPointsAll').onclick=()=>setAll(true);$('recPointsNone').onclick=()=>setAll(false);
+ $('exploreTab').onclick=()=>switchWorkspace('explore');
+ $('recommendTab').onclick=()=>switchWorkspace('recommend');
+ $('recRun').onclick=()=>recJob?resetRecommendation('已停止試算。'):runRecommendation();
+}
+function setWorkspaceDisplay(){
+ const recommending=workspaceView==='recommend';
+ $('functionTabs').hidden=settings.mode!=='sub';
+ $('exploreTab').classList.toggle('active',!recommending);
+ $('recommendTab').classList.toggle('active',recommending);
+ $('exploreTab').setAttribute('aria-pressed',String(!recommending));
+ $('recommendTab').setAttribute('aria-pressed',String(recommending));
+ document.querySelector('.sectors-panel').hidden=recommending;
+ document.querySelector('.results-panel').hidden=recommending;
+ document.querySelector('.hero-meta').hidden=recommending;
+ $('recommendPanel').hidden=!recommending;
+ if(recommending){
+  $('breadcrumb').textContent='潛水艇 / 航線推薦';
+  $('mapname').textContent='智慧航線推薦';
+  $('mapenglish').textContent='依機體性能與市場行情尋找高價航線';
+  $('recScope').textContent=recCurrentScope();
+ }
+}
+function switchWorkspace(view){
+ if(view==='recommend'&&settings.mode!=='sub')return;
+ if(workspaceView===view)return;
+ workspaceView=view;
+ if(view==='recommend'){
+  // 停止看不見的手動查價；保留已完成的共享快取。
+  if(loading){++requestToken;activeAbort?.abort();loading=false;$('refresh').textContent='更新行情'}
+  setWorkspaceDisplay();
+  trackRecommendation('recommend_view',recommendationConditions(recPrefs));
+ }else{
+  if(recJob)resetRecommendation('已停止試算。');
+  setWorkspaceDisplay();renderMap();refresh();
+ }
+}
+function useBuildInRecommendation(selected,rank){
+ if(settings.mode!=='sub'||!selected)return;
+ const st=selected.stats;
+ Object.assign(recPrefs,{rank:String(rank),surveillance:String(st.surveillance),retrieval:String(st.retrieval),speed:String(st.speed),range:String(st.range),favor:String(st.favor)});
+ saveRecPrefs();renderRecFields();$('recPresetNote').hidden=true;
+ resetRecommendation('已帶入 '+selected.code+' 配裝，可開始試算。');switchWorkspace('recommend');
+ trackRecommendation('recommend_build_import',{build_code:selected.code,...recommendationShipParams(recPrefs)});
+}
+// 有 T2/T3 雙標時，任一已知門檻達標即可；未標階級暫以一般掉落處理。
+function recItemTier(sector,key,sur){
+ const st=sector.stats||{},t2=st.tier2?.includes(key),t3=st.rare?.includes(key);
+ if(t3&&Number.isFinite(st.t3)&&sur>=st.t3)return 'T3';
+ if(t2&&Number.isFinite(st.t2)&&sur>=st.t2)return 'T2';
+ return t2||t3?null:'';
+}
+function recEligible(p){
+ const result=[];
+ for(const m of recSubMaps().filter(m=>p.maps.includes(m.id))){
+  const unlocked=new Set(p.points[m.id]);
+  const nodes=m.sectors.filter(s=>s.rank<=p.rank&&unlocked.has(s.code)).map(s=>{
+   const items=[];
+   for(const key of new Set(s.items)){
+    const it=db.items[key],tier=recItemTier(s,key,p.surveillance);
+    if(!it||tier===null)continue;
+    const npc=npcCashPrice(it);
+    if(npc!=null||(it.trade&&it.id))items.push({key,id:it.id,name:it.name,npc,tier});
+   }
+   return {sector:s,items};
+  }).filter(n=>n.items.length);
+  result.push({m,nodes});
+ }
+ return result;
+}
+function recWarnings(s,p){
+ const st=s.stats||{},warn=[];
+ if(!Number.isFinite(st.normal))warn.push('一般回收門檻未知');
+ else if(p.retrieval<st.normal)warn.push('回收未達 '+st.normal);
+ if(!Number.isFinite(st.favor))warn.push('運氣門檻未知');
+ else if(p.favor<st.favor)warn.push('運氣未達 '+st.favor);
+ return warn;
+}
+function makeRecPayload(eligible,rows,p){
+ return eligible.map(({m,nodes})=>{
+  const candidates=nodes.map(n=>{
+   const valued=n.items.map(it=>({...it,price:it.npc??rows.get(it.id)?.[p.price]})).filter(it=>Number.isFinite(it.price)&&it.price>0);
+   valued.sort((a,b)=>b.price-a.price||a.id-b.id);
+   return {sector:n.sector,top:valued[0],missing:n.items.length-valued.length,warnings:recWarnings(n.sector,p)};
+  }).filter(n=>n.top);
+  const origins=[...candidates.map(n=>n.sector),m.home];
+  const matrix=origins.map(a=>candidates.map(n=>{
+   const l=voyageLeg(m,a,n.sector);
+   return {range:l.travelRange+l.surveyRange,factor:l.travelFactor+l.surveyFactor,seconds:Math.floor(l.travelFactor*60/p.speed)+Math.floor(l.surveyFactor*60/p.speed)};
+  }));
+  return {id:m.id,label:m.label,name:m.zh,nodes:candidates.map(n=>({code:n.sector.code,name:n.sector.zh||n.sector.name,score:n.top.price,top:n.top,missing:n.missing,warnings:n.warnings})),matrix};
+ });
+}
+// 每張圖的獨立組合搜尋：每組先求最短航距（與原 bestRoute 相同），再依價值取前 20。
+// 以剩餘最高可能單價與最小進點航距剪枝，並在 Worker 中執行。
+function searchRecommendationMap(data,limit,deadline){
+ const n=data.nodes.length,matrix=data.matrix,top=[],maxCount=20,chosen=[];
+ const order=[...Array(n).keys()].sort((a,b)=>data.nodes[b].score-data.nodes[a].score||a-b);
+ const minIncoming=data.nodes.map((_,j)=>Math.min(...matrix.filter((_,i)=>i!==j).map(row=>row[j].range)));
+ let checked=0;
+ const cmp=(a,b)=>b.score-a.score||a.range-b.range||a.factor-b.factor||a.codes.join(',').localeCompare(b.codes.join(','));
+ function shortest(indices){
+  let winner=null;
+  const seq=[],used=new Array(indices.length).fill(false);
+  function visit(prev,range,factor,seconds){
+   if(range>limit||winner&&range>winner.range)return;
+   if(seq.length===indices.length){
+    if(!winner||range<winner.range||range===winner.range&&factor<winner.factor)winner={indices:seq.slice(),range,factor,seconds:seconds+43200};
+    return;
+   }
+   for(let i=0;i<indices.length;i++)if(!used[i]){
+    const j=indices[i],leg=matrix[prev][j];used[i]=true;seq.push(j);
+    visit(j,range+leg.range,factor+leg.factor,seconds+leg.seconds);
+    seq.pop();used[i]=false;
+   }
+  }
+  visit(n,0,0,0);return winner;
+ }
+ function add(score){
+  checked++;
+  if(top.length===maxCount&&score<top[maxCount-1].score-1e-7)return;
+  const best=shortest(chosen.slice().sort((a,b)=>a-b));
+  if(!best||deadline&&best.seconds>deadline*3600)return;
+  const points=best.indices.map(i=>data.nodes[i]);
+  top.push({mapId:data.id,mapLabel:data.label,mapName:data.name,codes:points.map(p=>p.code),points,score,range:best.range,factor:best.factor,seconds:best.seconds});
+  top.sort(cmp);if(top.length>maxCount)top.pop();
+ }
+ function visit(start,score,lower){
+  if(lower>limit)return;
+  if(chosen.length)add(score);
+  if(chosen.length===5)return;
+  let upper=score;for(let j=start;j<Math.min(n,start+5-chosen.length);j++)upper+=data.nodes[order[j]].score;
+  if(top.length===maxCount&&upper<top[maxCount-1].score-1e-7)return;
+  for(let i=start;i<n;i++){
+   const j=order[i],nextLower=lower+minIncoming[j];
+   if(nextLower>limit)continue;
+   let bound=score;for(let k=i;k<Math.min(n,i+5-chosen.length);k++)bound+=data.nodes[order[k]].score;
+   if(top.length===maxCount&&bound<top[maxCount-1].score-1e-7)break;
+   chosen.push(j);visit(i+1,score+data.nodes[j].score,nextLower);chosen.pop();
+  }
+ }
+ if(n)visit(0,0,0);
+ return {top,checked};
+}
+function recSearch(payload,p,job){
+ const {signal}=job.controller;
+ return new Promise((resolve,reject)=>{
+  if(signal.aborted){reject(new DOMException('Aborted','AbortError'));return}
+  let url,worker,finished=false,fallbackStarted=false;
+  const finish=(error,result)=>{
+   if(finished)return;finished=true;signal.removeEventListener('abort',abort);
+   worker?.terminate();if(url)URL.revokeObjectURL(url);job.worker=null;
+   error?reject(error):resolve(result);
+  };
+  const abort=()=>finish(new DOMException('Aborted','AbortError'));
+  signal.addEventListener('abort',abort,{once:true});
+  const fallback=async()=>{
+   if(finished||fallbackStarted)return;fallbackStarted=true;worker?.terminate();if(url)URL.revokeObjectURL(url);url=null;job.worker=null;
+   try{
+    let all=[],checked=0;
+    for(let i=0;i<payload.length;i++){
+     await new Promise(r=>setTimeout(r,0));if(signal.aborted)return;
+     const result=searchRecommendationMap(payload[i],p.range,p.deadline);all.push(...result.top);checked+=result.checked;
+     $('recProgress').textContent='航線試算 '+(i+1)+' / '+payload.length+' 張海圖';
+    }
+    finish(null,{all,checked});
+   }catch(e){finish(e)}
+  };
+  try{
+   const source=searchRecommendationMap.toString()+`;self.onmessage=e=>{const {maps,range,deadline}=e.data;let all=[],checked=0;try{for(let i=0;i<maps.length;i++){const r=searchRecommendationMap(maps[i],range,deadline);all.push(...r.top);checked+=r.checked;self.postMessage({progress:i+1})}self.postMessage({all,checked})}catch(err){self.postMessage({error:String(err)})}};`;
+   url=URL.createObjectURL(new Blob([source],{type:'application/javascript'}));worker=new Worker(url);job.worker=worker;
+   worker.onmessage=e=>{
+    if(finished||fallbackStarted)return;
+    if(e.data.error){fallback();return}
+    if(e.data.progress){$('recProgress').textContent='航線試算 '+e.data.progress+' / '+payload.length+' 張海圖';return}
+    finish(null,e.data);
+   };
+   worker.onerror=e=>{e.preventDefault();fallback()};
+   worker.postMessage({maps:payload,range:p.range,deadline:p.deadline});
+  }catch(e){fallback()}
+ });
+}
+async function runRecommendation(){
+ const p=cleanRecPrefs(recPrefs);
+ for(const [id,k,min,max] of REC_FIELDS){
+  const val=intText($(id).value,min,max,null);
+  if(val===null){resetRecommendation('請輸入有效的機體數值：'+$(id).parentElement.firstChild.textContent+'。');$(id).focus();return}
+  p[k]=Number(val);
+ }
+ p.deadline=Number(p.deadline);
+ if(!p.maps.length){resetRecommendation('請至少勾選一張已解鎖的海圖。');return}
+ if(recJob)resetRecommendation();
+ const scope=settings.world,level=scope==='陸行鳥'?'dc':'world',job={id:++recSerial,controller:new AbortController(),worker:null,analyticsEpoch:analytics.enabled?analytics.consentEpoch:null,startedAt:performance.now()};
+ recJob=job;recResults=[];recResultContext=null;
+ $('recRun').textContent='停止試算';$('recResults').innerHTML='<div class="callout">正在取得行情並搜尋可行航線…</div>';
+ $('recScope').textContent=recCurrentScope();
+ const eligible=recEligible(p),ids=[...new Set(eligible.flatMap(g=>g.nodes.flatMap(n=>n.items.filter(it=>it.npc==null).map(it=>it.id))))];
+ // 僅記錄有效且真正開始的試算；不逐次追蹤輸入、快取或 Worker 進度。
+ trackRecommendation('recommend_calculate',{...recommendationShipParams(p),...recommendationConditions(p),market_item_count:ids.length},scope);
+ const rows=new Map(),needed=[];let errors=0,done=0;
+ for(const id of ids){
+  const c=cache.get(scope+':'+id);
+  if(c&&Date.now()-c.time<60000){rows.set(id,c.data);done++}else needed.push(id);
+ }
+ $('recProgress').textContent='取得行情 '+done+' / '+ids.length;
+ const timeout=setTimeout(()=>job.controller.abort(),60000);
+ try{
+  for(let i=0;i<needed.length;i+=100){
+   const chunk=needed.slice(i,i+100);
+   try{
+    const res=await fetch('https://universalis.app/api/v2/aggregated/'+encodeURIComponent(scope)+'/'+chunk.join(','),{signal:job.controller.signal});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const body=await res.json();
+    if(recJob!==job)return;
+    const index=new Map((body.results||[]).map(r=>[r.itemId,r]));
+    for(const id of chunk){let data=index.has(id)?combine(index.get(id),level):{};rows.set(id,data);cache.set(scope+':'+id,{data,time:Date.now()})}
+   }catch(e){if(e.name==='AbortError')throw e;errors+=chunk.length}
+   done+=chunk.length;$('recProgress').textContent='取得行情 '+done+' / '+ids.length;
+  }
+  if(recJob!==job)return;
+  clearTimeout(timeout);
+  const missing=ids.filter(id=>!Number.isFinite(rows.get(id)?.[p.price])||rows.get(id)[p.price]<=0).length;
+  const payload=makeRecPayload(eligible,rows,p);
+  $('recProgress').textContent='正在試算航線…';
+  const result=await recSearch(payload,p,job);
+  if(recJob!==job)return;
+  recResults=result.all.sort((a,b)=>b.score-a.score||a.range-b.range||a.factor-b.factor||a.mapId.localeCompare(b.mapId)||a.codes.join(',').localeCompare(b.codes.join(','))).slice(0,20);
+  recResultContext={p,scope,missing,errors,checked:result.checked,pointCount:payload.reduce((n,m)=>n+m.nodes.length,0),time:Date.now()};
+  renderRecResults();
+  // 只有開始與完成時都處於同一次同意期間才記錄；撤回後重開亦不補送。
+  if(job.analyticsEpoch!==null&&job.analyticsEpoch===analytics.consentEpoch&&analytics.enabled){
+   trackRecommendation('recommend_complete',{result_count:recResults.length,priced_point_count:recResultContext.pointCount,routes_checked:result.checked,missing_price_count:missing,failed_price_count:errors,elapsed_ms:Math.round(performance.now()-job.startedAt),price_basis:p.price,...(recResults.length?{top_route_value:Math.round(recResults[0].score)}:{})},scope);
+  }
+  $('recProgress').textContent='完成 · '+recResults.length+' 條推薦'+(missing?' · '+missing+' 種物品缺少所選價格':'')+(errors?'（'+errors+' 筆查價失敗）':'');
+ }catch(e){
+  if(recJob===job)resetRecommendation(e.name==='AbortError'?'試算已停止或查價逾時，請重試。':'試算失敗，請稍後重新查詢。');
+ }finally{
+  clearTimeout(timeout);
+  if(recJob===job){recJob=null;$('recRun').textContent='取得行情並試算航線'}
+ }
+}
+function renderRecResults(){
+ const context=recResultContext;
+ if(!context)return;
+ const {p,missing,errors,pointCount,checked,time}=context;
+ const note='<p class="rec-caption">行情查詢／快取截至 '+escapeHTML(new Date(time).toLocaleString('zh-TW',{hour12:false}))+' · '+pointCount+' 個有可計價物品的航點 · 已檢查 '+num(checked)+' 組航線（已略過不可改善排名的分支）'+(missing?' · '+missing+' 種缺少價格，排名可能低估':'')+(errors?' · '+errors+' 筆查價失敗':'')+'</p>';
+ if(!recResults.length){$('recResults').innerHTML=note+'<div class="callout">找不到有可計價物品且符合條件的航線。請檢查等級、已解鎖航點、航距、返航限制或行情狀態。</div>';return}
+ $('recResults').innerHTML=note+recResults.map((r,i)=>{
+  const detail=r.points.map(pt=>{
+   const it=pt.top,npc=it.npc!=null;
+   return '<div class="rec-detail-row"><div><strong>'+escapeHTML(pt.code)+'</strong> '+escapeHTML(pt.name)+'</div><div class="'+(npc?'item-npc':'')+'">'+(npc?escapeHTML(it.name):'<a href="https://universalis.app/market/'+it.id+'" data-market-item="'+it.id+'" target="_blank" rel="noopener">'+escapeHTML(it.name)+'</a>')+(it.tier?' <span class="item-tag '+(it.tier==='T3'?'rare':'tier2')+'">'+it.tier+'</span>':'')+(pt.missing?' <span class="small">・'+pt.missing+' 項無價</span>':'')+'</div><div class="rec-detail-value">'+num(it.price)+(npc?' (NPC)':'')+'</div><div class="'+(pt.warnings.length?'rec-detail-warning':'rec-detail-ok')+'">'+(pt.warnings.length?escapeHTML(pt.warnings.join('／')):'一般回收、運氣達標')+'</div></div>';
+  }).join('');
+  return '<article class="rec-result"><div class="rec-result-top"><div><small>'+escapeHTML(r.mapLabel)+'</small><strong>'+escapeHTML(r.mapName)+'</strong></div><div><small>航線</small><strong>'+escapeHTML(r.codes.join(' → '))+'</strong></div><div><small>潛在物品價值</small><strong class="rec-value">'+num(r.score)+'</strong></div><div><small>航距</small><strong>'+r.range+' / '+p.range+'</strong></div><div><small>預估返航</small><strong>'+durationText(r.seconds)+'</strong></div><button type="button" class="build-apply" data-rec-apply="'+i+'">套用航線</button></div><details class="rec-route-details" data-rec-detail="'+i+'"><summary>掉落明細'+(r.points.some(pt=>pt.warnings.length)?' · 部分門檻未達／未知':'')+'</summary>'+detail+'</details></article>';
+ }).join('');
+ $('recResults').querySelectorAll('[data-rec-apply]').forEach(b=>b.onclick=()=>applyRecommendation(Number(b.dataset.recApply)));
+ $('recResults').querySelectorAll('[data-rec-detail]').forEach(details=>{
+  details.querySelector('summary').addEventListener('click',()=>{
+   const i=Number(details.dataset.recDetail),r=recResults[i];
+   if(!details.open&&r&&recResultContext)trackRecommendation('recommend_expand',recommendationRouteParams(r,i,recResultContext.p),recResultContext.scope);
+  });
+ });
+}
+function applyRecommendation(i){
+ const r=recResults[i],p=recResultContext?.p;if(!r||!p)return;
+ flushAnalytics();rememberMapView();
+ const next=db.maps.find(m=>m.id===r.mapId&&m.type==='sub');if(!next)return;
+ loadMapView(next);settings.route=true;settings.routeCodes=r.codes.slice();settings.sector=r.codes[0];
+ settings.routeSpeeds.sub=String(p.speed);buildStates.sub.rank=String(p.rank);buildStates.sub.page=1;buildStates.sub.applied=null;
+ settings.query='';settings.page=1;$('search').value='';
+ workspaceView='explore';renderNav();setWorkspaceDisplay();renderMap();persistPreferences();refresh();
+ trackAnalytics('route_select',{route_enabled:'yes'});
+ trackRecommendation('recommend_apply',recommendationRouteParams(r,i,p),recResultContext.scope);
+ $('sectorGrid').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
 async function init(){
  try{db=JSON.parse(document.getElementById('voyage-data').textContent);}
  catch(e){status('無法載入航行資料，請重新整理',true);return}
- restorePreferences();
+ restorePreferences();initRecommendation();
  $('world').innerHTML=worlds.map(w=>'<option value="'+w.id+'">'+w.name+'</option>').join('');$('world').value=settings.world;
- $('world').onchange=e=>{flushAnalytics();settings.world=e.target.value;settings.page=1;persistPreferences();refresh();trackAnalytics('market_world_select')};
+ $('world').onchange=e=>{flushAnalytics();settings.world=e.target.value;settings.page=1;persistPreferences();if(workspaceView==='recommend'){resetRecommendation('行情範圍已變更，請重新試算。');$('recScope').textContent=recCurrentScope()}else refresh();trackAnalytics('market_world_select')};
  document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>switchMap(lastMaps[b.dataset.mode]));
  $('allsectors').onclick=()=>switchSector('all');$('routeToggle').onclick=toggleRoute;
  $('clearRoute').onclick=()=>{if(!settings.routeCodes.length)return;cancelAnalytics('route');settings.routeCodes=[];resetView();trackAnalytics('route_clear')};
@@ -13965,7 +14411,9 @@ async function init(){
  $('pageSize').onchange=e=>{settings.pageSize=Number(e.target.value);settings.page=1;renderTable();persistPreferences();trackAnalytics('market_page_size',{page_size:settings.pageSize})};
  $('prev').onclick=()=>{settings.page--;renderTable()};$('next').onclick=()=>{settings.page++;renderTable()};$('refresh').onclick=()=>{if(loading){activeAbort.abort();return}trackAnalytics('market_refresh',{filter_type:settings.kind,market_item_count:items().filter(r=>r.trade&&r.id).length});refresh(true)};
  const marketLink=e=>{const a=e.target.closest('a[data-market-item]');if(a&&/^\d+$/.test(a.dataset.marketItem))trackAnalytics('item_market_click',{game_item_id:a.dataset.marketItem})};
- $('loot').addEventListener('click',marketLink);$('loot').addEventListener('auxclick',e=>{if(e.button===1)marketLink(e)});
+ for(const area of [$('loot'),$('recResults')]){
+  area.addEventListener('click',marketLink);area.addEventListener('auxclick',e=>{if(e.button===1)marketLink(e)});
+ }
  $('closeHelp').onclick=()=> $('helpDialog').close();$('closeCredits').onclick=()=> $('creditsDialog').close();
  // 點擊彈窗外側才關閉；避免將內側留白或由內向外拖曳誤判為關閉。
  for(const dialog of [$('helpDialog'),$('creditsDialog')]){
@@ -13979,7 +14427,7 @@ async function init(){
    dialog.addEventListener('click',e=>{if(outsidePress&&isBackdrop(e))dialog.close();outsidePress=false});
    dialog.addEventListener('close',()=>{outsidePress=false});
  }
- renderNav();renderMap();persistPreferences();initAnalytics();refresh();
+ renderNav();setWorkspaceDisplay();renderMap();persistPreferences();initAnalytics();refresh();
 }
 init();
 
