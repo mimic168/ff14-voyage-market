@@ -249,7 +249,7 @@ footer,.dim{color:var(--muted)}
 @media(max-width:760px){.analytics-notice{padding:10px 15px;flex-wrap:wrap;gap:7px}.analytics-actions{margin-left:auto}}
 
 /* 頁尾入口：統計偏好、資料致謝與作者聯絡。 */
-.footer-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.footer-links{display:flex;align-items:center;gap:16px;margin-top:9px;flex-wrap:wrap}
 .analytics-dialog{max-width:540px}
 .analytics-dialog>p{margin:16px 0;line-height:1.7}
 .analytics-control{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:14px}
@@ -295,6 +295,14 @@ footer,.dim{color:var(--muted)}
 .rec-point-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:5px}
 .rec-point-grid button{padding:6px 3px;border:1px solid var(--line);background:var(--panel);border-radius:5px;color:var(--muted);font-size:13px}
 .rec-point-grid button.active{background:var(--surface);border-color:#477b80;color:var(--cyan)}
+.rec-required-settings summary{color:var(--text);font-weight:600}
+.rec-required-summary{color:var(--amber);font-weight:500;margin-left:8px;overflow-wrap:anywhere}
+.rec-required-settings .rec-point-grid button.active{border-color:var(--amber);color:var(--amber);background:var(--chip-bg);font-weight:650}
+.rec-required-settings .rec-point-grid button.required-invalid{border-color:#f2a6a8;color:#f2a6a8}
+.rec-required-status{margin:8px 0 0;color:var(--muted);font-size:12px}
+.rec-required-status.invalid{color:#f2a6a8}
+.rec-required-code{color:var(--amber)}
+.rec-required-badge{display:inline-block;margin-left:4px;font-size:10px;color:var(--amber);font-weight:500}
 .rec-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .rec-action{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
 .rec-action .primary{min-width:180px}
@@ -380,6 +388,7 @@ button.copy-name.copy-failed .copy-glyph::after{display:none}
 <div class="rec-section-label">可探索航區</div>
 <div id="recMaps" class="rec-map-grid"></div>
 <details class="rec-point-settings"><summary>限制已解鎖航點（預設勾選全圖）</summary><div class="rec-point-toolbar"><select id="recPointMap" aria-label="選擇航區"></select><button type="button" id="recPointsAll" class="outline">全選</button><button type="button" id="recPointsNone" class="outline">清除</button></div><div id="recPoints" class="rec-point-grid"></div></details>
+<details id="recRequiredSettings" class="rec-point-settings rec-required-settings"><summary>必經航點（選用）<span id="recRequiredSummary" class="rec-required-summary">未指定</span></summary><div class="rec-point-toolbar"><select id="recRequiredMap" aria-label="必經航點所屬海圖"></select><button type="button" id="recRequiredClear" class="outline">清除必經航點</button></div><div id="recRequiredPoints" class="rec-point-grid"></div><p id="recRequiredStatus" class="rec-required-status" role="status">指定 1–5 個同海圖航點。</p></details>
 <div class="rec-options">
 <label class="rec-field">價格依據<select id="recPrice"><option value="min">最低掛單單價</option><option value="avg">平均成交價（近 4 天）</option></select></label>
 <label class="rec-field">返航限制<select id="recDeadline"><option value="0">不限時間</option><option value="24">24 小時內</option><option value="36">36 小時內</option><option value="48">48 小時內</option><option value="60">60 小時內</option><option value="72">72 小時內</option></select></label>
@@ -391,7 +400,7 @@ button.copy-name.copy-failed .copy-glyph::after{display:none}
 <div class="rec-results" id="recResults" aria-live="polite"><div class="callout">輸入機體數值後開始試算。</div></div>
 </section>
 </div>
-<div id="copyLive" class="copy-live" role="status" aria-live="polite"></div><footer><div><div class="footer-links"><button id="analyticsSettings" class="analytics-link">使用統計設定</button><button id="creditsSettings" class="analytics-link">致謝</button><a class="analytics-link" href="https://www.threads.com/@silverflag8624" target="_blank" rel="noopener noreferrer">聯絡作者：貓蟲</a></div></div><span>© SQUARE ENIX</span></footer>
+<div id="copyLive" class="copy-live" role="status" aria-live="polite"></div><footer><div><p>本站為非官方玩家工具，掉落資料依繁中服 7.3 整理，市場行情由 Universalis 提供，僅供參考。</p><p>價格為單件未稅價格，成交統計採最近 4 天資料。若行情來源異常則重查或驗證詳細掛單；無法驗證的價格或成交統計不顯示。</p><div class="footer-links"><button id="analyticsSettings" class="analytics-link">使用統計設定</button><button id="creditsSettings" class="analytics-link">致謝</button><a class="analytics-link" href="https://www.threads.com/@silverflag8624" target="_blank" rel="noopener noreferrer">聯絡作者：貓蟲</a></div></div><span>© SQUARE ENIX</span></footer>
 </section>
 </main>
 <dialog id="helpDialog" aria-labelledby="analyticsHeading" class="analytics-dialog"><div class="dialog-top"><h2 id="analyticsHeading">使用統計</h2><button type="button" id="closeHelp" class="dialog-close" aria-label="關閉使用統計" title="關閉"><span aria-hidden="true">×</span></button></div><p>經同意後，本站使用 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW" target="_blank" rel="noopener">Google Analytics 4</a> 記錄頁面瀏覽、航點組合、航速、配裝條件、航線推薦、行情與物品點擊等功能操作。Google Analytics 可能使用 Cookie 或瀏覽器識別資訊；不傳送搜尋原文、角色名稱或本機檔案路徑。不影響查價與試算功能，可隨時停用。</p><div class="analytics-control"><p id="analyticsStatus">目前關閉</p><button id="analyticsToggle" class="analytics-switch" type="button" role="switch" aria-label="使用統計" aria-checked="false"><span class="switch-track" aria-hidden="true"></span><span id="analyticsToggleLabel">關閉</span></button></div></dialog>
@@ -14487,7 +14496,7 @@ function recommendationShipParams(p){
  return {ship_rank:Number(p.rank),ship_surveillance:Number(p.surveillance),ship_retrieval:Number(p.retrieval),ship_speed:Number(p.speed),ship_range:Number(p.range),ship_favor:Number(p.favor)};
 }
 function recommendationConditions(p){
- return {map_ids:p.maps.join('+')||'none',map_count:p.maps.length,unlocked_point_count:p.maps.reduce((n,id)=>n+(p.points[id]?.length||0),0),price_basis:p.price,deadline_hours:Number(p.deadline)};
+ return {map_ids:p.maps.join('+')||'none',map_count:p.maps.length,unlocked_point_count:p.maps.reduce((n,id)=>n+(p.points[id]?.length||0),0),price_basis:p.price,deadline_hours:Number(p.deadline),required_point_count:p.required?.length||0,...(p.required?.length?{required_map_id:p.requiredMap,required_point_codes:p.required.join('+')}:{})};
 }
 function recommendationRouteParams(r,i,p){
  return {map_id:r.mapId,route_codes:r.codes.join('+'),route_count:r.codes.length,recommendation_rank:i+1,route_value:Math.round(r.score),route_range:r.range,voyage_seconds:r.seconds,price_basis:p.price};
@@ -14500,9 +14509,48 @@ function cleanRecPrefs(raw){
  }
  const result={maps:Array.isArray(raw?.maps)?maps.filter(m=>raw.maps.includes(m.id)).map(m=>m.id):maps.map(m=>m.id),points,
   price:choose(raw?.price,['min','avg'],'min'),deadline:choose(String(raw?.deadline),['0','24','36','48','60','72'],'0'),
-  pointMap:choose(raw?.pointMap,maps.map(m=>m.id),maps[0].id)};
+  pointMap:choose(raw?.pointMap,maps.map(m=>m.id),maps[0].id),
+  requiredMap:choose(raw?.requiredMap,maps.map(m=>m.id),choose(raw?.pointMap,maps.map(m=>m.id),maps[0].id))};
+ const requiredCodes=Array.isArray(raw?.required)?raw.required:[];
+ result.required=maps.find(m=>m.id===result.requiredMap).sectors.map(s=>s.code).filter(c=>requiredCodes.includes(c)).slice(0,5);
  for(const [,key,min,max,def] of REC_FIELDS)result[key]=intText(raw?.[key],min,max,def);
  return result;
+}
+// 一條航線只屬於一張海圖；必經條件若與玩家現有設定衝突，明確阻擋試算。
+function recRequiredIssue(p){
+ if(!p.required?.length)return '';
+ const m=recSubMaps().find(m=>m.id===p.requiredMap);
+ if(!m||!p.maps.includes(m.id))return '必經航點所屬海圖未勾選。';
+ const unavailable=p.required.filter(c=>!p.points[m.id].includes(c));
+ if(unavailable.length)return '必經航點 '+unavailable.join('、')+' 尚未勾選為已解鎖。';
+ const tooHigh=p.required.filter(c=>m.sectors.find(s=>s.code===c)?.rank>Number(p.rank));
+ if(tooHigh.length)return '必經航點 '+tooHigh.join('、')+' 超過目前等級。';
+ return '';
+}
+function renderRecRequired(){
+ const m=recSubMaps().find(m=>m.id===recPrefs.requiredMap),selected=new Set(recPrefs.required);
+ const active=recPrefs.maps.includes(m.id),unlocked=new Set(recPrefs.points[m.id]);
+ $('recRequiredMap').value=m.id;
+ $('recRequiredMap').disabled=selected.size>0;
+ $('recRequiredMap').title=selected.size?'清除必經航點後可切換海圖':'';
+ $('recRequiredClear').disabled=!selected.size;
+ $('recRequiredSummary').textContent=selected.size?m.label+'・'+[...selected].join(' + ')+'（'+selected.size+'/5）':'未指定';
+ $('recRequiredPoints').innerHTML=m.sectors.map(s=>{
+  const chosen=selected.has(s.code),available=active&&unlocked.has(s.code)&&s.rank<=Number(recPrefs.rank);
+  const reason=!active?'海圖未勾選':!unlocked.has(s.code)?'航點未勾選':s.rank>Number(recPrefs.rank)?'需要 R'+s.rank:selected.size>=5&&!chosen?'已選滿 5 點':'';
+  return '<button type="button" data-rec-required="'+s.code+'" class="'+(chosen?'active':'')+(chosen&&!available?' required-invalid':'')+'" aria-pressed="'+chosen+'" title="'+escapeHTML((s.zh||s.name)+' · R'+s.rank+(reason?'・'+reason:''))+'" '+(!chosen&&(!available||selected.size>=5)?'disabled':'')+'>'+s.code+'</button>';
+ }).join('');
+ $('recRequiredPoints').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const code=b.dataset.recRequired;
+  if(selected.has(code))selected.delete(code);
+  else if(active&&unlocked.has(code)&&selected.size<5&&m.sectors.find(s=>s.code===code)?.rank<=Number(recPrefs.rank))selected.add(code);
+  else return;
+  recPrefs.required=m.sectors.map(s=>s.code).filter(c=>selected.has(c));
+  saveRecPrefs();renderRecRequired();resetRecommendation();
+ });
+ const issue=recRequiredIssue(recPrefs),notice=$('recRequiredStatus');
+ notice.textContent=issue||(selected.size?'僅試算此海圖・所有航線包含已選 '+selected.size+' 點。':!active?'請先勾選此海圖。':'指定 1–5 個同海圖航點。');
+ notice.classList.toggle('invalid',!!issue);
 }
 function saveRecPrefs(){save(REC_STORAGE,JSON.stringify(recPrefs))}
 function recCurrentScope(){return settings.world==='陸行鳥'?'陸行鳥（資料中心）':worldName(settings.world)}
@@ -14519,7 +14567,7 @@ function renderRecMaps(){
  $('recMaps').innerHTML=recSubMaps().map((m,i)=>'<label class="rec-map-option"><input type="checkbox" data-rec-map="'+m.id+'" '+(recPrefs.maps.includes(m.id)?'checked':'')+'><span>海圖 '+String(i+1).padStart(2,'0')+' · '+escapeHTML(m.zh)+'<small>'+recPrefs.points[m.id].length+' / '+m.sectors.length+' 航點</small></span></label>').join('');
  $('recMaps').querySelectorAll('input').forEach(el=>el.onchange=()=>{
   recPrefs.maps=recSubMaps().filter(m=>m.id===el.dataset.recMap?el.checked:recPrefs.maps.includes(m.id)).map(m=>m.id);
-  saveRecPrefs();resetRecommendation();
+  saveRecPrefs();renderRecRequired();resetRecommendation();
  });
 }
 function renderRecPoints(){
@@ -14528,24 +14576,29 @@ function renderRecPoints(){
  $('recPoints').querySelectorAll('button').forEach(b=>b.onclick=()=>{
   if(enabled.has(b.dataset.recPoint))enabled.delete(b.dataset.recPoint);else enabled.add(b.dataset.recPoint);
   recPrefs.points[m.id]=m.sectors.map(s=>s.code).filter(c=>enabled.has(c));
-  saveRecPrefs();renderRecPoints();renderRecMaps();resetRecommendation();
+  saveRecPrefs();renderRecPoints();renderRecMaps();renderRecRequired();resetRecommendation();
  });
 }
 function renderRecFields(){
  for(const [id,k] of REC_FIELDS)$(id).value=recPrefs[k];
  $('recPrice').value=recPrefs.price;$('recDeadline').value=recPrefs.deadline;
  $('recPointMap').value=recPrefs.pointMap;
- renderRecMaps();renderRecPoints();
+ renderRecMaps();renderRecPoints();renderRecRequired();
 }
 function initRecommendation(){
  let raw=null;try{raw=JSON.parse(getLocal(REC_STORAGE,'null'))}catch{}
  recPrefs=cleanRecPrefs(raw);
  $('recPresetNote').hidden=!!raw;
  $('recPointMap').innerHTML=recSubMaps().map(m=>'<option value="'+m.id+'">'+escapeHTML(m.label+' · '+m.zh)+'</option>').join('');
+ $('recRequiredMap').innerHTML=$('recPointMap').innerHTML;
+ $('recRequiredSettings').open=recPrefs.required.length>0;
  renderRecFields();
+ $('recRequiredMap').onchange=e=>{if(recPrefs.required.length){renderRecRequired();return}recPrefs.requiredMap=e.target.value;saveRecPrefs();renderRecRequired()};
+ $('recRequiredClear').onclick=()=>{recPrefs.required=[];saveRecPrefs();renderRecRequired();resetRecommendation()};
  for(const [id,k,min,max] of REC_FIELDS)$(id).oninput=()=>{
   const valid=intText($(id).value,min,max,null);
   if(valid!==null){recPrefs[k]=valid;saveRecPrefs()}
+  if(k==='rank')renderRecRequired();
   $('recPresetNote').hidden=true;resetRecommendation();
  };
  $('recPrice').onchange=e=>{recPrefs.price=e.target.value;saveRecPrefs();resetRecommendation()};
@@ -14554,7 +14607,7 @@ function initRecommendation(){
  const setAll=all=>{
   const m=recSubMaps().find(m=>m.id===recPrefs.pointMap);
   recPrefs.points[m.id]=all?m.sectors.map(s=>s.code):[];
-  saveRecPrefs();renderRecPoints();renderRecMaps();resetRecommendation();
+  saveRecPrefs();renderRecPoints();renderRecMaps();renderRecRequired();resetRecommendation();
  };
  $('recPointsAll').onclick=()=>setAll(true);$('recPointsNone').onclick=()=>setAll(false);
  $('exploreTab').onclick=()=>switchWorkspace('explore');
@@ -14611,8 +14664,8 @@ function recItemTier(sector,key,sur){
 }
 function recEligible(p){
  const result=[];
- for(const m of recSubMaps().filter(m=>p.maps.includes(m.id))){
-  const unlocked=new Set(p.points[m.id]);
+ for(const m of recSubMaps().filter(m=>p.maps.includes(m.id)&&(!p.required?.length||m.id===p.requiredMap))){
+  const unlocked=new Set(p.points[m.id]),required=new Set(m.id===p.requiredMap?p.required||[]:[]);
   const nodes=m.sectors.filter(s=>s.rank<=p.rank&&unlocked.has(s.code)).map(s=>{
    const items=[];
    for(const key of new Set(s.items)){
@@ -14621,9 +14674,9 @@ function recEligible(p){
     const npc=npcCashPrice(it);
     if(npc!=null||(it.trade&&it.id))items.push({key,id:it.id,name:it.name,npc,tier});
    }
-   return {sector:s,items};
-  }).filter(n=>n.items.length);
-  result.push({m,nodes});
+   return {sector:s,items,required:required.has(s.code)};
+  }).filter(n=>n.items.length||n.required);
+  result.push({m,nodes,required:[...required]});
  }
  return result;
 }
@@ -14636,25 +14689,29 @@ function recWarnings(s,p){
  return warn;
 }
 function makeRecPayload(eligible,rows,p){
- return eligible.map(({m,nodes})=>{
+ return eligible.map(({m,nodes,required=[]})=>{
   const candidates=nodes.map(n=>{
    const valued=n.items.map(it=>({...it,price:it.npc??rows.get(it.id)?.[p.price]})).filter(it=>Number.isFinite(it.price)&&it.price>0);
    valued.sort((a,b)=>b.price-a.price||a.id-b.id);
-   return {sector:n.sector,top:valued[0],missing:n.items.length-valued.length,warnings:recWarnings(n.sector,p)};
-  }).filter(n=>n.top);
+   return {sector:n.sector,top:valued[0]||null,missing:n.items.length-valued.length,warnings:recWarnings(n.sector,p),required:!!n.required};
+  }).filter(n=>n.top||n.required);
   const origins=[...candidates.map(n=>n.sector),m.home];
   const matrix=origins.map(a=>candidates.map(n=>{
    const l=voyageLeg(m,a,n.sector);
    return {range:l.travelRange+l.surveyRange,factor:l.travelFactor+l.surveyFactor,seconds:Math.floor(l.travelFactor*60/p.speed)+Math.floor(l.surveyFactor*60/p.speed)};
   }));
-  return {id:m.id,label:m.label,name:m.zh,nodes:candidates.map(n=>({code:n.sector.code,name:n.sector.zh||n.sector.name,score:n.top.price,top:n.top,missing:n.missing,warnings:n.warnings})),matrix};
+  return {id:m.id,label:m.label,name:m.zh,nodes:candidates.map(n=>({code:n.sector.code,name:n.sector.zh||n.sector.name,score:n.top?.price??0,top:n.top,missing:n.missing,warnings:n.warnings,required:n.required})),matrix,required};
  });
 }
 // 每張圖的獨立組合搜尋：每組先求最短航距（與原 bestRoute 相同），再依價值取前 20。
 // 以剩餘最高可能單價與最小進點航距剪枝，並在 Worker 中執行。
 function searchRecommendationMap(data,limit,deadline){
  const n=data.nodes.length,matrix=data.matrix,top=[],maxCount=20,chosen=[];
- const order=[...Array(n).keys()].sort((a,b)=>data.nodes[b].score-data.nodes[a].score||a-b);
+ const requiredCodes=new Set(data.required||[]),requiredIndices=[...Array(n).keys()].filter(i=>requiredCodes.has(data.nodes[i].code));
+ if(requiredIndices.length!==requiredCodes.size||requiredIndices.length>5)return {top,checked:0};
+ chosen.push(...requiredIndices);
+ const requiredSet=new Set(requiredIndices);
+ const order=[...Array(n).keys()].filter(i=>!requiredSet.has(i)).sort((a,b)=>data.nodes[b].score-data.nodes[a].score||a-b),optionalCount=order.length;
  const minIncoming=data.nodes.map((_,j)=>Math.min(...matrix.filter((_,i)=>i!==j).map(row=>row[j].range)));
  let checked=0;
  const cmp=(a,b)=>b.score-a.score||a.range-b.range||a.factor-b.factor||a.codes.join(',').localeCompare(b.codes.join(','));
@@ -14688,17 +14745,17 @@ function searchRecommendationMap(data,limit,deadline){
   if(lower>limit)return;
   if(chosen.length)add(score);
   if(chosen.length===5)return;
-  let upper=score;for(let j=start;j<Math.min(n,start+5-chosen.length);j++)upper+=data.nodes[order[j]].score;
+  let upper=score;for(let j=start;j<Math.min(optionalCount,start+5-chosen.length);j++)upper+=data.nodes[order[j]].score;
   if(top.length===maxCount&&upper<top[maxCount-1].score-1e-7)return;
-  for(let i=start;i<n;i++){
+  for(let i=start;i<optionalCount;i++){
    const j=order[i],nextLower=lower+minIncoming[j];
    if(nextLower>limit)continue;
-   let bound=score;for(let k=i;k<Math.min(n,i+5-chosen.length);k++)bound+=data.nodes[order[k]].score;
+   let bound=score;for(let k=i;k<Math.min(optionalCount,i+5-chosen.length);k++)bound+=data.nodes[order[k]].score;
    if(top.length===maxCount&&bound<top[maxCount-1].score-1e-7)break;
    chosen.push(j);visit(i+1,score+data.nodes[j].score,nextLower);chosen.pop();
   }
  }
- if(n)visit(0,0,0);
+ if(n)visit(0,requiredIndices.reduce((sum,i)=>sum+data.nodes[i].score,0),requiredIndices.reduce((sum,i)=>sum+minIncoming[i],0));
  return {top,checked};
 }
 function recSearch(payload,p,job){
@@ -14748,6 +14805,8 @@ async function runRecommendation(){
  }
  p.deadline=Number(p.deadline);
  if(!p.maps.length){resetRecommendation('請至少勾選一張已解鎖的海圖。');return}
+ const issue=recRequiredIssue(p);
+ if(issue){$('recRequiredSettings').open=true;resetRecommendation(issue);return}
  if(recJob)resetRecommendation();
  const scope=settings.world,level=scope==='陸行鳥'?'dc':'world',job={id:++recSerial,controller:new AbortController(),worker:null,analyticsEpoch:analytics.enabled?analytics.consentEpoch:null,startedAt:performance.now()};
  recJob=job;recResults=[];recResultContext=null;
@@ -14772,11 +14831,11 @@ async function runRecommendation(){
   const result=await recSearch(payload,p,job);
   if(recJob!==job)return;
   recResults=result.all.sort((a,b)=>b.score-a.score||a.range-b.range||a.factor-b.factor||a.mapId.localeCompare(b.mapId)||a.codes.join(',').localeCompare(b.codes.join(','))).slice(0,20);
-  recResultContext={p,scope,missing,errors,checked:result.checked,pointCount:payload.reduce((n,m)=>n+m.nodes.length,0),time:marketInfo.latest,marketInfo,marketReport:report};
+  recResultContext={p,scope,missing,errors,checked:result.checked,pointCount:payload.reduce((n,m)=>n+m.nodes.filter(pt=>pt.top).length,0),time:marketInfo.latest,marketInfo,marketReport:report};
   renderRecResults();
   // 只有開始與完成時都處於同一次同意期間才記錄；撤回後重開亦不補送。
   if(job.analyticsEpoch!==null&&job.analyticsEpoch===analytics.consentEpoch&&analytics.enabled){
-   trackRecommendation('recommend_complete',{result_count:recResults.length,priced_point_count:recResultContext.pointCount,routes_checked:result.checked,missing_price_count:missing,failed_price_count:errors,elapsed_ms:Math.round(performance.now()-job.startedAt),price_basis:p.price,...(recResults.length?{top_route_value:Math.round(recResults[0].score)}:{})},scope);
+   trackRecommendation('recommend_complete',{result_count:recResults.length,required_point_count:p.required.length,...(p.required.length?{required_map_id:p.requiredMap,required_point_codes:p.required.join('+')}:{}) ,priced_point_count:recResultContext.pointCount,routes_checked:result.checked,missing_price_count:missing,failed_price_count:errors,elapsed_ms:Math.round(performance.now()-job.startedAt),price_basis:p.price,...(recResults.length?{top_route_value:Math.round(recResults[0].score)}:{})},scope);
   }
   $('recProgress').textContent='完成 · '+recResults.length+' 條推薦'+(missing?' · '+missing+' 種物品缺少所選價格':'')+(errors?' · '+errors+' 筆查價失敗':'')+(marketInfo.anomalous?' · '+marketInfo.anomalous+' 筆資料異常已排除':'')+(marketInfo.unverified?' · '+marketInfo.unverified+' 筆成交統計待驗證':'')+(report.retryFailed?' · 行情驗證失敗，已停止重查':'')+(report.limited||marketRateSeconds()>0&&(errors||report.retryFailed)?' · Universalis 限流，沿用可用快取':'');
  }catch(e){
@@ -14792,13 +14851,15 @@ function renderRecResults(){
  const {p,missing,errors,pointCount,checked,time,marketInfo,marketReport}=context;
  const marketNote=(marketInfo?.earliest&&time-marketInfo.earliest>60000?' · 部分資料沿用較早快取':'')+(marketInfo?.failedOld?' · '+marketInfo.failedOld+' 筆保留舊行情':'')+(marketReport?.limited?' · '+marketReport.limited+' 筆因限流未更新':'')+(marketReport?.cooldown?' · '+marketReport.cooldown+' 筆近期請求，暫緩重查':'')+(marketInfo?.anomalous?' · '+marketInfo.anomalous+' 筆資料異常已排除':'')+(marketInfo?.unverified?' · '+marketInfo.unverified+' 筆成交統計待驗證':'')+(marketReport?.retryFailed?' · 行情驗證失敗，已停止重查':'');
  const note='<p class="rec-caption">行情取得時間 '+escapeHTML(marketTimeText(time))+escapeHTML(marketNote)+' · '+pointCount+' 個有可計價物品的航點 · 已檢查 '+num(checked)+' 組航線（已略過不可改善排名的分支）'+(missing?' · '+missing+' 種缺少價格，排名可能低估':'')+(errors?' · '+errors+' 筆查價失敗':'')+'</p>';
- if(!recResults.length){$('recResults').innerHTML=note+'<div class="callout">找不到有可計價物品且符合條件的航線。請檢查等級、已解鎖航點、航距、返航限制或行情狀態。</div>';return}
+ if(!recResults.length){$('recResults').innerHTML=note+'<div class="callout">'+(p.required.length?'找不到能包含全部必經航點的航線。請檢查航距或返航限制。':'找不到有可計價物品且符合條件的航線。請檢查等級、已解鎖航點、航距、返航限制或行情狀態。')+'</div>';return}
  $('recResults').innerHTML=note+recResults.map((r,i)=>{
   const detail=r.points.map(pt=>{
-   const it=pt.top,npc=it.npc!=null;
-   return '<div class="rec-detail-row"><div><strong>'+escapeHTML(pt.code)+'</strong> '+escapeHTML(pt.name)+'</div><div class="'+(npc?'item-npc':'')+'">'+renderItemName({...it,trade:!npc,marketPriceAvailable:!npc&&Number.isFinite(it.price)&&it.price>0},(it.tier==='T2'||it.tier==='T3'?' <span class="item-tag '+(it.tier==='T3'?'rare':'tier2')+'">'+it.tier+'</span>':'')+(pt.missing?' <span class="small">・'+pt.missing+' 項無價</span>':''))+'</div><div class="rec-detail-value">'+num(it.price)+(npc?' (NPC)':'')+'</div><div class="'+(pt.warnings.length?'rec-detail-warning':'rec-detail-ok')+'">'+(pt.warnings.length?escapeHTML(pt.warnings.join('／')):'一般回收、運氣達標')+'</div></div>';
+   const it=pt.top,npc=it?.npc!=null;
+   const label='<strong'+(pt.required?' class="rec-required-code"':'')+'>'+escapeHTML(pt.code)+'</strong>'+(pt.required?'<span class="rec-required-badge">必經</span>':'')+' '+escapeHTML(pt.name);
+   if(!it)return '<div class="rec-detail-row"><div>'+label+'</div><div>無可計價物品</div><div class="rec-detail-value">—</div><div class="rec-detail-warning">'+escapeHTML(pt.warnings.join('／'))+'</div></div>';
+   return '<div class="rec-detail-row"><div>'+label+'</div><div class="'+(npc?'item-npc':'')+'">'+renderItemName({...it,trade:!npc,marketPriceAvailable:!npc&&Number.isFinite(it.price)&&it.price>0},(it.tier==='T2'||it.tier==='T3'?' <span class="item-tag '+(it.tier==='T3'?'rare':'tier2')+'">'+it.tier+'</span>':'')+(pt.missing?' <span class="small">・'+pt.missing+' 項無價</span>':''))+'</div><div class="rec-detail-value">'+num(it.price)+(npc?' (NPC)':'')+'</div><div class="'+(pt.warnings.length?'rec-detail-warning':'rec-detail-ok')+'">'+(pt.warnings.length?escapeHTML(pt.warnings.join('／')):'一般回收、運氣達標')+'</div></div>';
   }).join('');
-  return '<article class="rec-result"><div class="rec-result-top"><div><small>'+escapeHTML(r.mapLabel)+'</small><strong>'+escapeHTML(r.mapName)+'</strong></div><div><small>航線</small><strong>'+escapeHTML(r.codes.join(' → '))+'</strong></div><div><small>潛在物品價值</small><strong class="rec-value">'+num(r.score)+'</strong></div><div><small>航距</small><strong>'+r.range+' / '+p.range+'</strong></div><div><small>預估返航</small><strong>'+durationText(r.seconds)+'</strong></div><button type="button" class="build-apply" data-rec-apply="'+i+'">套用航線</button></div><details class="rec-route-details" data-rec-detail="'+i+'"><summary>掉落明細'+(r.points.some(pt=>pt.warnings.length)?' · 部分門檻未達／未知':'')+'</summary>'+detail+'</details></article>';
+  return '<article class="rec-result"><div class="rec-result-top"><div><small>'+escapeHTML(r.mapLabel)+'</small><strong>'+escapeHTML(r.mapName)+'</strong></div><div><small>航線</small><strong>'+r.points.map(pt=>pt.required?'<span class="rec-required-code" title="必經航點">'+escapeHTML(pt.code)+'</span>':escapeHTML(pt.code)).join(' → ')+'</strong></div><div><small>潛在物品價值</small><strong class="rec-value">'+(r.points.some(pt=>pt.top)?num(r.score):'—')+'</strong></div><div><small>航距</small><strong>'+r.range+' / '+p.range+'</strong></div><div><small>預估返航</small><strong>'+durationText(r.seconds)+'</strong></div><button type="button" class="build-apply" data-rec-apply="'+i+'">套用航線</button></div><details class="rec-route-details" data-rec-detail="'+i+'"><summary>掉落明細'+(r.points.some(pt=>pt.warnings.length)?' · 部分門檻未達／未知':'')+'</summary>'+detail+'</details></article>';
  }).join('');
  $('recResults').querySelectorAll('[data-rec-apply]').forEach(b=>b.onclick=()=>applyRecommendation(Number(b.dataset.recApply)));
  $('recResults').querySelectorAll('[data-rec-detail]').forEach(details=>{
