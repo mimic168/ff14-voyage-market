@@ -54,7 +54,6 @@ html{scrollbar-gutter:stable}
 .route-target b{color:#e4edf2;font-variant-numeric:tabular-nums}
 .route-target.met{background:#173d3c;border-color:#3a7870;color:#a4e7da}
 .route-target.met b{color:#b7f1df}
-.route-help{font-size:12px;color:var(--muted);margin:10px 0 0}
 .sector-btn .route-num{position:absolute;top:3px;right:4px;display:grid;place-items:center;min-width:14px;height:14px;padding:0 2px;font-size:9px;border-radius:3px;color:#103c38;background:#b4e7db;line-height:1}
 .sector-btn:disabled{opacity:.62}
 .point.static{display:inline-block;cursor:default}.point.static:hover{background:#18313c}
@@ -250,7 +249,7 @@ footer,.dim{color:var(--muted)}
 @media(max-width:760px){.analytics-notice{padding:10px 15px;flex-wrap:wrap;gap:7px}.analytics-actions{margin-left:auto}}
 
 /* 頁尾入口：統計偏好、資料致謝與作者聯絡。 */
-.footer-links{display:flex;align-items:center;gap:16px;margin-top:9px;flex-wrap:wrap}
+.footer-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .analytics-dialog{max-width:540px}
 .analytics-dialog>p{margin:16px 0;line-height:1.7}
 .analytics-control{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:14px}
@@ -348,6 +347,7 @@ button.copy-name.copy-failed .copy-glyph::after{display:none}
 .copy-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(pointer:coarse),(max-width:760px){.item-action{width:20px;height:20px;opacity:1}button.copy-name{width:20px;height:20px;opacity:1}}
 
+.market-anomaly{color:#f2a6a8;font-size:12px;font-weight:600;white-space:nowrap}.market-noquote{font-size:12px;color:var(--muted);white-space:nowrap}
 </style></head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-mark" aria-hidden="true"><i></i><b>✦</b></div><div><h1>FF14 航行探索情報站</h1><p>繁中服・7.3 航行探索資料庫</p></div></div></header>
@@ -357,7 +357,6 @@ button.copy-name.copy-failed .copy-glyph::after{display:none}
 <div class="sidebar-heading">航行類型</div><div class="mode-tabs"><button class="mode active" data-mode="sub"><span>◈</span> 潛水艇</button><button class="mode" data-mode="air"><span>✧</span> 飛空艇</button></div>
 <div class="sidebar-heading map-head">探索航區</div><nav id="maps" aria-label="探索航區"></nav>
 <div class="sidebar-heading market-label">行情範圍</div><label for="world" class="small">資料中心／伺服器</label><select id="world"></select>
-<div class="side-tip"><span class="mini-label">市場資料</span><p>價格由玩家回報，非遊戲內即時價格。切換航點沿用本分頁快取，已取得的行情 60 秒內不重查。未提供行情不等於物品不存在。</p></div>
 </aside>
 <section class="workspace">
 <div class="hero"><div><div class="eyebrow" id="breadcrumb">潛水艇 / 航區 01</div><h2 id="mapname">第一張海圖</h2><p id="mapenglish"></p></div><div class="hero-meta"><div><span>探索點</span><strong id="sectorcount">—</strong></div><div><span>需求等級</span><strong id="rankrange">—</strong></div></div></div>
@@ -377,10 +376,10 @@ button.copy-name.copy-failed .copy-glyph::after{display:none}
 <label class="rec-field">航行距離<input id="recRange" type="number" min="1" max="9999" step="1" inputmode="numeric"></label>
 <label class="rec-field">運氣<input id="recFavor" type="number" min="0" max="999" step="1" inputmode="numeric"></label>
 </div>
-<p class="rec-caption" id="recPresetNote">首次預填 R135 的 4254 全改範例，請依遊戲內實際數值調整。</p>
+<p class="rec-caption" id="recPresetNote">預填：R135・4254 全改</p>
 <div class="rec-section-label">可探索航區</div>
 <div id="recMaps" class="rec-map-grid"></div>
-<details class="rec-point-settings"><summary>限制已解鎖航點（預設勾選全圖）</summary><div class="rec-point-toolbar"><select id="recPointMap" aria-label="選擇航區"></select><button type="button" id="recPointsAll" class="outline">全選</button><button type="button" id="recPointsNone" class="outline">清除</button></div><div id="recPoints" class="rec-point-grid"></div><p class="rec-caption">排除尚未解鎖或不想前往的航點；只會試算已勾選的航點。</p></details>
+<details class="rec-point-settings"><summary>限制已解鎖航點（預設勾選全圖）</summary><div class="rec-point-toolbar"><select id="recPointMap" aria-label="選擇航區"></select><button type="button" id="recPointsAll" class="outline">全選</button><button type="button" id="recPointsNone" class="outline">清除</button></div><div id="recPoints" class="rec-point-grid"></div></details>
 <div class="rec-options">
 <label class="rec-field">價格依據<select id="recPrice"><option value="min">最低掛單單價</option><option value="avg">平均成交價（近 4 天）</option></select></label>
 <label class="rec-field">返航限制<select id="recDeadline"><option value="0">不限時間</option><option value="24">24 小時內</option><option value="36">36 小時內</option><option value="48">48 小時內</option><option value="60">60 小時內</option><option value="72">72 小時內</option></select></label>
@@ -388,12 +387,11 @@ button.copy-name.copy-failed .copy-glyph::after{display:none}
 <div class="rec-action"><button type="button" id="recRun" class="primary">取得行情並試算航線</button><p id="recProgress" class="rec-progress" role="status">尚未試算</p></div>
 </section>
 <section class="panel">
-<div class="panel-head"><div><h3>推薦航線</h3><p>潛在物品價值由高到低 · 最多 20 條</p></div><span id="recScope" class="small"></span></div>
-<p id="recResultNote" class="rec-caption">每個航點只計入符合探索門檻、具有行情或 NPC 收購價的最高單價物品各一件；不是預期收益，也不保證能取得。未標階級的物品暫按一般掉落計算；回收及運氣只標示門檻，不折算成機率。返航限制以最短航距的順序為準。</p>
+<div class="panel-head"><div><h3>推薦航線</h3><p>每航點最高單價 × 1 · 最多 20 條</p></div><span id="recScope" class="small"></span></div>
 <div class="rec-results" id="recResults" aria-live="polite"><div class="callout">輸入機體數值後開始試算。</div></div>
 </section>
 </div>
-<div id="copyLive" class="copy-live" role="status" aria-live="polite"></div><footer><div><strong>行情說明</strong><p>市場行情由 Universalis 提供，價格為單件未稅，近 4 天成交統計依 NQ／HQ 成交量加權。沒有資料顯示「—」，不視為零。八種沉船飾品的最低掛單單價欄以「(NPC)」標示 NPC 收購價，非市場掛單價。</p><p>本站為非官方玩家工具。掉落物與門檻為社群資料整理，稀有品不保證取得。T2／T3 標示為該品在對應探索點的掉落階級，依社群紀錄整理；同時具有兩種階級會並列。</p><div class="footer-links"><button id="analyticsSettings" class="analytics-link">使用統計設定</button><button id="creditsSettings" class="analytics-link">致謝</button><a class="analytics-link" href="https://www.threads.com/@silverflag8624" target="_blank" rel="noopener noreferrer">聯絡作者：貓蟲</a></div></div><span>© SQUARE ENIX</span></footer>
+<div id="copyLive" class="copy-live" role="status" aria-live="polite"></div><footer><div><div class="footer-links"><button id="analyticsSettings" class="analytics-link">使用統計設定</button><button id="creditsSettings" class="analytics-link">致謝</button><a class="analytics-link" href="https://www.threads.com/@silverflag8624" target="_blank" rel="noopener noreferrer">聯絡作者：貓蟲</a></div></div><span>© SQUARE ENIX</span></footer>
 </section>
 </main>
 <dialog id="helpDialog" aria-labelledby="analyticsHeading" class="analytics-dialog"><div class="dialog-top"><h2 id="analyticsHeading">使用統計</h2><button type="button" id="closeHelp" class="dialog-close" aria-label="關閉使用統計" title="關閉"><span aria-hidden="true">×</span></button></div><p>經同意後，本站使用 <a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW" target="_blank" rel="noopener">Google Analytics 4</a> 記錄頁面瀏覽、航點組合、航速、配裝條件、航線推薦、行情與物品點擊等功能操作。Google Analytics 可能使用 Cookie 或瀏覽器識別資訊；不傳送搜尋原文、角色名稱或本機檔案路徑。不影響查價與試算功能，可隨時停用。</p><div class="analytics-control"><p id="analyticsStatus">目前關閉</p><button id="analyticsToggle" class="analytics-switch" type="button" role="switch" aria-label="使用統計" aria-checked="false"><span class="switch-track" aria-hidden="true"></span><span id="analyticsToggleLabel">關閉</span></button></div></dialog>
@@ -13768,7 +13766,7 @@ function routeResult(){
  const chips=route.order.map(x=>'<span aria-hidden="true">→</span><button type="button" class="route-chip" data-remove="'+x.code+'" title="移除 '+escapeHTML(x.zh||x.name)+'">'+x.code+'<small>'+escapeHTML(x.zh||x.name)+'</small> ×</button>').join('');
  const targets=[24,36,48].map(h=>{const need=requiredSpeed(route,h);return '<span class="route-target '+(valid&&time<=h*3600?'met':'')+'">'+h+' 小時內 <b>速度 '+num(need)+'</b></span>'}).join('');
  const stats=air?airStatLabels(max):[['探索 T2',max('t2')??'—'],['探索 T3',max('t3')??'—'],['一般回收',max('normal')??'—'],['最佳回收',max('opt')??'—'],['運氣',max('favor')??'—']];
- $('routeOutput').innerHTML='<div class="route-order"><span>出發</span>'+chips+'</div><div class="route-stats">'+metric('最低需求航行距離',num(route.range),'移動＋探索',true)+metric('預估航行時間',durationText(time),valid?'含固定 12 小時':'請輸入正整數速度',true)+metric('青磷水',num(fuel),'合計消耗')+metric('需求等級',num(rank),'基礎經驗 '+num(xp))+'</div><div class="route-targets"><span>目標返航時間</span>'+targets+'</div><div class="detail-stats">'+stats.map(([k,v])=>'<span>'+k+' <b>'+escapeHTML(v)+'</b></span>').join('')+'</div><p class="route-help">'+(air?'飛空艇距離及時間依社群公式估算；T1／T2／T3 為不同掉落池，非累加，實際判定可能受隨機因素影響。數值來自日本歷史資料，請以遊戲內結果為準。':'潛水艇依三維座標與社群公式估算；同距離時優先選較快路線。請以遊戲內顯示為準。')+' 各航點掉落物合併列於下方；並非每趟必定取得。</p>';
+ $('routeOutput').innerHTML='<div class="route-order"><span>出發</span>'+chips+'</div><div class="route-stats">'+metric('最低需求航行距離',num(route.range),'移動＋探索',true)+metric('預估航行時間',durationText(time),valid?'含固定 12 小時':'請輸入正整數速度',true)+metric('青磷水',num(fuel),'合計消耗')+metric('需求等級',num(rank),'基礎經驗 '+num(xp))+'</div><div class="route-targets"><span>目標返航時間</span>'+targets+'</div><div class="detail-stats">'+stats.map(([k,v])=>'<span>'+k+' <b>'+escapeHTML(v)+'</b></span>').join('')+'</div>';
  $('routeOutput').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>switchSector(b.dataset.remove));
 }
 // Four component slots, each 10 variants; exhaustive enumeration includes mixed normal/modified builds.
@@ -13861,13 +13859,13 @@ function renderBuild(){
  if(air&&buildState.goal==='airCustom'&&['airSur','airRet','airFavor'].some(k=>{const v=Number(buildState[k]);return !Number.isInteger(v)||v<0||v>999})){buildResults=[];box.innerHTML='<div class="build-warning">自訂性能請輸入 0–999 的整數（0 表示不另限制）。</div>';return}
  const req=buildRequirements(ss,route,buildState.goal,deadline,buildState,type);
  const header='<div class="build-requirements"><strong>本航線要求</strong>'+buildOptionLabels(req)+'<span>需求等級 <b>R'+req.rank+'</b></span><span>載量上限 <b>'+rankData.capacity+'</b></span></div>';
- const warning=req.missing.length?'<div class="build-warning">以下門檻仍缺少資料（'+escapeHTML(req.missing.join('；'))+'），結果僅保證符合已知條件，請在遊戲內確認。</div>':'';
+ const warning=req.missing.length?'<div class="build-warning">門檻資料缺漏（'+escapeHTML(req.missing.join('；'))+'）</div>':'';
  if(rank<req.rank){buildResults=[];box.innerHTML=header+warning+'<div class="build-warning">目前 R'+rank+' 無法前往這條航線，需要 R'+req.rank+' 以上。</div>';return}
  if(air&&req.maxSur!=null&&req.maxSur<req.surveillance){buildResults=[];box.innerHTML=header+warning+'<div class="build-warning">所選航點的入場門檻與探索分組區間無法同時滿足；可換成其他掉落目標或減少航點。</div>';return}
  const result=enumerateBuilds(rank,req,buildState.parts,buildState.sort,type);
  buildResults=result.matches;
  if(!buildResults.length){
-  box.innerHTML=header+warning+'<div class="build-warning">找不到符合全部條件的配裝。'+(result.legal?(air?'可試著切換掉落目標、降低回收要求、放寬返航時間、減少航點或提高等級（入場門檻不可取消）。':'可試著降低回收要求、放寬返航時間、允許混搭、減少航點或提高等級。'):(air?'目前等級或載量無法組成可用配裝。':'目前等級／載量與零件類型無法組成可用的配裝，請放寬零件類型。'))+'</div><p class="build-caption">已檢查 '+num(result.legal)+' 種符合等級、載量且可航行的組合；沒有將不達標配裝當作解答。</p>';
+  box.innerHTML=header+warning+'<div class="build-warning">找不到符合條件的配裝。</div><p class="build-caption">已檢查 '+num(result.legal)+' 組</p>';
   return;
  }
  const pages=Math.ceil(buildResults.length/BUILD_PAGE_SIZE);
@@ -13878,7 +13876,7 @@ function renderBuild(){
   return '<tr><td><span class="build-code">'+escapeHTML(r.code)+'</span><span class="build-parts" title="'+escapeHTML(r.parts.map(p=>p.name).join('／'))+'">'+escapeHTML(r.parts.map(p=>p.short).join('／'))+'</span></td>'+[stat.surveillance,stat.retrieval,stat.speed,stat.range,stat.favor].map((v,j)=>'<td class="number '+(j===2?'build-optimal':'')+'">'+num(v)+'</td>').join('')+'<td class="number">'+r.capacity+'</td><td class="number">'+durationText(voyageSeconds(route,stat.speed))+'</td><td><button class="build-apply '+(active?'applied':'')+'" data-build="'+(start+i)+'">'+(active?'已套用':'套用航速')+'</button></td></tr>';
  }).join('');
  const status='<div class="build-status"><strong>'+num(buildResults.length)+' 組'+(req.missing.length?'符合已知條件':'符合條件')+'</strong> ・ 已檢查 '+num(result.legal)+' 組</div>';
- box.innerHTML=header+warning+status+'<div class="build-table-wrap"><table class="build-table"><colgroup><col style="width:27%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:18%"><col style="width:13%"></colgroup><thead><tr><th>配裝（'+(air?'體／艤／首／尾':'體／尾／首／橋')+'）</th><th class="number">探索</th><th class="number">回收</th><th class="number">航速</th><th class="number">航距</th><th class="number">運氣</th><th class="number">載量</th><th class="number">預估返航</th><th>套用</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="build-footer"><span class="small">第 '+(start+1)+'–'+Math.min(start+BUILD_PAGE_SIZE,buildResults.length)+' 組</span><div class="pagination"><button id="buildPrev" class="outline" '+(buildState.page<=1?'disabled':'')+'>上一頁</button><span class="small">'+buildState.page+' / '+pages+'</span><button id="buildNext" class="outline" '+(buildState.page>=pages?'disabled':'')+'>下一頁</button></div></div><p class="build-caption">'+(air?'配裝碼順序：船體／艤裝／船首／船尾；1 野馬、2 無敵、3 企業、4 無敵改、5 奧德賽、6 塔塔諾拉、7 威爾特甘斯。入場門檻不可取消；最佳／一般回收及高階掉落套用日本判定表（雲海13之 T3 配裝目標保守取 64）。T1／T2 區間為未受隨機因素影響時的名目判定，不保證實際掉落。載量不是價格，返航時間為社群公式估算。':'配裝碼順序：船體／船尾／船首／艦橋；1 鯊魚、2 甲鱟、3 鬚鯨、4 腔棘魚、5 希爾德拉；+ 表示改型。載量是機體零件容量，並非價格。稀有物優先＝T3 與運氣達標、不限制回收；一般／最佳回收則再加上相應回收門檻。T2 優先改採 T2 探索門檻並滿足運氣；航速優先僅限制航距、等級與載量。試算以已選航線及已知門檻為準，不代表掉落率或收益最大化。')+'</p>';
+ box.innerHTML=header+warning+status+'<div class="build-table-wrap"><table class="build-table"><colgroup><col style="width:27%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:18%"><col style="width:13%"></colgroup><thead><tr><th>配裝（'+(air?'體／艤／首／尾':'體／尾／首／橋')+'）</th><th class="number">探索</th><th class="number">回收</th><th class="number">航速</th><th class="number">航距</th><th class="number">運氣</th><th class="number">載量</th><th class="number">預估返航</th><th>套用</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="build-footer"><span class="small">第 '+(start+1)+'–'+Math.min(start+BUILD_PAGE_SIZE,buildResults.length)+' 組</span><div class="pagination"><button id="buildPrev" class="outline" '+(buildState.page<=1?'disabled':'')+'>上一頁</button><span class="small">'+buildState.page+' / '+pages+'</span><button id="buildNext" class="outline" '+(buildState.page>=pages?'disabled':'')+'>下一頁</button></div></div>';
  $('buildPrev').onclick=()=>{buildState.page--;renderBuild()};
  $('buildNext').onclick=()=>{buildState.page++;renderBuild()};
  box.querySelectorAll('[data-build]').forEach(button=>button.onclick=()=>{
@@ -13944,8 +13942,7 @@ function renderMap(){
   let details='<div class="selection-title"><span class="selection-code">'+s.code+'</span><strong>'+escapeHTML(s.zh||s.name)+'</strong><span class="en">'+escapeHTML(s.name)+'</span></div><div class="detail-meta"><span>需求等級 <b>'+s.rank+'</b></span><span>前置探索 <b>'+escapeHTML(s.unlockZh)+'</b></span><span>經驗值 <b>'+num(s.xp)+'</b></span><span>青磷水 <b>'+num(s.fuel)+'</b></span></div>';
   const st=s.stats;
   if(st)details+='<div class="detail-stats">'+(m.type==='sub'?[['探索 T2',st.t2],['探索 T3',st.t3],['一般回收',st.normal],['最佳回收',st.opt],['運氣',st.favor]]:airStatLabels(k=>st[k])).map(([k,v])=>'<span>'+k+' <b>'+escapeHTML(v??'—')+'</b></span>').join('')+'</div>';
-  if(m.type==='air')details+='<p class="route-help">T1 可／T2 良／T3 優為不同物品池；未分類或僅舊表記錄的物品請以實際回報為準。'+(s.code==='13'?' T3 來源另有 64 的記載，配裝保守採 64。':'')+'</p>';
-  if(m.id==='deep'&&['J','O','T'].includes(s.code))details+='<div class="callout">解鎖第 '+({J:2,O:3,T:4}[s.code])+' 艘潛水艇。探索成功不保證一次取得解鎖。</div>';
+  if(m.id==='deep'&&['J','O','T'].includes(s.code))details+='<div class="callout">解鎖第 '+({J:2,O:3,T:4}[s.code])+' 艘潛水艇。</div>';
   $('selectedInfo').innerHTML=details;
  }else if(!settings.route){
   $('selectedInfo').innerHTML='<div class="selection-title"><strong>全圖掉落物品</strong></div><p class="small">相同物品合併顯示，點選掉落點代碼即可切換。'+'</p>';
@@ -14010,6 +14007,16 @@ function airPointTitle(r,c){
  const groups=r.airGroups[c]||[];
  return c+'：'+(groups.length?groups.join('／'):'分組未確認')+(r.airLegacy.includes(c)?'，僅舊表記錄':'');
 }
+function marketCell(p,key,trade){
+ const anomaly='<span class="market-anomaly" title="行情來源伺服器或掛單資料不一致，無法驗證">資料異常</span>';
+ if(trade&&isAnomaly(p))return anomaly;
+ if(trade&&p.statisticsUnverified&&['avg','vol'].includes(key))return '<span class="market-anomaly" title="已驗證詳細掛單最低價，但四日成交統計尚無法驗證">資料異常</span>';
+ if(key==='world')return worldName(p.world);
+ if(key==='min'&&p.verifiedListing&&p.min!=null)return '<span title="已使用詳細掛單 API 驗證">'+num(p.min)+'</span>';
+ if(trade&&key==='min'&&p.min==null&&p.status==='empty')return '<span class="market-noquote" title="目前無已知掛單">無掛單</span>';
+ if(trade&&key==='min'&&p.status==='missing')return '<span class="market-noquote" title="無市場資料">無資料</span>';
+ return key==='vol'?vol(p.vol):num(p[key]);
+}
 function renderTable(){
  const rows=visibleRows(),pages=Math.max(1,Math.ceil(rows.length/settings.pageSize));settings.page=Math.min(settings.page,pages);
  let start=(settings.page-1)*settings.pageSize,selected=rows.slice(start,start+settings.pageSize);
@@ -14025,38 +14032,127 @@ function renderTable(){
   };
   const pointTitle=c=>air?airPointTitle(r,c):c+' '+[r.tier2.includes(c)?'T2':'',r.rare.includes(c)?'T3':''].filter(Boolean).join(' / ');
   const pointHTML=c=>settings.route?'<span class="point static" title="'+escapeHTML(pointTitle(c))+'">'+escapeHTML(pointLabel(c))+'</span>':'<button class="point" data-jump="'+c+'" title="'+escapeHTML(air?pointTitle(c):'查看探索點 '+c)+'">'+escapeHTML(air&&!sector()?pointLabel(c):c)+'</button>';
-  return '<tr><td><span class="item-label'+(npcPrice!=null?' item-npc':r.trade===false?' item-untradable':'')+'">'+renderItemName({...r,marketPriceAvailable:[p.min,p.avg].some(v=>Number.isFinite(v)&&v>0)},tags+state)+'</span></td><td><span class="point-list">'+r.points.map(pointHTML).join('')+'</span></td><td class="number '+(minPrice!=null?'price':'dim')+'">'+num(minPrice)+(npcPrice!=null?'<span class="npc-suffix">(NPC)</span>':'')+'</td><td class="number '+(p.avg!=null?'':'dim')+'">'+num(p.avg)+'</td><td class="number '+(p.vol!=null?'':'dim')+'">'+vol(p.vol)+'</td><td class="'+(p.world?'':'dim')+'">'+worldName(p.world)+'</td></tr>';
+  return '<tr><td><span class="item-label'+(npcPrice!=null?' item-npc':r.trade===false?' item-untradable':'')+'">'+renderItemName({...r,marketPriceAvailable:[p.min,p.avg].some(v=>Number.isFinite(v)&&v>0)},tags+state)+'</span></td><td><span class="point-list">'+r.points.map(pointHTML).join('')+'</span></td><td class="number '+(minPrice!=null?'price':'dim')+'">'+(npcPrice!=null?num(npcPrice):marketCell(p,'min',r.trade))+(npcPrice!=null?'<span class="npc-suffix">(NPC)</span>':'')+'</td><td class="number '+(p.avg!=null?'':'dim')+'">'+marketCell(p,'avg',r.trade)+'</td><td class="number '+(p.vol!=null?'':'dim')+'">'+marketCell(p,'vol',r.trade)+'</td><td class="'+(p.world?'':'dim')+'">'+marketCell(p,'world',r.trade)+'</td></tr>';
  }).join(''):'<tr><td colspan="6" class="empty">沒有符合篩選條件的物品。</td></tr>';
  $('loot').querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{switchSector(b.dataset.jump);$('sectorGrid').scrollIntoView({behavior:'smooth',block:'center'})});
  $('rowcount').textContent=rows.length?('第 '+(start+1)+'–'+(start+selected.length)+' 筆，共 '+rows.length+' 筆'):'0 筆';
  $('pageLabel').textContent=settings.page+' / '+pages;$('prev').disabled=settings.page<=1;$('next').disabled=settings.page>=pages;
 }
 function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error)}
-// Restrict the aggregated values to the selected scope: no cross-scope fallback.
-function combine(row,level,scope=settings.world){
- const qualities=[row.nq,row.hq].filter(Boolean);
- const listings=qualities.map(q=>q.minListing?.[level]).filter(l=>Number.isFinite(l?.price)&&l.price>0).sort((a,b)=>a.price-b.price);
- const stats=qualities.map(q=>({p:q.averageSalePrice?.[level]?.price,v:q.dailySaleVelocity?.[level]?.quantity}));
- const volumes=stats.map(s=>s.v).filter(v=>Number.isFinite(v)&&v>=0);
- const valid=stats.filter(s=>Number.isFinite(s.p)&&s.p>0&&Number.isFinite(s.v)&&s.v>0);
- const sum=valid.reduce((a,s)=>a+s.v,0);
- return {min:listings[0]?.price,world:level==='world'&&listings.length?Number(scope):listings[0]?.worldId,avg:sum?valid.reduce((a,s)=>a+s.p*s.v,0)/sum:undefined,vol:volumes.length?volumes.reduce((a,v)=>a+v,0):undefined};
+// 驗證所選繁中伺服器／資料中心，不採用 region 或其他世界的行情。
+const DC='陸行鳥';
+const isTaiwanWorld=id=>Number.isInteger(Number(id))&&worlds.some(w=>typeof w.id==='number'&&w.id===Number(id));
+const isWorldInScope=(id,scope)=>isTaiwanWorld(id)&&(scope===DC||Number(id)===Number(scope));
+const invalidQuote=(queried=Date.now())=>({status:'anomaly',queried});
+const isAnomaly=p=>p?.status==='anomaly';
+function parseTimestamp(v){const t=Number(v);return Number.isFinite(t)&&t>0?(t<1e11?t*1000:t):null}
+function marketParseResult(result,scope){
+ const level=scope===DC?'dc':'world', candidates=[];
+ const upload=Array.isArray(result?.worldUploadTimes)?result.worldUploadTimes:[];
+ // 只驗證所選行情層級；region 可能涵蓋其他資料中心，不混用。
+ // 單服回應允許省略 worldId（由已選伺服器推定），但不能給出不同或無效 ID。
+ for(const quality of ['nq','hq']){
+  const listing=result?.[quality]?.minListing?.[level];
+  const recent=result?.[quality]?.recentPurchase?.[level];
+  if(listing){
+   const price=Number(listing.price),wid=listing.worldId;
+   if(wid!=null&&!isWorldInScope(wid,scope))return invalidQuote();
+   if(Number.isFinite(price)&&price>0&&scope===DC&&wid==null)return invalidQuote();
+  }
+  if(recent?.worldId!=null&&!isWorldInScope(recent.worldId,scope))return invalidQuote();
+ }
+ // 上傳時間可能列出多個繁中服；明確出現其他地區 ID 時整筆視為異常。
+ if(upload.some(x=>x?.worldId!=null&&!isTaiwanWorld(x.worldId)))return invalidQuote();
+ // Only use the selected scope; no fallback to a whole-region estimate for a single world.
+ const getVolume=quality=>{
+  const raw=result?.[quality]?.dailySaleVelocity?.[level]?.quantity;
+  return typeof raw==='number'&&Number.isFinite(raw)&&raw>=0?raw:null;
+ };
+ const nqVolume=getVolume('nq'),hqVolume=getVolume('hq');
+ const dailyVolume=nqVolume===null&&hqVolume===null?null:(nqVolume??0)+(hqVolume??0);
+ const getAverage=quality=>{
+  const raw=result?.[quality]?.averageSalePrice?.[level]?.price;
+  return typeof raw==='number'&&Number.isFinite(raw)&&raw>0?raw:null;
+ };
+ const nqAverage=getAverage('nq'),hqAverage=getAverage('hq');
+ // The upstream 4-day averages are unit-weighted per quality. Combine with matching daily unit volumes.
+ // A quality with no average and positive sales makes a combined average impossible.
+ let averagePrice=null;
+ if(nqAverage!==null&&hqAverage!==null&&nqVolume!==null&&hqVolume!==null&&nqVolume+hqVolume>0){
+  averagePrice=(nqAverage*nqVolume+hqAverage*hqVolume)/(nqVolume+hqVolume);
+ }else if(nqAverage!==null&&hqAverage===null&&!(hqVolume>0)){averagePrice=nqAverage;}
+ else if(hqAverage!==null&&nqAverage===null&&!(nqVolume>0)){averagePrice=hqAverage;}
+ const volumes={dailyVolume,nqVolume,hqVolume,averagePrice,nqAverage,hqAverage};
+ for(const [quality,hq] of [['nq',false],['hq',true]]){
+  const listing=result?.[quality]?.minListing?.[level];
+  const price=Number(listing?.price);
+  if(listing&&Number.isFinite(price)&&price>0)candidates.push({price,world:Number(listing.worldId??scope),hq});
+ }
+ if(!candidates.length){const last=upload.map(x=>parseTimestamp(x.timestamp)).filter(Boolean);return {status:last.length||dailyVolume!==null||nqAverage!==null||hqAverage!==null?'empty':'missing',timestamp:last.length?Math.max(...last):null,queried:Date.now(),...volumes}}
+ candidates.sort((a,b)=>a.price-b.price);const min=candidates[0],u=upload.find(x=>Number(x.worldId)===min.world);
+ return {status:'ok',...min,timestamp:parseTimestamp(u?.timestamp),queried:Date.now(),...volumes};
+}
+// Detailed endpoint: validate the individual listing's world and price rather than trust aggregate minPrice.
+// Do not substitute listing averages or detailed endpoint defaults for the 4-day aggregate sales statistics.
+function marketParseDetailedQuote(row,scope,previous){
+ if(!row||!Array.isArray(row.listings))return null;
+ const rootWorld=row.worldID??row.worldId;
+ if(rootWorld!=null&&!isWorldInScope(rootWorld,scope))return invalidQuote();
+ if(scope===DC&&row.dcName!=null&&row.dcName!==DC)return invalidQuote();
+ const upload=row.worldUploadTimes;
+ if(upload&&typeof upload==='object'&&!Array.isArray(upload)&&Object.keys(upload).some(id=>!isTaiwanWorld(id)))return invalidQuote();
+ const candidates=[];
+ for(const l of row.listings){
+  const price=l?.pricePerUnit,wid=l?.worldID??l?.worldId??(scope===DC?null:(rootWorld??scope));
+  if(!l||!Number.isFinite(price)||price<=0||typeof l.hq!=='boolean'||!isWorldInScope(wid,scope))return invalidQuote();
+  candidates.push({price,world:Number(wid),hq:l.hq,timestamp:parseTimestamp(l.lastReviewTime??upload?.[wid]??row.lastUploadTime)});
+ }
+ const min=candidates.sort((a,b)=>a.price-b.price)[0];
+ // If the server supplies a positive all-listings minimum, require the selected raw listing to agree.
+ if(Number.isFinite(row.minPrice)&&row.minPrice>0&&(!min||row.minPrice!==min.price))return invalidQuote();
+ if(row.hasData===false&&min)return invalidQuote();
+ const timestamp=parseTimestamp(row.lastUploadTime);
+ const statsUnverified=isAnomaly(previous)||previous?.statisticsUnverified===true;
+ const stats=statsUnverified?{statisticsUnverified:true}:Object.fromEntries(['dailyVolume','nqVolume','hqVolume','averagePrice','nqAverage','hqAverage'].filter(k=>Number.isFinite(previous?.[k])).map(k=>[k,previous[k]]));
+ if(min)return {status:'ok',...min,queried:Date.now(),verifiedListing:true,...stats};
+ // Genuine empty listing list is distinct from missing source data. A contradictory or unavailable response
+ // cannot clear an existing anomaly.
+ const hasData=row.hasData===true||(row.hasData!==false&&!!timestamp)||Object.keys(stats).some(k=>k!=='statisticsUnverified');
+ if(statsUnverified&&!hasData)return null;
+ return {status:hasData?'empty':'missing',timestamp,queried:Date.now(),verifiedListing:true,...stats};
+}
+function compactMarketQuote(p,scope){
+ return cleanMarketData({status:p.status,min:p.price,avg:p.averagePrice,vol:p.dailyVolume,world:p.world,verifiedListing:p.verifiedListing,statisticsUnverified:p.statisticsUnverified},scope);
+}
+function marketAggregateQuote(row,scope){
+ return compactMarketQuote(row?marketParseResult(row,scope):{status:'missing'},scope);
+}
+function marketDetailQuote(row,scope,previous){
+ const quote=marketParseDetailedQuote(row,scope,{status:previous?.status,statisticsUnverified:previous?.statisticsUnverified,dailyVolume:previous?.vol,averagePrice:previous?.avg});
+ return quote?compactMarketQuote(quote,scope):null;
 }
 // 同分頁、同伺服器的共享行情：導覽沿用快取，主動更新至少相隔 60 秒。
 // 只儲存必要的行情欄位及時間，不將行情或使用者設定混入 HTML。
-const MARKET_FRESH_MS=60000,MARKET_MAX_AGE=86400000,MARKET_BATCH_SIZE=50,MARKET_RETRY_MS=10000;
-const MARKET_SESSION_PREFIX='voyage-market-session-v2:',MARKET_RATE_KEY='voyage-market-rate-v2';
+const MARKET_FRESH_MS=60000,MARKET_MAX_AGE=86400000,MARKET_BATCH_SIZE=50,MARKET_RETRY_MS=MARKET_FRESH_MS;
+const MARKET_VERIFY_STAGES=[{delay:3000,detail:false},{delay:3000,detail:true},{delay:5000,detail:false},{delay:5000,detail:true}];
+const MARKET_SESSION_PREFIX='voyage-market-session-v3:',MARKET_RATE_KEY='voyage-market-rate-v2';
 const marketLoadedScopes=new Set(),marketAttempts=new Map();
 let marketRateUntil=0,marketGate=Promise.resolve();
 const marketKey=(scope,id)=>scope+':'+id;
 function marketSessionRead(key){try{return JSON.parse(sessionStorage.getItem(key)||'null')}catch{return null}}
 function marketSessionWrite(key,data){try{sessionStorage.setItem(key,JSON.stringify(data))}catch{}}
-function cleanMarketData(raw){
- const data={};
- if(Number.isFinite(raw?.min)&&raw.min>0)data.min=raw.min;
- if(Number.isFinite(raw?.avg)&&raw.avg>0)data.avg=raw.avg;
- if(Number.isFinite(raw?.vol)&&raw.vol>=0)data.vol=raw.vol;
+function cleanMarketData(raw,scope){
+ if(raw?.status==='anomaly'||(raw?.world!=null&&!isWorldInScope(raw.world,scope))||
+    (Number.isFinite(raw?.min)&&raw.min>0&&!isWorldInScope(raw.world,scope)))return {status:'anomaly'};
+ const data={status:['ok','empty','missing'].includes(raw?.status)?raw.status:'missing'};
+ if(Number.isFinite(raw?.min)&&raw.min>0){data.min=raw.min;data.status='ok'}
  if(Number.isFinite(raw?.world)&&raw.world>0)data.world=raw.world;
+ if(raw?.verifiedListing===true)data.verifiedListing=true;
+ if(raw?.statisticsUnverified===true)data.statisticsUnverified=true;
+ else{
+  if(Number.isFinite(raw?.avg)&&raw.avg>0)data.avg=raw.avg;
+  if(Number.isFinite(raw?.vol)&&raw.vol>=0)data.vol=raw.vol;
+ }
  return data;
 }
 function marketLoadScope(scope){
@@ -14066,7 +14162,7 @@ function marketLoadScope(scope){
  if(saved?.v===1){
   if(Array.isArray(saved.records))for(const row of saved.records){
    if(!Array.isArray(row)||!validIds.has(row[0])||!Number.isFinite(row[1])||row[1]<=0||row[1]>now+60000||now-row[1]>MARKET_MAX_AGE*2)continue;
-   cache.set(marketKey(scope,row[0]),{time:row[1],data:cleanMarketData(row[2]),refreshFailed:row[3]===true});
+   cache.set(marketKey(scope,row[0]),{time:row[1],data:cleanMarketData(row[2],scope),refreshFailed:row[3]===true});
   }
   if(Array.isArray(saved.attempts))for(const row of saved.attempts){
    if(Array.isArray(row)&&validIds.has(row[0])&&Number.isFinite(row[1])&&row[1]<=now&&now-row[1]<MARKET_RETRY_MS)marketAttempts.set(marketKey(scope,row[0]),row[1]);
@@ -14077,7 +14173,7 @@ function marketLoadScope(scope){
 }
 function marketPersistScope(scope){
  const prefix=scope+':',now=Date.now(),records=[],attempts=[];
- for(const [key,c] of cache)if(key.startsWith(prefix)&&Number.isFinite(c.time)&&now-c.time<=MARKET_MAX_AGE*2)records.push([Number(key.slice(prefix.length)),c.time,cleanMarketData(c.data),c.refreshFailed===true]);
+ for(const [key,c] of cache)if(key.startsWith(prefix)&&Number.isFinite(c.time)&&now-c.time<=MARKET_MAX_AGE*2)records.push([Number(key.slice(prefix.length)),c.time,cleanMarketData(c.data,scope),c.refreshFailed===true]);
  for(const [key,time] of marketAttempts){
   if(now-time>=MARKET_RETRY_MS){marketAttempts.delete(key);continue}
   if(key.startsWith(prefix))attempts.push([Number(key.slice(prefix.length)),time]);
@@ -14103,7 +14199,8 @@ function marketStats(scope,ids){
  marketLoadScope(scope);
  const known=ids.map(id=>cache.get(marketKey(scope,id))).filter(Boolean);
  const times=known.map(c=>c.time).filter(Number.isFinite);
- return {known:known.length,unqueried:ids.length-known.length,empty:known.filter(c=>!Number.isFinite(c.data.min)&&!Number.isFinite(c.data.avg)&&!Number.isFinite(c.data.vol)).length,
+ return {known:known.length,unqueried:ids.length-known.length,empty:known.filter(c=>!isAnomaly(c.data)&&c.data.min==null&&c.data.avg==null&&c.data.vol==null).length,
+  anomalous:known.filter(c=>isAnomaly(c.data)).length,unverified:known.filter(c=>c.data.statisticsUnverified).length,
   failedOld:known.filter(c=>c.refreshFailed).length,old:known.filter(c=>Date.now()-c.time>=MARKET_FRESH_MS).length,
   latest:times.length?Math.max(...times):null,earliest:times.length?Math.min(...times):null};
 }
@@ -14123,54 +14220,119 @@ function abortMarketWait(promise,signal){
   promise.then(value=>{signal.removeEventListener('abort',cancel);resolve(value)},error=>{signal.removeEventListener('abort',cancel);reject(error)});
  });
 }
-// 單一批次佇列；滑動航點、切換分頁時，已送出的批次可完成並寫入快取。
-// 尚未送出的批次若畫面已取消則略過，新畫面等待後重新檢查快取。
-function enqueueMarketBatch(scope,ids,policy,signal){
+// 單一批次佇列：切頁後已送出的請求仍可完成並寫回共用快取，未送出的請求取消。
+function marketReport(){return {attempted:0,updated:0,failed:0,cooldown:0,limited:0,verified:0,retryFailed:0}}
+async function requestMarketChunk(scope,targets,detail){
+ const part=new AbortController(),timer=setTimeout(()=>part.abort(),20000);
+ try{
+  const url='https://universalis.app/api/v2/'+(detail?'':'aggregated/')+encodeURIComponent(scope)+'/'+targets.join(',')+(detail?'?listings=10&entries=0':'');
+  const res=await fetch(url,{signal:part.signal,headers:{Accept:'application/json'},cache:'no-store'});
+  if(!res.ok){
+   if(res.status===429)marketSetRateLimit(res.headers?.get?.('Retry-After'));
+   throw new Error('HTTP '+res.status);
+  }
+  const body=await res.json();
+  if(detail){
+   if(body?.items&&typeof body.items==='object'&&!Array.isArray(body.items))return new Map(Object.entries(body.items).filter(([id,x])=>x&&Number(x.itemID??x.itemId??id)===Number(id)).map(([id,x])=>[Number(id),x]));
+   if(targets.length===1&&Number(body?.itemID??body?.itemId)===targets[0])return new Map([[targets[0],body]]);
+   throw new Error('詳細掛單 API 回應格式異常');
+  }
+  if(!Array.isArray(body?.results))throw new Error('API 回應格式異常');
+  return new Map(body.results.filter(r=>r&&Number.isFinite(Number(r.itemId??r.itemID))).map(r=>[Number(r.itemId??r.itemID),r]));
+ }finally{clearTimeout(timer)}
+}
+function enqueueMarketBatch(scope,ids,policy,signal,verification=null){
  const task=marketGate.then(async()=>{
   if(signal.aborted)throw new DOMException('Aborted','AbortError');
-  const needed=ids.filter(id=>marketNeeds(scope,id,policy)),now=Date.now();
-  const targets=needed.filter(id=>now-(marketAttempts.get(marketKey(scope,id))||0)>=MARKET_RETRY_MS);
-  const report={attempted:0,updated:0,failed:0,cooldown:needed.length-targets.length,limited:0};
-  if(!targets.length)return report;
-  if(marketRateSeconds()>0){report.limited=targets.length;return report}
+  const now=Date.now(),report=marketReport(),changed=[];
+  // 自動驗證僅能使用本次已接受且未被其他工作取代的紀錄，為 60 秒冷卻的唯一例外。
+  const needed=verification?ids.filter(id=>cache.get(marketKey(scope,id))===verification.expected.get(id)):ids.filter(id=>marketNeeds(scope,id,policy));
+  const targets=verification?needed:needed.filter(id=>now-(marketAttempts.get(marketKey(scope,id))||0)>=MARKET_RETRY_MS);
+  if(!verification)report.cooldown=needed.length-targets.length;
+  if(!targets.length)return {report,changed};
+  if(marketRateSeconds()>0){report.limited=targets.length;return {report,changed}}
   for(const id of targets)marketAttempts.set(marketKey(scope,id),now);
   marketPersistScope(scope);
-  report.attempted=targets.length;
-  const part=new AbortController(),timer=setTimeout(()=>part.abort(),20000),level=scope==='陸行鳥'?'dc':'world';
+  if(!verification)report.attempted=targets.length;
   try{
-   const res=await fetch('https://universalis.app/api/v2/aggregated/'+encodeURIComponent(scope)+'/'+targets.join(','),{signal:part.signal,headers:{Accept:'application/json'},cache:'no-store'});
-   if(!res.ok){
-    if(res.status===429)marketSetRateLimit(res.headers?.get?.('Retry-After'));
-    throw new Error('HTTP '+res.status);
+   const detail=verification?.detail===true,index=await requestMarketChunk(scope,targets,detail),received=Date.now();
+   for(const id of targets){
+    const key=marketKey(scope,id),row=index.get(id),old=cache.get(key);
+    let data=detail?marketDetailQuote(row,scope,old?.data):marketAggregateQuote(row,scope);
+    // 重查未回傳物品時不能拿 missing 清除已知異常。
+    if(!data||(verification&&!detail&&data.status==='missing'))continue;
+    const entry={time:received,data,refreshFailed:false};
+    cache.set(key,entry);changed.push([id,entry]);
+    if(verification)report.verified++;else report.updated++;
    }
-   const body=await res.json();
-   if(!Array.isArray(body?.results))throw new Error('API 回應格式異常');
-   const index=new Map(body.results.filter(r=>r&&Number.isFinite(Number(r.itemId??r.itemID))).map(r=>[Number(r.itemId??r.itemID),r]));
-   const received=Date.now();
-   for(const id of targets){const row=index.get(id),data=row?combine(row,level,scope):{};cache.set(marketKey(scope,id),{time:received,data:cleanMarketData(data),refreshFailed:false})}
-   report.updated=targets.length;
   }catch(e){
-   report.failed=targets.length;
-   for(const id of targets){const key=marketKey(scope,id),old=cache.get(key);marketAttempts.set(key,Date.now());if(old)cache.set(key,{...old,refreshFailed:true})}
-  }finally{clearTimeout(timer);marketPersistScope(scope)}
-  // 節制連續小批次，避免多圖試算形成瞬間連續請求。
+   if(verification)report.retryFailed=targets.length;
+   else report.failed=targets.length;
+   for(const id of targets){
+    const key=marketKey(scope,id),old=cache.get(key);
+    marketAttempts.set(key,Date.now());
+    if(old&&!verification)cache.set(key,{...old,refreshFailed:true});
+   }
+  }finally{marketPersistScope(scope)}
   await new Promise(resolve=>setTimeout(resolve,250));
-  return report;
+  return {report,changed};
  });
  marketGate=task.catch(()=>{});
  return abortMarketWait(task,signal);
 }
+function marketDelay(ms,signal){
+ if(signal.aborted)return Promise.reject(new DOMException('Aborted','AbortError'));
+ return new Promise((resolve,reject)=>{
+  const finish=()=>{signal.removeEventListener('abort',cancel);resolve()};
+  const cancel=()=>{clearTimeout(timer);signal.removeEventListener('abort',cancel);reject(new DOMException('Aborted','AbortError'))};
+  const timer=setTimeout(finish,ms);signal.addEventListener('abort',cancel,{once:true});
+ });
+}
 async function querySharedMarket(scope,ids,policy,signal,onProgress=()=>{}){
  marketLoadScope(scope);
- const work=ids.filter(id=>marketNeeds(scope,id,policy)),report={attempted:0,updated:0,failed:0,cooldown:0,limited:0},total=ids.length;
+ const work=ids.filter(id=>marketNeeds(scope,id,policy)),report=marketReport(),total=ids.length;
+ const pending=new Set(),verifyEmpty=new Set(),expected=new Map();
+ const merge=part=>{for(const k of Object.keys(report))report[k]+=part.report[k]};
+ function classify(id,entry,detail=false){
+  expected.set(id,entry);
+  if(isAnomaly(entry.data)){pending.add(id);verifyEmpty.delete(id)}
+  else{
+   pending.delete(id);
+   if(!detail&&['empty','missing'].includes(entry.data.status))verifyEmpty.add(id);
+   else verifyEmpty.delete(id);
+  }
+ }
  let done=total-work.length;
  onProgress(done,total,report);
  for(let at=0;at<work.length;at+=MARKET_BATCH_SIZE){
   if(signal.aborted)throw new DOMException('Aborted','AbortError');
   if(marketRateSeconds()>0){report.limited+=work.length-at;break}
   const chunk=work.slice(at,at+MARKET_BATCH_SIZE),part=await enqueueMarketBatch(scope,chunk,policy,signal);
-  for(const k of Object.keys(report))report[k]+=part[k];
+  merge(part);
+  for(const [id,entry] of part.changed)classify(id,entry);
   done+=chunk.length;onProgress(done,total,report);
+ }
+ // 同藏寶圖：異常彙總 3 秒重查、3 秒詳細掛單、5 秒彙總、5 秒詳細掛單。
+ // 一般無掛單／無資料僅進行一次詳細掛單驗證；HTTP / 429 / 格式錯誤停止後續驗證。
+ for(let stage=0;stage<MARKET_VERIFY_STAGES.length;stage++){
+  if(signal.aborted)throw new DOMException('Aborted','AbortError');
+  if(report.limited||report.retryFailed||report.failed||marketRateSeconds()>0)break;
+  if(!pending.size&&!verifyEmpty.size)break;
+  const {delay,detail}=MARKET_VERIFY_STAGES[stage],retryIds=detail?[...new Set([...pending,...verifyEmpty])]:[...pending];
+  if(!retryIds.length)continue;
+  const label=detail?'詳細掛單驗證':'彙總行情重查',step=(stage+1)+' / '+MARKET_VERIFY_STAGES.length;
+  onProgress(done,total,report,'偵測到 '+retryIds.length+' 筆異常／無掛單行情，'+delay/1000+' 秒後'+label+'（'+step+'）…');
+  await marketDelay(delay,signal);
+  for(let at=0;at<retryIds.length;at+=MARKET_BATCH_SIZE){
+   if(marketRateSeconds()>0){report.limited+=retryIds.length-at;break}
+   const chunk=retryIds.slice(at,at+MARKET_BATCH_SIZE);
+   if(detail)for(const id of chunk)verifyEmpty.delete(id);
+   const part=await enqueueMarketBatch(scope,chunk,policy,signal,{detail,expected});
+   merge(part);
+   for(const [id,entry] of part.changed)classify(id,entry,detail);
+   onProgress(done,total,report,label+'（'+step+'）：尚有 '+pending.size+' 筆異常、'+verifyEmpty.size+' 筆待驗證');
+   if(report.limited||report.retryFailed)break;
+  }
  }
  return report;
 }
@@ -14181,8 +14343,12 @@ function renderMarketTime(scope,ids){
 }
 function marketFinishStatus(scope,ids,report,force){
  const s=renderMarketTime(scope,ids),notes=[];
- if(report.limited||marketRateSeconds()>0&&report.failed)notes.push('Universalis 限流中，約 '+marketRateSeconds()+' 秒後再試');
+ if(report.limited||marketRateSeconds()>0&&(report.failed||report.retryFailed))notes.push('Universalis 限流中，約 '+marketRateSeconds()+' 秒後再試');
  if(report.failed)notes.push(report.failed+' 筆更新失敗');
+ if(report.retryFailed)notes.push('行情驗證失敗，已停止重查');
+ if(s.anomalous)notes.push(s.anomalous+' 筆資料異常');
+ if(s.unverified)notes.push(s.unverified+' 筆成交統計待驗證');
+ if(report.verified)notes.push('已重查／驗證 '+report.verified+' 筆（含重查次數）');
  if(report.cooldown)notes.push(report.cooldown+' 筆近期請求，暫緩重查');
  if(s.failedOld)notes.push(s.failedOld+' 筆保留舊行情');
  if(s.unqueried)notes.push(s.unqueried+' 筆尚無查詢結果');
@@ -14190,11 +14356,11 @@ function marketFinishStatus(scope,ids,report,force){
  if(report.updated)notes.unshift('完成・'+report.updated+' 筆更新');
  else if(s.known)notes.unshift('已沿用 '+s.known+' 筆本分頁快取');
  else if(!notes.length)notes.push('沒有可用行情');
- if(force&&!report.attempted&&!report.limited&&!report.cooldown){
+ if(force&&!report.attempted&&!report.limited){
   const wait=marketWaitSeconds(scope,ids);
   if(wait>0)notes.push('約 '+wait+' 秒後可再次更新');
  }
- status(notes.join(' · '),!!(report.failed||report.limited||s.unqueried));
+ status(notes.join(' · '),!!(report.failed||report.limited||report.retryFailed||s.unqueried||s.anomalous||s.unverified));
 }
 async function refresh(force=false){
  const token=++requestToken;activeAbort?.abort();loading=false;$('refresh').textContent='更新行情';
@@ -14204,11 +14370,11 @@ async function refresh(force=false){
  if(!ids.length){status(settings.route&&!settings.routeCodes.length?'請先選擇航點':'此篩選範圍沒有可交易物品');$('lastQuery').textContent='—';return}
  if(!ids.some(id=>marketNeeds(scope,id,policy))){marketFinishStatus(scope,ids,{attempted:0,updated:0,failed:0,cooldown:0,limited:0},force);return}
  loading=true;$('refresh').textContent='停止查詢';status('查詢行情中…');
- const timeout=setTimeout(()=>controller.abort(),45000);
+ const timeout=setTimeout(()=>controller.abort(),120000);
  try{
-  const report=await querySharedMarket(scope,ids,policy,controller.signal,(done,total)=>{
+  const report=await querySharedMarket(scope,ids,policy,controller.signal,(done,total,report,message)=>{
    if(token!==requestToken)return;
-   prices=marketRead(scope,ids);renderTable();renderMarketTime(scope,ids);status('查詢中 '+done+' / '+total);
+   prices=marketRead(scope,ids);renderTable();renderMarketTime(scope,ids);status(message||'查詢中 '+done+' / '+total);
   });
   if(token!==requestToken)return;
   prices=marketRead(scope,ids);renderTable();marketFinishStatus(scope,ids,report,force);
@@ -14592,10 +14758,10 @@ async function runRecommendation(){
  trackRecommendation('recommend_calculate',{...recommendationShipParams(p),...recommendationConditions(p),market_item_count:ids.length},scope);
  marketLoadScope(scope);
  $('recProgress').textContent='取得行情 0 / '+ids.length;
- const timeout=setTimeout(()=>job.controller.abort(),90000);
+ const timeout=setTimeout(()=>job.controller.abort(),180000);
  try{
-  const report=await querySharedMarket(scope,ids,'recommend',job.controller.signal,(done,total)=>{
-   if(recJob===job)$('recProgress').textContent='取得行情 '+done+' / '+total;
+  const report=await querySharedMarket(scope,ids,'recommend',job.controller.signal,(done,total,report,message)=>{
+   if(recJob===job)$('recProgress').textContent=message||'取得行情 '+done+' / '+total;
   });
   if(recJob!==job)return;
   clearTimeout(timeout);
@@ -14612,7 +14778,7 @@ async function runRecommendation(){
   if(job.analyticsEpoch!==null&&job.analyticsEpoch===analytics.consentEpoch&&analytics.enabled){
    trackRecommendation('recommend_complete',{result_count:recResults.length,priced_point_count:recResultContext.pointCount,routes_checked:result.checked,missing_price_count:missing,failed_price_count:errors,elapsed_ms:Math.round(performance.now()-job.startedAt),price_basis:p.price,...(recResults.length?{top_route_value:Math.round(recResults[0].score)}:{})},scope);
   }
-  $('recProgress').textContent='完成 · '+recResults.length+' 條推薦'+(missing?' · '+missing+' 種物品缺少所選價格':'')+(errors?' · '+errors+' 筆查價失敗':'')+(report.limited||marketRateSeconds()>0&&errors?' · Universalis 限流，沿用可用快取':'');
+  $('recProgress').textContent='完成 · '+recResults.length+' 條推薦'+(missing?' · '+missing+' 種物品缺少所選價格':'')+(errors?' · '+errors+' 筆查價失敗':'')+(marketInfo.anomalous?' · '+marketInfo.anomalous+' 筆資料異常已排除':'')+(marketInfo.unverified?' · '+marketInfo.unverified+' 筆成交統計待驗證':'')+(report.retryFailed?' · 行情驗證失敗，已停止重查':'')+(report.limited||marketRateSeconds()>0&&(errors||report.retryFailed)?' · Universalis 限流，沿用可用快取':'');
  }catch(e){
   if(recJob===job)resetRecommendation(e.name==='AbortError'?'試算已停止或查價逾時，請重試。':'試算失敗，請稍後重新查詢。');
  }finally{
@@ -14624,7 +14790,7 @@ function renderRecResults(){
  const context=recResultContext;
  if(!context)return;
  const {p,missing,errors,pointCount,checked,time,marketInfo,marketReport}=context;
- const marketNote=(marketInfo?.earliest&&time-marketInfo.earliest>60000?' · 部分資料沿用較早快取':'')+(marketInfo?.failedOld?' · '+marketInfo.failedOld+' 筆保留舊行情':'')+(marketReport?.limited?' · '+marketReport.limited+' 筆因限流未更新':'')+(marketReport?.cooldown?' · '+marketReport.cooldown+' 筆近期請求，暫緩重查':'');
+ const marketNote=(marketInfo?.earliest&&time-marketInfo.earliest>60000?' · 部分資料沿用較早快取':'')+(marketInfo?.failedOld?' · '+marketInfo.failedOld+' 筆保留舊行情':'')+(marketReport?.limited?' · '+marketReport.limited+' 筆因限流未更新':'')+(marketReport?.cooldown?' · '+marketReport.cooldown+' 筆近期請求，暫緩重查':'')+(marketInfo?.anomalous?' · '+marketInfo.anomalous+' 筆資料異常已排除':'')+(marketInfo?.unverified?' · '+marketInfo.unverified+' 筆成交統計待驗證':'')+(marketReport?.retryFailed?' · 行情驗證失敗，已停止重查':'');
  const note='<p class="rec-caption">行情取得時間 '+escapeHTML(marketTimeText(time))+escapeHTML(marketNote)+' · '+pointCount+' 個有可計價物品的航點 · 已檢查 '+num(checked)+' 組航線（已略過不可改善排名的分支）'+(missing?' · '+missing+' 種缺少價格，排名可能低估':'')+(errors?' · '+errors+' 筆查價失敗':'')+'</p>';
  if(!recResults.length){$('recResults').innerHTML=note+'<div class="callout">找不到有可計價物品且符合條件的航線。請檢查等級、已解鎖航點、航距、返航限制或行情狀態。</div>';return}
  $('recResults').innerHTML=note+recResults.map((r,i)=>{
