@@ -356,6 +356,123 @@ button.copy-name.copy-failed .copy-glyph::after{display:none}
 @media(pointer:coarse),(max-width:760px){.item-action{width:20px;height:20px;opacity:1}button.copy-name{width:20px;height:20px;opacity:1}}
 
 .market-anomaly{color:#f2a6a8;font-size:12px;font-weight:600;white-space:nowrap}.market-noquote{font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* 原創平面航點海圖，維持相同比例與實際座標。 */
+#sectorGrid[hidden],#sectorChart[hidden],#sectorChartToggle[hidden],#recPoints[hidden],#recRequiredPoints[hidden],#recUnlockedChart[hidden],#recRequiredChart[hidden]{display:none!important}
+.coordinate-chart{display:grid;justify-items:center;gap:7px}
+.chart-frame{width:min(100%,560px);container-type:inline-size}
+.chart-plot{--chart-point-size:clamp(24px,6.5cqw,38px);position:relative;isolation:isolate;aspect-ratio:1;background-color:var(--panel);background-image:radial-gradient(ellipse at 50% 46%,rgba(54,126,152,.19),transparent 74%),linear-gradient(to right,rgba(129,177,196,.085) 1px,transparent 1px),linear-gradient(to bottom,rgba(129,177,196,.085) 1px,transparent 1px);background-size:100% 100%,10% 10%,10% 10%;border:1px solid var(--line);border-radius:9px}
+.chart-point{position:absolute;z-index:3;transform:translate(-50%,-50%);display:grid;align-content:center;justify-items:center;gap:0;width:var(--chart-point-size);height:var(--chart-point-size);padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);font-size:clamp(10px,2.8cqw,14px);font-weight:650;line-height:1.1;box-shadow:0 2px 5px #0003;touch-action:manipulation}
+.chart-point small{font-size:clamp(7px,1.65cqw,9px);font-weight:400;color:var(--muted);line-height:1.15}
+.chart-point:hover:not(:disabled){border-color:var(--cyan);background:var(--hover);z-index:5}
+.chart-point.active{z-index:4;background:var(--active-bg);border-color:var(--active-border);color:#fff}
+.chart-point.active small{color:var(--active-muted)}
+.chart-point:disabled{opacity:1;filter:brightness(.62)}
+.chart-point .chart-order{position:absolute;top:-4px;right:-4px;border-radius:50%;background:var(--active-muted);color:var(--accent-dark);min-width:14px;height:14px;display:grid;place-items:center;font-size:9px;line-height:1}
+.chart-required .chart-point.active{color:var(--amber);border-color:var(--amber);background:var(--chip-bg)}
+.chart-required .chart-point.required-invalid{color:#f2a6a8;border-color:#f2a6a8}
+.chart-unlocked .chart-point:not(.active){opacity:1;filter:brightness(.72)}
+.chart-start-line{position:absolute;z-index:1;height:2px;background:#91bcd0;opacity:.9;transform-origin:left center;pointer-events:none;border-radius:1px}
+.chart-unlock-line,.chart-unlock-bend{position:absolute;z-index:1;height:1.5px;background:#638ba2;opacity:.8;transform-origin:left center;pointer-events:none}
+.chart-unlock-line::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;border-left:5px solid #638ba2}
+.chart-unlock-line.related,.chart-unlock-bend.related{background:#91bcd0;opacity:1;height:2px}
+.chart-unlock-line.related::after{border-left-color:#91bcd0}
+.chart-legend .unlock-key{position:relative;display:inline-block;width:17px;border-top:1.5px solid #638ba2;vertical-align:middle;margin-right:6px}
+.chart-legend .unlock-key::after{content:"";position:absolute;right:-1px;top:-3.5px;width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:5px solid #638ba2}
+.chart-transitions{width:min(100%,560px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 11px;color:var(--muted);font-size:11px}
+.chart-transition{padding:4px 8px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--text);white-space:normal}
+.chart-transition strong{font-weight:600;color:var(--cyan)}
+.chart-point.chart-entry:not(.active){border-color:#638ba2}
+.chart-point.chart-exit:not(.active){border-color:#638ba2}
+.chart-home{position:absolute;z-index:2;transform:translate(-50%,-50%) rotate(45deg);width:clamp(10px,2.5cqw,15px);height:clamp(10px,2.5cqw,15px);border:2px solid var(--cyan);border-radius:3px;background:var(--panel);pointer-events:none}
+.chart-legend{font-size:11px;color:var(--muted);display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.chart-legend .home-key{display:inline-block;width:9px;height:9px;border:1px solid var(--cyan);transform:rotate(45deg);margin-right:6px}
+.chart-legend .start-key{display:inline-block;width:15px;border-top:2px solid #91bcd0;vertical-align:middle;margin-right:5px}
+@media(max-width:400px){.chart-point small{font-size:7px}.chart-point .chart-order{min-width:12px;height:12px;font-size:8px}}
+
+
+/* 海圖視覺：原創示意等深線，不是官方地形。 */
+.chart-plot{background:#102433;background-image:none;--chart-gold:#e8c597;--chart-path:#82d4f5;--chart-ornament:#8cb5c8}
+.chart-terrain{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;z-index:0;pointer-events:none}
+.chart-point{background:#203543;border-color:#416379;color:#dae8ee;transition:background-color .16s,border-color .16s,color .16s,filter .16s;opacity:1;box-shadow:0 2px 5px #0004}
+.chart-point small{color:#9eb5c4}
+.chart-point.chart-muted{opacity:1;filter:brightness(.85)}
+.chart-point.chart-muted:hover:not(:disabled),.chart-point.chart-muted:focus-visible{opacity:1;filter:brightness(1)}
+.chart-point.chart-muted:disabled{opacity:1;filter:brightness(.62)}
+.chart-point.chart-path:not(.active){background:#20495f;border-color:#82d4f5;color:#e1f6ff;z-index:4;box-shadow:0 0 9px #70caff30,0 2px 5px #0004}
+.chart-point.chart-path:not(.active) small{color:#b7dceb}
+.coordinate-chart:not(.chart-unlocked) .chart-point.active{background:#493e2e;border-color:var(--chart-gold);color:#ffe4bb;box-shadow:0 0 0 2px #e8c59727,0 0 14px #e8c59738;z-index:5}
+.coordinate-chart:not(.chart-unlocked) .chart-point.active small{color:#e8c597}
+.coordinate-chart:not(.chart-unlocked) .chart-point.active:hover:not(:disabled){background:#584b36;border-color:#ffe4bb}
+.coordinate-chart:not(.chart-unlocked) .chart-point.active.required-invalid{border-color:#f2a6a8;color:#f2a6a8}
+.coordinate-chart:not(.chart-unlocked) .chart-point.active .chart-order{background:#e8c597;color:#342512}
+.chart-point.chart-entry::before,.chart-point.chart-exit::before{content:"";position:absolute;inset:-4px;pointer-events:none}
+.chart-point.chart-entry::before{border:1px solid var(--chart-ornament);border-radius:50%}
+.chart-point.chart-exit::before{background:var(--chart-ornament);clip-path:polygon(evenodd,28% 0%,72% 0%,100% 28%,100% 72%,72% 100%,28% 100%,0% 72%,0% 28%,28% 0%,30% 4%,4% 30%,4% 70%,30% 96%,70% 96%,96% 70%,96% 30%,70% 4%,30% 4%);}
+.chart-point.chart-path::before{--chart-ornament:#82d4f5}
+.coordinate-chart:not(.chart-unlocked) .chart-point.active::before{--chart-ornament:#e8c597}
+.chart-unlock-line,.chart-unlock-bend{background:#638ba2;opacity:.9}
+.chart-unlock-line.related,.chart-unlock-bend.related,.chart-start-line.related{background:#82d4f5;opacity:1;height:2.5px;z-index:2;box-shadow:0 0 5px #82d4f530}
+.chart-unlock-line.related::after{border-left-color:#82d4f5;border-top-width:4px;border-bottom-width:4px;border-left-width:6px}
+.chart-unlock-line.chart-muted,.chart-unlock-bend.chart-muted,.chart-start-line.chart-muted{opacity:.765}
+.chart-legend .path-key{display:inline-block;width:16px;border-top:2px solid #82d4f5;vertical-align:middle;margin-right:5px}
+.chart-legend .target-key{display:inline-block;width:10px;height:10px;border:1.5px solid #e8c597;border-radius:50%;background:#493e2e;vertical-align:middle;margin-right:5px}
+.chart-legend .terrain-key{color:var(--muted)}
+
+
+/* 航點網使用連心實線，避讓其他航點時才使用平滑曲線。 */
+.chart-link-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.chart-link-layer .chart-unlock-line,.chart-link-layer .chart-start-line{position:static;fill:none;background:none;stroke:#7896a9;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.92;box-shadow:none}
+.chart-link-layer .chart-start-line{stroke:#9cb6c5}
+.chart-link-layer .chart-unlock-line.related,.chart-link-layer .chart-start-line.related{stroke:#82d4f5;stroke-width:2.7;opacity:1;filter:drop-shadow(0 0 2px #82d4f537)}
+.chart-link-layer .chart-unlock-line.chart-muted,.chart-link-layer .chart-start-line.chart-muted{opacity:.782}
+.chart-legend .unlock-key{border-top:2px solid #7896a9}
+.chart-legend .unlock-key::after{display:none}
+.chart-legend .start-key{border-top-color:#9cb6c5}
+@media(max-width:400px){.chart-link-layer .chart-unlock-line,.chart-link-layer .chart-start-line{stroke-width:1.6}.chart-link-layer .chart-unlock-line.related,.chart-link-layer .chart-start-line.related{stroke-width:2.4}}
+
+
+/* 雲海航空圖：柔和的霧藍天空、霧白雲帶；航點保持實色。 */
+.chart-plot.chart-air{background:#223e55;border-color:#47677d;--chart-path:#b3e3fc;--chart-ornament:#b1cfdf}
+.chart-air .chart-point{background:#28465b;border-color:#618397;color:#e6f0f8}
+.chart-air .chart-point small{color:#bacfdd}
+.chart-air .chart-point:not(.active):hover:not(:disabled){background:#375e77;border-color:#b4d9ee}
+.chart-air .chart-point.chart-path:not(.active){background:#345f7c;border-color:#b3e3fc;color:#f2faff;box-shadow:0 0 9px #a8deff30,0 2px 5px #0004}
+.chart-air .chart-point.chart-path:not(.active) small{color:#d0eaf7}
+.chart-air .chart-point.chart-path::before{--chart-ornament:#b3e3fc}
+.chart-air .chart-link-layer .chart-unlock-line{stroke:#a1b6c7}
+.chart-air .chart-link-layer .chart-start-line{stroke:#bbcfdb}
+.chart-air .chart-link-layer .chart-unlock-line.related,.chart-air .chart-link-layer .chart-start-line.related{stroke:#b3e3fc;filter:drop-shadow(0 0 2px #b3e3fc48)}
+.chart-air .chart-home{background:#27485f;border-color:#b1daef}
+
+/* 海圖僅供航點操作，避免滑鼠拖曳時反白選取航點文字。 */
+.chart-plot,.chart-plot *{-webkit-user-select:none;user-select:none}
+
+/* 雙段式檢視切換：兩種檢視始終可見，不以切換文字暗示另一種功能。 */
+.chart-view-switch{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));align-self:center;flex:0 0 auto;gap:2px;padding:2px;border:1px solid var(--line);border-radius:6px;background:var(--inset);white-space:nowrap}
+.chart-view-switch button{min-width:48px;border:1px solid transparent;border-radius:4px;padding:6px 11px;background:transparent;color:var(--muted);font-size:13px;line-height:1.35;transition:background-color .15s,color .15s,border-color .15s}
+.chart-view-switch button:hover{color:var(--text);background:var(--hover)}
+.chart-view-switch button[aria-pressed="true"]{background:var(--active-soft);border-color:var(--border-strong);color:var(--cyan);font-weight:400}
+.chart-view-switch button:focus-visible{position:relative;z-index:1}
+.chart-view-switch[hidden]{display:none!important}
+@media(max-width:760px){.chart-view-switch button{min-width:44px;padding:6px 9px;font-size:12px}}
+@media(max-width:520px){.sectors-panel>.panel-head{flex-wrap:wrap;gap:9px}.sectors-panel .sector-actions{width:100%;justify-content:flex-start;align-items:center}.rec-point-toolbar .chart-view-switch{flex-shrink:0}}
+
+/* 船裝行情 */
+#shipMarketPanel[hidden],#recommendTab[hidden],#shipVariant[hidden]{display:none!important}
+html[data-workspace="ship"] #maps,html[data-workspace="ship"] .map-head{display:none}
+#shipMarketPanel{display:flex;flex-direction:column;gap:18px;min-width:0}
+.ship-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:4px 0 12px}
+.ship-filters .search{flex:1;min-width:150px}
+.ship-filters select{min-width:0}
+.ship-market-table{min-width:720px;table-layout:fixed}
+.ship-market-table td:first-child{overflow-wrap:anywhere}
+.ship-market-table .item-tag{font-size:10px}
+.ship-part-code{display:inline-grid;grid-template-columns:repeat(4,2ch);gap:.22ch;align-items:center;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.4;color:var(--text)}
+.ship-part-code span{text-align:left}
+.ship-part-code .code-empty{color:var(--muted)}
+.ship-part-code .code-active{color:var(--cyan);font-weight:650}
+@media(max-width:620px){.ship-filters{padding:0 0 10px}.function-tabs{gap:3px}.function-tab{font-size:12px;padding:9px 4px}}
 </style></head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-mark" aria-hidden="true"><i></i><b>✦</b></div><div><h1>FF14 航行探索情報站</h1><p>繁中服・7.3 航行探索資料庫</p></div></div></header>
@@ -368,8 +485,8 @@ button.copy-name.copy-failed .copy-glyph::after{display:none}
 </aside>
 <section class="workspace">
 <div class="hero"><div><div class="eyebrow" id="breadcrumb">潛水艇 / 航區 01</div><h2 id="mapname">第一張海圖</h2><p id="mapenglish"></p></div><div class="hero-meta"><div><span>探索點</span><strong id="sectorcount">—</strong></div><div><span>需求等級</span><strong id="rankrange">—</strong></div></div></div>
-<div id="functionTabs" class="function-tabs" aria-label="工作區功能"><button type="button" id="exploreTab" class="function-tab active" aria-pressed="true">探索情報與試算</button><button type="button" id="recommendTab" class="function-tab" aria-pressed="false">智慧航線推薦</button></div>
-<section class="panel sectors-panel"><div class="panel-head"><div><h3>探索點</h3><p id="sectorHint">選擇探索點、查看全圖物品或試算航線</p></div><div class="sector-actions"><button id="routeToggle" class="outline" aria-pressed="false">航點試算</button><button id="allsectors" class="outline" aria-pressed="false">全圖掉落</button></div></div><div id="sectorGrid" class="sector-grid"></div><div id="selectedInfo" class="selected-info"></div><div id="routeControls" class="route-controls" hidden><div class="route-top"><div><h4>航線試算 <span id="routeCount" class="small"></span></h4><p>勾選同一航區的航點，依最少航行距離自動排序。</p></div><div class="route-entry"><label for="routeSpeed">巡航速度</label><input id="routeSpeed" type="number" min="1" max="9999" step="1" inputmode="numeric" aria-label="巡航速度"><button id="clearRoute" class="outline">清除航點</button></div></div><div id="routeOutput" aria-live="polite"></div><details id="buildDetails" class="build-details"><summary><span><strong>最優配裝試算</strong><small>依所選航點反推合法零件組合</small></span><span class="summary-arrow" aria-hidden="true">›</span></summary><div class="build-body"><div class="build-controls" id="buildMain"><label class="build-field" for="buildRank"><span id="buildRankLabel">潛水艇等級</span><input id="buildRank" type="number" min="1" max="135" step="1" inputmode="numeric" value="135"></label><label class="build-field goal-field" for="buildGoal">配裝目標<select id="buildGoal"><option value="rare">稀有物優先</option><option value="normal">一般回收</option><option value="optimal">最佳回收</option><option value="tier2">T2 掉落優先</option><option value="speed">航速優先</option><option value="custom">自訂門檻</option></select></label><label class="build-field" id="buildPartsField" for="buildParts">零件類型<select id="buildParts"><option value="all">不限（含混搭）</option><option value="modified">只用改型</option><option value="normal">只用一般型</option></select></label><label class="build-field" for="buildDeadline">返航目標<select id="buildDeadline"><option value="0">不限時間</option><option value="24">24 小時內</option><option value="36">36 小時內</option><option value="48">48 小時內</option></select></label><label class="build-field" for="buildSort">優先排序<select id="buildSort"><option value="speed">最快返航</option><option value="retrieval">最高回收</option><option value="fewmods">最少改型</option></select></label></div><div class="build-controls" id="buildCustom" hidden><label class="build-field" for="buildSur">探索需求<select id="buildSur"><option value="t3">T3</option><option value="t2">T2</option><option value="none">不限</option></select></label><label class="build-field" for="buildRet">回收需求<select id="buildRet"><option value="none">不限</option><option value="normal">一般回收</option><option value="opt">最佳回收</option></select></label><label class="build-field" for="buildFavor">運氣需求<select id="buildFavor"><option value="favor">達門檻</option><option value="none">不限</option></select></label></div><div class="build-controls air-custom" id="airBuildCustom" hidden><label class="build-field" for="airBuildSur">最低探索<input id="airBuildSur" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></label><label class="build-field" for="airBuildRet">最低回收<input id="airBuildRet" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></label><label class="build-field" for="airBuildFavor">最低運氣<input id="airBuildFavor" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></label></div><div id="buildOutput" aria-live="polite"></div><p id="buildAppliedNote" class="build-applied-note" aria-live="polite"></p></div></details></div></section>
+<div id="functionTabs" class="function-tabs" aria-label="工作區功能"><button type="button" id="exploreTab" class="function-tab active" aria-pressed="true">探索情報與試算</button><button type="button" id="recommendTab" class="function-tab" aria-pressed="false">智慧航線推薦</button><button type="button" id="shipMarketTab" class="function-tab" aria-pressed="false">船裝行情</button></div>
+<section class="panel sectors-panel"><div class="panel-head"><div><h3>探索點</h3><p id="sectorHint">選擇探索點、查看全圖物品或試算航線</p></div><div class="sector-actions"><div id="sectorChartToggle" class="chart-view-switch" role="group" aria-label="航點檢視方式"><button type="button" data-chart-view="list" aria-pressed="true" aria-controls="sectorGrid">列表</button><button type="button" data-chart-view="map" aria-pressed="false" aria-controls="sectorChart">海圖</button></div><button id="routeToggle" class="outline" aria-pressed="false">航點試算</button><button id="allsectors" class="outline" aria-pressed="false">全圖掉落</button></div></div><div id="sectorGrid" class="sector-grid"></div><div id="sectorChart" class="coordinate-chart" hidden></div><div id="selectedInfo" class="selected-info"></div><div id="routeControls" class="route-controls" hidden><div class="route-top"><div><h4>航線試算 <span id="routeCount" class="small"></span></h4><p>勾選同一航區的航點，依最少航行距離自動排序。</p></div><div class="route-entry"><label for="routeSpeed">巡航速度</label><input id="routeSpeed" type="number" min="1" max="9999" step="1" inputmode="numeric" aria-label="巡航速度"><button id="clearRoute" class="outline">清除航點</button></div></div><div id="routeOutput" aria-live="polite"></div><details id="buildDetails" class="build-details"><summary><span><strong>最優配裝試算</strong><small>依所選航點反推合法零件組合</small></span><span class="summary-arrow" aria-hidden="true">›</span></summary><div class="build-body"><div class="build-controls" id="buildMain"><label class="build-field" for="buildRank"><span id="buildRankLabel">潛水艇等級</span><input id="buildRank" type="number" min="1" max="135" step="1" inputmode="numeric" value="135"></label><label class="build-field goal-field" for="buildGoal">配裝目標<select id="buildGoal"><option value="rare">稀有物優先</option><option value="normal">一般回收</option><option value="optimal">最佳回收</option><option value="tier2">T2 掉落優先</option><option value="speed">航速優先</option><option value="custom">自訂門檻</option></select></label><label class="build-field" id="buildPartsField" for="buildParts">零件類型<select id="buildParts"><option value="all">不限（含混搭）</option><option value="modified">只用改型</option><option value="normal">只用一般型</option></select></label><label class="build-field" for="buildDeadline">返航目標<select id="buildDeadline"><option value="0">不限時間</option><option value="24">24 小時內</option><option value="36">36 小時內</option><option value="48">48 小時內</option></select></label><label class="build-field" for="buildSort">優先排序<select id="buildSort"><option value="speed">最快返航</option><option value="retrieval">最高回收</option><option value="fewmods">最少改型</option></select></label></div><div class="build-controls" id="buildCustom" hidden><label class="build-field" for="buildSur">探索需求<select id="buildSur"><option value="t3">T3</option><option value="t2">T2</option><option value="none">不限</option></select></label><label class="build-field" for="buildRet">回收需求<select id="buildRet"><option value="none">不限</option><option value="normal">一般回收</option><option value="opt">最佳回收</option></select></label><label class="build-field" for="buildFavor">運氣需求<select id="buildFavor"><option value="favor">達門檻</option><option value="none">不限</option></select></label></div><div class="build-controls air-custom" id="airBuildCustom" hidden><label class="build-field" for="airBuildSur">最低探索<input id="airBuildSur" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></label><label class="build-field" for="airBuildRet">最低回收<input id="airBuildRet" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></label><label class="build-field" for="airBuildFavor">最低運氣<input id="airBuildFavor" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></label></div><div id="buildOutput" aria-live="polite"></div><p id="buildAppliedNote" class="build-applied-note" aria-live="polite"></p></div></details></div></section>
 <section class="panel results-panel"><div class="panel-head results-title"><div><h3 id="resultsTitle">掉落物品與市場行情</h3><p id="resultsSub"></p></div><div class="status-wrap"><div id="status" class="status" role="status">準備查價</div><span id="lastQuery">尚未查詢</span></div></div>
 <div class="filters"><label class="search"><span>⌕</span><input type="search" id="search" placeholder="搜尋物品名稱／ID" aria-label="搜尋物品"></label><select id="kind" aria-label="交易狀態"><option value="all">全部物品</option><option value="market">可交易</option><option value="npc">NPC 變現</option><option value="untradable">不可交易</option></select><select id="sort" aria-label="排序方式"><option value="min" selected>最低價：高到低</option><option value="min:asc">最低價：低到高</option><option value="avg">平均成交價：高到低</option><option value="avg:asc">平均成交價：低到高</option><option value="vol">日均成交量：高到低</option><option value="vol:asc">日均成交量：低到高</option><option value="name">物品名稱</option></select><button id="refresh" class="primary">更新行情</button></div>
 <div class="table-wrap"><table class="market-table"><colgroup><col class="col-item"><col class="col-points"><col class="col-price"><col class="col-average"><col class="col-volume"><col class="col-world"></colgroup><thead><tr><th>物品</th><th>掉落點</th><th class="number">最低掛單單價</th><th class="number">平均成交價<br><small>近 4 天</small></th><th class="number">日均成交量<br><small>近 4 天</small></th><th>最低價伺服器</th></tr></thead><tbody id="loot"></tbody></table></div><div class="table-foot"><span id="rowcount"></span><div class="pagination"><button id="prev" class="outline">上一頁</button><span id="pageLabel">1 / 1</span><button id="next" class="outline">下一頁</button><select id="pageSize" aria-label="每頁筆數"><option value="50">50 筆</option><option value="100">100 筆</option><option value="200">200 筆</option></select></div></div></section>
@@ -387,8 +504,8 @@ button.copy-name.copy-failed .copy-glyph::after{display:none}
 <p class="rec-caption" id="recPresetNote">預填：R135・4254 全改</p>
 <div class="rec-section-label">可探索航區</div>
 <div id="recMaps" class="rec-map-grid"></div>
-<details class="rec-point-settings"><summary>限制已解鎖航點（預設勾選全圖）</summary><div class="rec-point-toolbar"><select id="recPointMap" aria-label="選擇航區"></select><button type="button" id="recPointsAll" class="outline">全選</button><button type="button" id="recPointsNone" class="outline">清除</button></div><div id="recPoints" class="rec-point-grid"></div></details>
-<details id="recRequiredSettings" class="rec-point-settings rec-required-settings"><summary>必經航點（選用）<span id="recRequiredSummary" class="rec-required-summary">未指定</span></summary><div class="rec-point-toolbar"><select id="recRequiredMap" aria-label="必經航點所屬海圖"></select><button type="button" id="recRequiredClear" class="outline">清除必經航點</button></div><div id="recRequiredPoints" class="rec-point-grid"></div><p id="recRequiredStatus" class="rec-required-status" role="status">指定 1–5 個同海圖航點。</p></details>
+<details class="rec-point-settings"><summary>限制已解鎖航點（預設勾選全圖）</summary><div class="rec-point-toolbar"><select id="recPointMap" aria-label="選擇航區"></select><div id="recPointChartToggle" class="chart-view-switch" role="group" aria-label="航點檢視方式"><button type="button" data-chart-view="list" aria-pressed="true" aria-controls="recPoints">列表</button><button type="button" data-chart-view="map" aria-pressed="false" aria-controls="recUnlockedChart">海圖</button></div><button type="button" id="recPointsAll" class="outline">全選</button><button type="button" id="recPointsNone" class="outline">清除</button></div><div id="recPoints" class="rec-point-grid"></div><div id="recUnlockedChart" class="coordinate-chart chart-unlocked" hidden></div></details>
+<details id="recRequiredSettings" class="rec-point-settings rec-required-settings"><summary>必經航點（選用）<span id="recRequiredSummary" class="rec-required-summary">未指定</span></summary><div class="rec-point-toolbar"><select id="recRequiredMap" aria-label="必經航點所屬海圖"></select><div id="recRequiredChartToggle" class="chart-view-switch" role="group" aria-label="航點檢視方式"><button type="button" data-chart-view="list" aria-pressed="true" aria-controls="recRequiredPoints">列表</button><button type="button" data-chart-view="map" aria-pressed="false" aria-controls="recRequiredChart">海圖</button></div><button type="button" id="recRequiredClear" class="outline">清除必經航點</button></div><div id="recRequiredPoints" class="rec-point-grid"></div><div id="recRequiredChart" class="coordinate-chart chart-required" hidden></div><p id="recRequiredStatus" class="rec-required-status" role="status">指定 1–5 個同海圖航點。</p></details>
 <div class="rec-options">
 <label class="rec-field">價格依據<select id="recPrice"><option value="min">最低掛單單價</option><option value="avg">平均成交價（近 4 天）</option></select></label>
 <label class="rec-field">返航限制<select id="recDeadline"><option value="0">不限時間</option><option value="24">24 小時內</option><option value="36">36 小時內</option><option value="48">48 小時內</option><option value="60">60 小時內</option><option value="72">72 小時內</option></select></label>
@@ -398,6 +515,13 @@ button.copy-name.copy-failed .copy-glyph::after{display:none}
 <section class="panel">
 <div class="panel-head"><div><h3>推薦航線</h3><p>每航點最高單價 × 1 · 最多 20 條</p></div><span id="recScope" class="small"></span></div>
 <div class="rec-results" id="recResults" aria-live="polite"><div class="callout">輸入機體數值後開始試算。</div></div>
+</section>
+</div>
+<div id="shipMarketPanel" hidden>
+<section class="panel ship-market-panel">
+<div class="panel-head results-title"><div><h3>零件市場行情</h3><p id="shipMarketScope"></p></div><div class="status-wrap"><div id="shipStatus" class="status" role="status">尚未查詢</div><span id="shipLastQuery">尚未查詢</span></div></div>
+<div class="ship-filters"><label class="search"><span>⌕</span><input type="search" id="shipSearch" placeholder="搜尋零件名稱" aria-label="搜尋零件"></label><select id="shipSlot" aria-label="零件部位"></select><select id="shipVariant" aria-label="零件類型"><option value="all">全部類型</option><option value="normal">一般型</option><option value="modified">改型</option></select><select id="shipSort" aria-label="排序方式"><option value="series:asc" selected>配裝級別：低到高</option><option value="series:desc">配裝級別：高到低</option><option value="min">最低價：高到低</option><option value="min:asc">最低價：低到高</option><option value="avg">平均成交價：高到低</option><option value="avg:asc">平均成交價：低到高</option><option value="vol">日均成交量：高到低</option><option value="vol:asc">日均成交量：低到高</option><option value="name">物品名稱</option><option value="slot">部位／級別</option></select><button id="shipRefresh" class="primary">更新行情</button></div>
+<div class="table-wrap ship-table-wrap"><table class="market-table ship-market-table"><colgroup><col style="width:25%"><col style="width:14%"><col style="width:18%"><col style="width:17%"><col style="width:13%"><col style="width:13%"></colgroup><thead><tr><th>船裝零件</th><th>配裝碼</th><th class="number">最低掛單單價</th><th class="number">平均成交價<br><small>近 4 天</small></th><th class="number">日均成交量<br><small>近 4 天</small></th><th>最低價伺服器</th></tr></thead><tbody id="shipLoot"></tbody></table></div><div class="table-foot"><span id="shipRowCount"></span></div>
 </section>
 </div>
 <div id="copyLive" class="copy-live" role="status" aria-live="polite"></div><footer><div><p>本站為非官方玩家工具，掉落資料依繁中服 7.3 整理，市場行情由 Universalis 提供，僅供參考。</p><p>價格為單件未稅價格，成交統計採最近 4 天資料。若行情來源異常則重查或驗證詳細掛單；無法驗證的價格或成交統計不顯示。</p><div class="footer-links"><button id="analyticsSettings" class="analytics-link">使用統計設定</button><button id="creditsSettings" class="analytics-link">致謝</button><a class="analytics-link" href="https://www.threads.com/@silverflag8624" target="_blank" rel="noopener noreferrer">聯絡作者：貓蟲</a></div></div><span>© SQUARE ENIX</span></footer>
@@ -448,8 +572,7 @@ SOFTWARE.
 -->
 </dialog>
 <!-- 航行探索資料：獨立 HTML 內嵌資料，更新時可直接編輯以下 JSON -->
-<script id="voyage-data" type="application/json">
-{
+<script id="voyage-data" type="application/json">{
   "maps": [
     {
       "id": "deep",
@@ -847,7 +970,7 @@ SOFTWARE.
           "code": "I",
           "name": "Neolith Island",
           "rank": 17,
-          "unlock": "Deep-sea Site 3, The Umbrella Narrow",
+          "unlock": "Deep-sea Site 3",
           "xp": 118350,
           "items": [
             "Fire Crystal",
@@ -889,7 +1012,7 @@ SOFTWARE.
           "fuel": 1,
           "x": 380,
           "y": 660,
-          "unlockZh": "E 溺沒海3、G 傘峽",
+          "unlockZh": "E 溺沒海3",
           "z": 100,
           "surveyMinutes": 420,
           "surveyRange": 12
@@ -4864,7 +4987,7 @@ SOFTWARE.
           "fuel": 6,
           "x": 901,
           "y": 898,
-          "unlockZh": "The Lilac Sea 2",
+          "unlockZh": "G 紫礁海2",
           "z": 300,
           "surveyMinutes": 1490,
           "surveyRange": 50
@@ -4975,7 +5098,7 @@ SOFTWARE.
           "fuel": 6,
           "x": 646,
           "y": 677,
-          "unlockZh": "The Lilac Sea 2",
+          "unlockZh": "G 紫礁海2",
           "z": 1000,
           "surveyMinutes": 1540,
           "surveyRange": 50
@@ -11005,7 +11128,9 @@ SOFTWARE.
       "retrieval": 40,
       "speed": 10,
       "range": -20,
-      "favor": 15
+      "favor": 15,
+      "itemId": 21792,
+      "wikiName": "鲨鱼级船首"
     },
     {
       "id": 2,
@@ -11020,7 +11145,9 @@ SOFTWARE.
       "retrieval": 20,
       "speed": 20,
       "range": 20,
-      "favor": 20
+      "favor": 20,
+      "itemId": 21793,
+      "wikiName": "鲨鱼级舰桥"
     },
     {
       "id": 3,
@@ -11035,7 +11162,9 @@ SOFTWARE.
       "retrieval": 30,
       "speed": 20,
       "range": 40,
-      "favor": 20
+      "favor": 20,
+      "itemId": 21794,
+      "wikiName": "鲨鱼级船体"
     },
     {
       "id": 4,
@@ -11050,7 +11179,9 @@ SOFTWARE.
       "retrieval": 20,
       "speed": 60,
       "range": 30,
-      "favor": 15
+      "favor": 15,
+      "itemId": 21795,
+      "wikiName": "鲨鱼级船尾"
     },
     {
       "id": 5,
@@ -11065,7 +11196,9 @@ SOFTWARE.
       "retrieval": 20,
       "speed": 20,
       "range": -15,
-      "favor": 10
+      "favor": 10,
+      "itemId": 21796,
+      "wikiName": "甲鲎级船首"
     },
     {
       "id": 6,
@@ -11080,7 +11213,9 @@ SOFTWARE.
       "retrieval": 5,
       "speed": 25,
       "range": 30,
-      "favor": 30
+      "favor": 30,
+      "itemId": 21797,
+      "wikiName": "甲鲎级舰桥"
     },
     {
       "id": 7,
@@ -11095,7 +11230,9 @@ SOFTWARE.
       "retrieval": 10,
       "speed": 0,
       "range": 60,
-      "favor": 15
+      "favor": 15,
+      "itemId": 21798,
+      "wikiName": "甲鲎级船体"
     },
     {
       "id": 8,
@@ -11110,7 +11247,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 30,
       "range": 40,
-      "favor": 25
+      "favor": 25,
+      "itemId": 21799,
+      "wikiName": "甲鲎级船尾"
     },
     {
       "id": 9,
@@ -11125,7 +11264,9 @@ SOFTWARE.
       "retrieval": 60,
       "speed": -15,
       "range": 20,
-      "favor": 15
+      "favor": 15,
+      "itemId": 22526,
+      "wikiName": "须鲸级船首"
     },
     {
       "id": 10,
@@ -11140,7 +11281,9 @@ SOFTWARE.
       "retrieval": 25,
       "speed": 20,
       "range": 45,
-      "favor": 40
+      "favor": 40,
+      "itemId": 22527,
+      "wikiName": "须鲸级舰桥"
     },
     {
       "id": 11,
@@ -11155,7 +11298,9 @@ SOFTWARE.
       "retrieval": 55,
       "speed": 35,
       "range": 15,
-      "favor": 20
+      "favor": 20,
+      "itemId": 22528,
+      "wikiName": "须鲸级船体"
     },
     {
       "id": 12,
@@ -11170,7 +11315,9 @@ SOFTWARE.
       "retrieval": 20,
       "speed": 0,
       "range": 55,
-      "favor": 15
+      "favor": 15,
+      "itemId": 22529,
+      "wikiName": "须鲸级船尾"
     },
     {
       "id": 13,
@@ -11185,7 +11332,9 @@ SOFTWARE.
       "retrieval": 10,
       "speed": -10,
       "range": 30,
-      "favor": 0
+      "favor": 0,
+      "itemId": 23903,
+      "wikiName": "腔棘鱼级船首"
     },
     {
       "id": 14,
@@ -11200,7 +11349,9 @@ SOFTWARE.
       "retrieval": 20,
       "speed": 35,
       "range": -15,
-      "favor": 50
+      "favor": 50,
+      "itemId": 23904,
+      "wikiName": "腔棘鱼级舰桥"
     },
     {
       "id": 15,
@@ -11215,7 +11366,9 @@ SOFTWARE.
       "retrieval": -10,
       "speed": 25,
       "range": 40,
-      "favor": 25
+      "favor": 25,
+      "itemId": 23905,
+      "wikiName": "腔棘鱼级船体"
     },
     {
       "id": 16,
@@ -11230,7 +11383,9 @@ SOFTWARE.
       "retrieval": 25,
       "speed": 35,
       "range": 25,
-      "favor": 25
+      "favor": 25,
+      "itemId": 23906,
+      "wikiName": "腔棘鱼级船尾"
     },
     {
       "id": 17,
@@ -11245,7 +11400,9 @@ SOFTWARE.
       "retrieval": 30,
       "speed": -15,
       "range": 40,
-      "favor": 40
+      "favor": 40,
+      "itemId": 24344,
+      "wikiName": "希尔德拉级船首"
     },
     {
       "id": 18,
@@ -11260,7 +11417,9 @@ SOFTWARE.
       "retrieval": 20,
       "speed": -5,
       "range": 30,
-      "favor": 60
+      "favor": 60,
+      "itemId": 24345,
+      "wikiName": "希尔德拉级舰桥"
     },
     {
       "id": 19,
@@ -11275,7 +11434,9 @@ SOFTWARE.
       "retrieval": 75,
       "speed": 30,
       "range": -15,
-      "favor": 5
+      "favor": 5,
+      "itemId": 24346,
+      "wikiName": "希尔德拉级船体"
     },
     {
       "id": 20,
@@ -11290,7 +11451,9 @@ SOFTWARE.
       "retrieval": 60,
       "speed": 35,
       "range": -15,
-      "favor": 5
+      "favor": 5,
+      "itemId": 24347,
+      "wikiName": "希尔德拉级船尾"
     },
     {
       "id": 21,
@@ -11305,7 +11468,9 @@ SOFTWARE.
       "retrieval": 50,
       "speed": 15,
       "range": -15,
-      "favor": 25
+      "favor": 25,
+      "itemId": 24348,
+      "wikiName": "鲨鱼改级船首"
     },
     {
       "id": 22,
@@ -11320,7 +11485,9 @@ SOFTWARE.
       "retrieval": 25,
       "speed": 30,
       "range": 25,
-      "favor": 35
+      "favor": 35,
+      "itemId": 24349,
+      "wikiName": "鲨鱼改级舰桥"
     },
     {
       "id": 23,
@@ -11335,7 +11502,9 @@ SOFTWARE.
       "retrieval": 40,
       "speed": 25,
       "range": 45,
-      "favor": 35
+      "favor": 35,
+      "itemId": 24350,
+      "wikiName": "鲨鱼改级船体"
     },
     {
       "id": 24,
@@ -11350,7 +11519,9 @@ SOFTWARE.
       "retrieval": 25,
       "speed": 70,
       "range": 35,
-      "favor": 25
+      "favor": 25,
+      "itemId": 24351,
+      "wikiName": "鲨鱼改级船尾"
     },
     {
       "id": 25,
@@ -11365,7 +11536,9 @@ SOFTWARE.
       "retrieval": 25,
       "speed": 25,
       "range": -10,
-      "favor": 20
+      "favor": 20,
+      "itemId": 24352,
+      "wikiName": "甲鲎改级船首"
     },
     {
       "id": 26,
@@ -11380,7 +11553,9 @@ SOFTWARE.
       "retrieval": 10,
       "speed": 30,
       "range": 35,
-      "favor": 40
+      "favor": 40,
+      "itemId": 24353,
+      "wikiName": "甲鲎改级舰桥"
     },
     {
       "id": 27,
@@ -11395,7 +11570,9 @@ SOFTWARE.
       "retrieval": 15,
       "speed": 5,
       "range": 65,
-      "favor": 25
+      "favor": 25,
+      "itemId": 24354,
+      "wikiName": "甲鲎改级船体"
     },
     {
       "id": 28,
@@ -11410,7 +11587,9 @@ SOFTWARE.
       "retrieval": 5,
       "speed": 35,
       "range": 45,
-      "favor": 35
+      "favor": 35,
+      "itemId": 24355,
+      "wikiName": "甲鲎改级船尾"
     },
     {
       "id": 29,
@@ -11425,7 +11604,9 @@ SOFTWARE.
       "retrieval": 65,
       "speed": -10,
       "range": 25,
-      "favor": 25
+      "favor": 25,
+      "itemId": 24356,
+      "wikiName": "须鲸改级船首"
     },
     {
       "id": 30,
@@ -11440,7 +11621,9 @@ SOFTWARE.
       "retrieval": 30,
       "speed": 25,
       "range": 50,
-      "favor": 45
+      "favor": 45,
+      "itemId": 24357,
+      "wikiName": "须鲸改级舰桥"
     },
     {
       "id": 31,
@@ -11455,7 +11638,9 @@ SOFTWARE.
       "retrieval": 55,
       "speed": 40,
       "range": 20,
-      "favor": 30
+      "favor": 30,
+      "itemId": 24358,
+      "wikiName": "须鲸改级船体"
     },
     {
       "id": 32,
@@ -11470,7 +11655,9 @@ SOFTWARE.
       "retrieval": 20,
       "speed": 5,
       "range": 60,
-      "favor": 20
+      "favor": 20,
+      "itemId": 24359,
+      "wikiName": "须鲸改级船尾"
     },
     {
       "id": 33,
@@ -11485,7 +11672,9 @@ SOFTWARE.
       "retrieval": 15,
       "speed": -10,
       "range": 30,
-      "favor": 5
+      "favor": 5,
+      "itemId": 24360,
+      "wikiName": "腔棘鱼改级船首"
     },
     {
       "id": 34,
@@ -11500,7 +11689,9 @@ SOFTWARE.
       "retrieval": 20,
       "speed": 35,
       "range": -10,
-      "favor": 55
+      "favor": 55,
+      "itemId": 24361,
+      "wikiName": "腔棘鱼改级舰桥"
     },
     {
       "id": 35,
@@ -11515,7 +11706,9 @@ SOFTWARE.
       "retrieval": -5,
       "speed": 30,
       "range": 40,
-      "favor": 30
+      "favor": 30,
+      "itemId": 24362,
+      "wikiName": "腔棘鱼改级船体"
     },
     {
       "id": 36,
@@ -11530,7 +11723,9 @@ SOFTWARE.
       "retrieval": 25,
       "speed": 40,
       "range": 30,
-      "favor": 30
+      "favor": 30,
+      "itemId": 24363,
+      "wikiName": "腔棘鱼改级船尾"
     },
     {
       "id": 37,
@@ -11545,7 +11740,9 @@ SOFTWARE.
       "retrieval": 30,
       "speed": -10,
       "range": 40,
-      "favor": 40
+      "favor": 40,
+      "itemId": 24364,
+      "wikiName": "希尔德拉改级船首"
     },
     {
       "id": 38,
@@ -11560,7 +11757,9 @@ SOFTWARE.
       "retrieval": 20,
       "speed": -5,
       "range": 30,
-      "favor": 60
+      "favor": 60,
+      "itemId": 24365,
+      "wikiName": "希尔德拉改级舰桥"
     },
     {
       "id": 39,
@@ -11575,7 +11774,9 @@ SOFTWARE.
       "retrieval": 80,
       "speed": 30,
       "range": -15,
-      "favor": 10
+      "favor": 10,
+      "itemId": 24366,
+      "wikiName": "希尔德拉改级船体"
     },
     {
       "id": 40,
@@ -11590,7 +11791,9 @@ SOFTWARE.
       "retrieval": 60,
       "speed": 35,
       "range": -10,
-      "favor": 10
+      "favor": 10,
+      "itemId": 24367,
+      "wikiName": "希尔德拉改级船尾"
     }
   ],
   "submarineRanks": {
@@ -12689,7 +12892,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 80,
-      "favor": -10
+      "favor": -10,
+      "itemId": 10156,
+      "wikiName": "野马级船体"
     },
     {
       "id": 2,
@@ -12704,7 +12909,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 94,
-      "favor": -14
+      "favor": -14,
+      "itemId": 10157,
+      "wikiName": "无敌级船体"
     },
     {
       "id": 3,
@@ -12719,7 +12926,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 108,
-      "favor": -18
+      "favor": -18,
+      "itemId": 10158,
+      "wikiName": "企业级船体"
     },
     {
       "id": 4,
@@ -12734,7 +12943,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 122,
-      "favor": -22
+      "favor": -22,
+      "itemId": 10159,
+      "wikiName": "无敌改级船体"
     },
     {
       "id": 5,
@@ -12749,7 +12960,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 136,
-      "favor": -26
+      "favor": -26,
+      "itemId": 10160,
+      "wikiName": "奥德赛级船体"
     },
     {
       "id": 6,
@@ -12764,7 +12977,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 150,
-      "favor": -30
+      "favor": -30,
+      "itemId": 10161,
+      "wikiName": "塔塔诺拉级船体"
     },
     {
       "id": 7,
@@ -12779,7 +12994,9 @@ SOFTWARE.
       "retrieval": -10,
       "speed": 80,
       "range": -10,
-      "favor": 0
+      "favor": 0,
+      "itemId": 10162,
+      "wikiName": "野马级气囊"
     },
     {
       "id": 8,
@@ -12794,7 +13011,9 @@ SOFTWARE.
       "retrieval": -14,
       "speed": 94,
       "range": -14,
-      "favor": 0
+      "favor": 0,
+      "itemId": 10163,
+      "wikiName": "无敌级螺旋桨"
     },
     {
       "id": 9,
@@ -12809,7 +13028,9 @@ SOFTWARE.
       "retrieval": -18,
       "speed": 108,
       "range": -18,
-      "favor": 0
+      "favor": 0,
+      "itemId": 10164,
+      "wikiName": "企业级气囊"
     },
     {
       "id": 10,
@@ -12824,7 +13045,9 @@ SOFTWARE.
       "retrieval": -22,
       "speed": 122,
       "range": -22,
-      "favor": 0
+      "favor": 0,
+      "itemId": 10165,
+      "wikiName": "无敌改级螺旋桨"
     },
     {
       "id": 11,
@@ -12839,7 +13062,9 @@ SOFTWARE.
       "retrieval": -26,
       "speed": 136,
       "range": -26,
-      "favor": 0
+      "favor": 0,
+      "itemId": 10166,
+      "wikiName": "奥德赛级气囊"
     },
     {
       "id": 12,
@@ -12854,7 +13079,9 @@ SOFTWARE.
       "retrieval": -30,
       "speed": 150,
       "range": -30,
-      "favor": 0
+      "favor": 0,
+      "itemId": 10167,
+      "wikiName": "塔塔诺拉级螺旋桨"
     },
     {
       "id": 13,
@@ -12869,7 +13096,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 0,
-      "favor": 80
+      "favor": 80,
+      "itemId": 10168,
+      "wikiName": "野马级船首"
     },
     {
       "id": 14,
@@ -12884,7 +13113,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 0,
-      "favor": 94
+      "favor": 94,
+      "itemId": 10169,
+      "wikiName": "无敌级船首"
     },
     {
       "id": 15,
@@ -12899,7 +13130,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 0,
-      "favor": 108
+      "favor": 108,
+      "itemId": 10170,
+      "wikiName": "企业级船首"
     },
     {
       "id": 16,
@@ -12914,7 +13147,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 0,
-      "favor": 122
+      "favor": 122,
+      "itemId": 10171,
+      "wikiName": "无敌改级船首"
     },
     {
       "id": 17,
@@ -12929,7 +13164,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 0,
-      "favor": 136
+      "favor": 136,
+      "itemId": 10172,
+      "wikiName": "奥德赛级船首"
     },
     {
       "id": 18,
@@ -12944,7 +13181,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 0,
-      "favor": 150
+      "favor": 150,
+      "itemId": 10173,
+      "wikiName": "塔塔诺拉级船首"
     },
     {
       "id": 19,
@@ -12959,7 +13198,9 @@ SOFTWARE.
       "retrieval": 80,
       "speed": -10,
       "range": 0,
-      "favor": 0
+      "favor": 0,
+      "itemId": 10174,
+      "wikiName": "野马级船尾"
     },
     {
       "id": 20,
@@ -12974,7 +13215,9 @@ SOFTWARE.
       "retrieval": 94,
       "speed": -14,
       "range": 0,
-      "favor": 0
+      "favor": 0,
+      "itemId": 10175,
+      "wikiName": "无敌级船尾"
     },
     {
       "id": 21,
@@ -12989,7 +13232,9 @@ SOFTWARE.
       "retrieval": 108,
       "speed": -18,
       "range": 0,
-      "favor": 0
+      "favor": 0,
+      "itemId": 10176,
+      "wikiName": "企业级船尾"
     },
     {
       "id": 22,
@@ -13004,7 +13249,9 @@ SOFTWARE.
       "retrieval": 122,
       "speed": -22,
       "range": 0,
-      "favor": 0
+      "favor": 0,
+      "itemId": 10177,
+      "wikiName": "无敌改级船尾"
     },
     {
       "id": 23,
@@ -13019,7 +13266,9 @@ SOFTWARE.
       "retrieval": 136,
       "speed": -26,
       "range": 0,
-      "favor": 0
+      "favor": 0,
+      "itemId": 10178,
+      "wikiName": "奥德赛级船尾"
     },
     {
       "id": 24,
@@ -13034,7 +13283,9 @@ SOFTWARE.
       "retrieval": 150,
       "speed": -30,
       "range": 0,
-      "favor": 0
+      "favor": 0,
+      "itemId": 10179,
+      "wikiName": "塔塔诺拉级船尾"
     },
     {
       "id": 25,
@@ -13049,7 +13300,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 164,
-      "favor": -34
+      "favor": -34,
+      "itemId": 14003,
+      "wikiName": "威尔特甘斯级船体"
     },
     {
       "id": 26,
@@ -13064,7 +13317,9 @@ SOFTWARE.
       "retrieval": -34,
       "speed": 164,
       "range": -34,
-      "favor": 0
+      "favor": 0,
+      "itemId": 14004,
+      "wikiName": "威尔特甘斯级灵翼"
     },
     {
       "id": 27,
@@ -13079,7 +13334,9 @@ SOFTWARE.
       "retrieval": 0,
       "speed": 0,
       "range": 0,
-      "favor": 164
+      "favor": 164,
+      "itemId": 14005,
+      "wikiName": "威尔特甘斯级船首"
     },
     {
       "id": 28,
@@ -13094,7 +13351,9 @@ SOFTWARE.
       "retrieval": 164,
       "speed": -34,
       "range": 0,
-      "favor": 0
+      "favor": 0,
+      "itemId": 14006,
+      "wikiName": "威尔特甘斯级船尾"
     }
   ],
   "airshipRanks": {
@@ -13499,8 +13758,7 @@ SOFTWARE.
       "favor": 0
     }
   }
-}
-</script>
+}</script>
 <!-- 查價及介面程式 -->
 <script>
 'use strict';
@@ -13542,7 +13800,7 @@ function syncBuildMode(type){
 // 本機操作記憶：每個航區僅保留最後一次選擇，不累加歷史、不保存行情或配裝結果。
 const VIEW_STORAGE_KEY='voyage-view-v1';
 const mapViews=Object.create(null),lastMaps={sub:'deep',air:'air'};
-let storedView=null;
+let storedView=null,sectorChartEnabled=false;
 const choose=(v,options,fallback)=>options.includes(v)?v:fallback;
 const intText=(v,min,max,fallback)=>{
  if((typeof v!=='string'&&typeof v!=='number')||String(v).trim()==='')return fallback;
@@ -13591,6 +13849,7 @@ function restorePreferences(){
  settings.query=typeof raw?.query==='string'?raw.query.slice(0,300):'';
  $('kind').value=settings.kind;$('sort').value=settings.sort;$('pageSize').value=String(settings.pageSize);$('search').value=settings.query;
  $('buildDetails').open=raw?.buildOpen===true;
+ sectorChartEnabled=raw?.sectorChart!==false;
  storedView=raw;
 }
 function persistPreferences(){
@@ -13606,7 +13865,7 @@ function persistPreferences(){
   builds[type]=cleanBuild(type,valid);
  }
  const snapshot={version:1,activeMap:settings.map,lastMaps:{...lastMaps},mapViews:{...mapViews},world:settings.world,
- kind:settings.kind,sort:settings.sort,pageSize:settings.pageSize,query:settings.query.slice(0,300),speeds,builds,buildOpen:$('buildDetails').open};
+ kind:settings.kind,sort:settings.sort,pageSize:settings.pageSize,query:settings.query.slice(0,300),speeds,builds,buildOpen:$('buildDetails').open,sectorChart:sectorChartEnabled};
  storedView=snapshot;
  save(VIEW_STORAGE_KEY,JSON.stringify(snapshot));
 }
@@ -13627,6 +13886,7 @@ function analyticsPage(){
 }
 function analyticsContext(){
  if(workspaceView==='recommend')return recommendationAnalyticsContext();
+ if(workspaceView==='ship')return {vessel_type:settings.mode==='air'?'airship':'submarine',view_mode:'ship_market',market_scope:settings.world==='陸行鳥'?'dc':String(settings.world),delivery_mode:analyticsSource()};
  const routes=settings.route?map()?.sectors.filter(s=>settings.routeCodes.includes(s.code)).map(s=>s.code)||[]:[];
  return {vessel_type:settings.mode==='air'?'airship':'submarine',map_id:settings.map,
   view_mode:settings.route?'route':settings.sector==='all'?'all':'sector',
@@ -13926,6 +14186,667 @@ function renderNav(){
  $('maps').innerHTML=db.maps.filter(x=>x.type===settings.mode).map((m,i)=>'<button class="map-btn '+(m.id===settings.map?'active':'')+'" data-map="'+m.id+'"><span class="map-index">'+(m.type==='sub'?String(i+1).padStart(2,'0'):'空')+'</span><span><strong>'+escapeHTML(m.zh)+'</strong><small>'+escapeHTML(m.name)+' · '+m.sectors.length+' 點</small></span></button>').join('');
  $('maps').querySelectorAll('button').forEach(b=>b.onclick=()=>switchMap(b.dataset.map));
 }
+
+// 平面示意只投影 X/Y；三維距離、探索時間仍使用既有航行算法。
+
+const chartTerrainCache=new Map();
+// 原創雲海：以固定種子的分形噪聲疊加雲帶，非官方地圖或實際天氣。
+// 先在低解析度畫出雲層再平滑至海圖尺寸，與六張海圖共用記憶體快取。
+// 原創正俯視浮空地形：將高低錯落的岩台概念化成山脊、斷崖、峽谷、孤峰與碎礁。
+// 各航點的實際座標為硬性錨點，地表為示意推想，非遊戲官方地貌或精確復原。
+function chartFloatingIslands(ctx,size,m){
+ const unit=size/1000;
+ ctx.save();ctx.scale(unit,unit);
+ // 五維橢圓山體：中心 x/y、水平／垂直尺度、相對山高。
+ // 負值是侵蝕谷地。每一種地形的高程函數不同，並非同一輪廓放大縮小。
+ const profiles={
+  plateau:[[0,0,.78,.67,.84],[-.45,-.31,.51,.48,.58],[.51,.14,.57,.38,.57],[.11,.67,.32,.41,.29],[.15,-.79,.39,.35,-.27]],
+  ridge:[[-.68,-.24,.49,.36,.58],[-.27,-.16,.62,.42,.61],[0,.05,.49,.51,.75],[.49,.13,.42,.35,.62],[.78,.33,.37,.30,.49],[.34,-.45,.33,.21,-.31]],
+  crag:[[0,0,.56,.54,.93],[-.39,-.39,.42,.42,.76],[.45,-.27,.31,.35,.66],[.42,.47,.36,.48,.54],[-.69,.34,.34,.41,.45],[.06,.48,.20,.36,-.24]],
+  split:[[0,0,.53,.55,.83],[-.62,.26,.36,.47,.73],[.67,-.27,.39,.40,.84],[.48,.37,.30,.33,.45],[-.20,-.47,.29,.40,.51],[.42,.08,.13,.47,-.56],[-.37,.45,.14,.32,-.38]],
+  archipelago:[[0,0,.50,.49,.91],[-.50,-.58,.31,.31,.57],[.78,.28,.28,.31,.66],[-.61,.54,.21,.22,.49],[.28,-.66,.17,.23,.56]],
+  shelf:[[0,0,.68,.38,.79],[-.40,-.11,.44,.48,.66],[.32,.33,.54,.48,.55],[.77,-.27,.30,.29,.47],[-.59,.49,.33,.31,.41],[.02,-.53,.47,.25,-.34]],
+  crescent:[[0,0,.55,.54,.90],[-.43,-.37,.47,.39,.66],[-.59,.36,.42,.38,.63],[.36,.64,.44,.24,.67],[.62,-.41,.36,.44,.50],[.48,.04,.43,.34,-.58]],
+  reef:[[0,0,.45,.40,.85],[-.57,.14,.28,.34,.51],[.48,-.44,.29,.24,.65],[.39,.54,.23,.18,.45],[.78,.07,.17,.19,.46]],
+  brokenridge:[[-.72,.02,.38,.56,.90],[-.35,-.22,.39,.48,.76],[-.02,.15,.44,.43,.79],[.37,-.15,.40,.53,.87],[.79,.10,.33,.37,.71],[.10,-.54,.28,.28,.48],[-.35,.59,.24,.29,.39],[.46,.51,.22,.30,-.43],[-.14,-.47,.18,.26,-.36]]
+ };
+ // dx/dy、伸展尺度、方位、種子、地形類型、色調。
+ // 依各區域的岩台概念選不同形態。實際地貌不可由斜視圖唯一反推。
+ const specs={
+  '01':[-3,2,68,48,-.55,118,'reef',0],
+  '02':[3,5,75,50,.31,126,'archipelago',1],
+  '04':[-4,-2,71,42,.58,142,'ridge',0],
+  '05':[-4,5,62,45,.28,157,'crescent',0],
+  '06':[3,-5,79,49,-.50,166,'shelf',0],
+  '07':[0,2,68,43,.94,173,'ridge',1],
+  '08':[3,-3,53,43,-.90,181,'crag',1],
+  '09':[-5,2,63,46,.35,195,'reef',1],
+  '10':[8,-3,69,45,.30,207,'plateau',0],
+  '11':[4,4,65,47,-.38,215,'crescent',0],
+  '12':[-2,-3,52,54,.62,221,'split',1],
+  '13':[-4,-5,75,51,.10,235,'shelf',0],
+  '14':[4,-2,51,49,-.70,243,'archipelago',1],
+  '15':[4,4,61,46,-.55,259,'crag',0],
+  '16':[-3,3,62,61,-.42,269,'crag',1],
+  '19':[0,-7,58,28,-.42,299,'brokenridge',0],
+  '20':[-3,23,43,43,-.24,311,'roundrock',1],
+  '21':[49,9,78,16,.18,326,'needle',0],
+  '22':[25,-1,61,65,-.27,338,'moonrock',1],
+ };
+ const special=new Set(['03','17','18','23','24']);
+ const islands=m.sectors.filter(p=>!special.has(p.code)).map(p=>{
+  const [dx,dy,...shape]=specs[p.code]||[0,0,54,43,.2,Number(p.code)*17,'plateau',0];
+  return [p.x+dx,p.y+dy,...shape];
+ });
+ // 18、24 共用一條狹長的破碎岩脊；同一塊地形，不改原本航點位置。
+ const point=code=>m.sectors.find(p=>p.code===code);
+ const a=point('24'),b=point('18');
+ if(a&&b){
+  const x=(a.x+b.x)/2,y=(a.y+b.y)/2;
+  islands.push([x,y-1,120,34,Math.atan2(b.y-a.y,b.x-a.x),358,'brokenridge',0],
+   [x-54,y+39,15,10,-.43,371,'split',0],[x+95,y-38,14,9,.42,374,'reef',0]);
+ }
+ // 03 是小型散礁群；各礁石刻意分離，避免重新聚成一塊大島。
+ const p03=point('03');
+ if(p03){
+  const fragments=[[-34,-24,18,13,-.58,133],[-8,-31,13,10,.43,134],[16,-23,17,11,-.22,135],
+   [-39,5,12,9,.66,136],[-11,1,20,15,-.20,137],[18,9,13,10,.25,138],[38,26,19,12,-.63,139],
+   [-21,31,13,9,.57,143],[3,42,9,7,-.21,144],[-49,25,8,6,.33,145]];
+  for(const [dx,dy,rx,ry,rot,seed] of fragments)islands.push([p03.x+dx,p03.y+dy,rx,ry,rot,seed,'crag',0]);
+ }
+ // 獨立碎礁不對應額外航點。
+ islands.push(
+  [87,219,23,17,.3,381,'reef',2],[353,285,23,17,-.4,396,'split',1],
+  [925,520,25,17,-.1,435,'reef',2],
+  [277,486,20,15,-.3,442,'reef',2],[449,438,22,15,.6,447,'archipelago',1],
+  [137,738,20,15,-.44,452,'reef',2],[676,731,23,16,.4,468,'split',2],
+  [829,752,26,22,.55,482,'archipelago',2],[894,883,31,20,-.6,494,'ridge',2],
+  [92,877,21,14,-.6,501,'reef',2],[229,863,19,14,.4,509,'reef',2],
+  [303,893,16,12,.4,517,'split',2],[559,889,18,12,-.22,523,'reef',2],
+  // 後段空域的不規則岩片：留出碎裂間隙，航點不變。
+  [353,110,10,8,.44,615,'crag',1],[365,205,9,7,-.29,616,'reef',1],
+  [480,235,13,7,.12,621,'split',0],[658,247,12,6,.38,622,'crag',0],
+  [609,43,10,7,-.61,631,'reef',1],[737,163,12,6,.92,632,'split',1]
+ );
+ const N=96,span=1.64,step=2*span/(N-1),shore=.355;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function field(u,v,lobes,seed,type){
+  let h=0;
+  // 依照不同種子的細微地形扭曲產生不規則岩壁與凹谷。
+  const t=seed*.483;
+  const x=u+.062*Math.sin(v*8.1+t)+.023*Math.sin(u*17.6+v*11.3+t*1.7);
+  const y=v+.060*Math.sin(u*7.6-t*.63)+.025*Math.sin(v*16.3-u*13.1+t);
+  // 後段三座島：不同的基本幾何形體，保留自然岩面而非圖示。
+  if(type==='roundrock'){
+   const angle=Math.atan2(v,u),r=Math.hypot(u,v);
+   const radius=1+.038*Math.sin(angle*7+t)+.025*Math.cos(angle*13-t);
+   const d=1-r/radius;
+   return shore+(d>0?.83*Math.sqrt(d*(2-d)):d*2)+.06*Math.sin(u*13+v*6+t)*Math.sin(v*11-u*4)*Math.max(0,Math.min(1,d*8));
+  }
+  if(type==='needle'){
+   // 一條真正狹長的岩刃：中段窄，兩端收尖且有細碎的斷層。
+   const half=Math.max(0,1-Math.abs(x)/1.08)**.46;
+   const center=.09*Math.sin(x*7+t)+.06*x;
+   const width=half*(.82+.12*Math.sin(x*19+t));
+   const d=Math.min(1.08-Math.abs(x),width-Math.abs(y-center));
+   return shore+1.37*d+.075*Math.sin(u*36+v*17+t)*Math.sin(v*14-u*27)*Math.max(0,Math.min(1,d*10));
+  }
+  if(type==='moonrock'){
+   // 原創彎月浮島：用相交的兩個圓形地貌刻出開放的凹灣，
+   // 岩緣加入少量侵蝕形變，兩端逐步尖細，不填滿中間的雲空。
+   const r=Math.hypot(x,y),cut=Math.hypot(x-.52,y+.035);
+   const a=Math.atan2(y,x);
+   const d=Math.min(1+.025*Math.sin(a*7+t)-r,cut-.82);
+   return shore+1.85*d+.037*Math.sin(u*21+v*13+t)*Math.sin(v*18-u*11)*Math.max(0,Math.min(1,d*12));
+  }
+  for(const [cx,cy,a,b,w] of lobes)h+=w*Math.exp(-(((x-cx)/a)**2+((y-cy)/b)**2));
+  h+=.058*Math.sin(u*21+v*13+t)*Math.sin(v*18-u*11-t*.5)*Math.min(1,Math.max(0,h));
+  if(type==='brokenridge'){
+   // 碎裂的岩緣：短促高頻變形與斜向岩層切口，只套用中央新岩脊。
+   const rough=.10*Math.sin(u*35+v*12+t)*Math.sin(v*24-u*9+t*.6);
+   h+=rough*Math.min(1,Math.max(0,h)/.4);
+  }
+  return h;
+ }
+ function paintIsland([x,y,rx,ry,rot,seed,type,kind]){
+  const lobes=profiles[type]||[],grid=new Float32Array(N*N);
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++)grid[j*N+i]=field(i*step-span,j*step-span,lobes,seed,type);
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=N;
+  const c=canvas.getContext('2d'),img=c.createImageData(N,N),p=img.data;
+  const colors=kind===1?[[44,61,76],[79,105,118],[115,135,145]]:kind===2?[[42,60,64],[73,101,93],[105,124,112]]:[[43,64,65],[79,111,98],[119,138,115]];
+  const sq=(a,b)=>grid[clamp(b,0,N-1)*N+clamp(a,0,N-1)];
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+   const h=sq(i,j),coverage=clamp((h-shore+.022)/.044,0,1),off=4*(j*N+i);
+   if(!coverage)continue;
+   const height=clamp((h-shore)/1.0,0,1),band=height<.52?0:1,f=height<.52?height/.52:(height-.52)/.48;
+   let light=clamp((sq(i-1,j)-sq(i+1,j)+sq(i,j-1)-sq(i,j+1))*83,-17,17);
+   if(type==='roundrock'){
+    // 球形岩體受左上方光線照亮，下方帶厚重暗面，明暗不只來自等高線。
+    const u=i*step-span,v=j*step-span,z=Math.sqrt(Math.max(0,1-u*u-v*v));
+    light+=clamp((-.42*u-.58*v+.68*z-.39)*39,-30,25);
+   }
+   const grain=1.6*Math.sin((i*97+j*173+seed)*.891);
+   for(let k=0;k<3;k++)p[off+k]=clamp(Math.round(colors[band][k]*(1-f)+colors[band+1][k]*f+light+grain),0,255);
+   p[off+3]=Math.round(255*coverage);
+  }
+  c.putImageData(img,0,0);
+  // 真正的等高線：從同一個高程場直接抽取輪廓，會出現多山峰、島鏈和斷谷。
+  const levels=[shore,.47,.61,.77,.94,1.14,1.36,1.58];
+  function lerp(a,b,h){const v=(h-a[2])/(b[2]-a[2]);return [a[0]+v*(b[0]-a[0]),a[1]+v*(b[1]-a[1])]}
+  for(const level of levels){
+   c.beginPath();
+   for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){
+    const q=[[i,j,sq(i,j)],[i+1,j,sq(i+1,j)],[i+1,j+1,sq(i+1,j+1)],[i,j+1,sq(i,j+1)]],points=[];
+    for(let k=0;k<4;k++){const a=q[k],b=q[(k+1)%4];if((a[2]>=level)!==(b[2]>=level))points.push(lerp(a,b,level))}
+    const line=(a,b)=>{c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1])};
+    if(points.length===2)line(points[0],points[1]);
+    else if(points.length===4){
+     const mid=q.reduce((sum,t)=>sum+t[2],0)/4;
+     if((mid>=level)===(q[0][2]>=level)){line(points[0],points[1]);line(points[2],points[3])}
+     else{line(points[0],points[3]);line(points[1],points[2])}
+    }
+   }
+   c.lineJoin='round';c.lineCap='round';c.lineWidth=level===shore?.78:.57;
+   c.strokeStyle=level===shore?'rgba(156,185,178,.51)':'rgba(181,208,192,.32)';c.stroke();
+  }
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.imageSmoothingQuality='high';
+  // 只在外緣保留微弱浮空陰影，頂視地圖不再畫透視側壁。
+  ctx.shadowColor='rgba(13,27,41,.40)';ctx.shadowBlur=4;ctx.shadowOffsetY=2;
+  ctx.drawImage(canvas,-rx*span,-ry*span,rx*2*span,ry*2*span);ctx.restore();
+ }
+ // 23：只有雲層擾動，保留雲空，不添加島嶼。雲絲圍繞航點隆起、不形成風眼。
+ function paintDisturbedCloud(p){
+  if(!p)return;
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(-.35);
+  const pockets=[[-33,-14,49,24,.35],[9,-36,45,21,.39],[39,9,41,25,.37],[-5,33,53,22,.29],[-42,19,36,18,.26],[25,31,35,18,.24],[-7,-3,32,22,.17]];
+  for(const [x,y,rx,ry,alpha] of pockets){
+   ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);
+   const fog=ctx.createRadialGradient(0,0,0,0,0,1);
+   fog.addColorStop(0,'rgba(163,194,211,'+alpha+')');fog.addColorStop(.54,'rgba(140,175,194,'+alpha*.67+')');fog.addColorStop(1,'rgba(138,170,190,0)');
+   ctx.fillStyle=fog;ctx.fillRect(-1,-1,2,2);ctx.restore();
+  }
+  for(let i=0;i<5;i++){
+   const fade=ctx.createLinearGradient(-67,0,69,0);
+   fade.addColorStop(0,'rgba(157,189,207,0)');fade.addColorStop(.32,'rgba(157,189,207,.20)');fade.addColorStop(.58,'rgba(171,201,216,.46)');fade.addColorStop(1,'rgba(151,184,205,0)');
+   ctx.strokeStyle=fade;ctx.lineCap='round';ctx.lineWidth=5.0-i*.57;ctx.beginPath();
+   ctx.moveTo(-66,-28+i*14);ctx.bezierCurveTo(-30,-46+i*17,20,-6+i*12,67,-24+i*14);ctx.stroke();
+  }
+  ctx.restore();
+ }
+ // 17：藍灰色颱風，以風眼與兩條逐漸向外展寬的雲臂呈現旋轉氣流。
+ // 使用獨立的原創氣象示意，不使用遊戲圖騰。
+ function paintStorm(p){
+  if(!p)return;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(-.24);
+  const fog=ctx.createRadialGradient(0,0,5,0,0,91);
+  fog.addColorStop(0,'rgba(18,38,57,.4)');fog.addColorStop(.32,'rgba(99,137,161,.19)');fog.addColorStop(.66,'rgba(151,181,200,.16)');fog.addColorStop(1,'rgba(151,181,200,0)');
+  ctx.fillStyle=fog;ctx.fillRect(-96,-96,192,192);
+  const spiral=(base,t)=>{
+   const angle=base+t*3.70,r=13+71*t;
+   return [Math.cos(angle)*r,Math.sin(angle)*r*.86,angle];
+  };
+  for(let arm=0;arm<2;arm++){
+   const base=arm*Math.PI-.28;
+   // 多層寬雲帶使其更像颱風衛星圖，而非一般幾何圓環。
+   for(const layer of [{spread:1.6,fill:'rgba(123,158,182,.12)'},{spread:1.04,fill:'rgba(170,200,216,.36)'},{spread:.46,fill:'rgba(199,219,229,.25)'}]){
+    const outer=[],inner=[];
+    for(let i=0;i<=72;i++){
+     const t=i/72,[x,y,ang]=spiral(base,t),w=layer.spread*(2+12*Math.pow(Math.sin(Math.PI*t),.80));
+     const n=ang+.70;
+     outer.push([x+Math.cos(n)*w,y+Math.sin(n)*w*.86]);inner.push([x-Math.cos(n)*w,y-Math.sin(n)*w*.86]);
+    }
+    ctx.beginPath();const poly=outer.concat(inner.reverse());poly.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=layer.fill;ctx.fill();
+   }
+   ctx.beginPath();
+   for(let i=0;i<=70;i++){
+    const t=.48+i/70*.52,[x,y]=spiral(base+.31,t);i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+   }
+   ctx.strokeStyle='rgba(165,194,212,.30)';ctx.lineWidth=2.2;ctx.lineCap='round';ctx.stroke();
+  }
+  ctx.restore();
+ }
+ // 20：航點位在球形浮岩的上方，球體下緣只有數根短岩筍。
+ function paintRoundRockTips(p){
+  if(!p)return;
+  const [dx,dy]=specs['20'];
+  ctx.save();ctx.translate(p.x+dx,p.y+dy);
+  function face(points,fill,stroke=null){
+   ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+   ctx.fillStyle=fill;ctx.fill();
+   if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}
+  }
+  const tips=[
+   {outline:[[-31,18],[-26,33],[-19,51],[-15,36],[-7,24]],edge:[[-20,27],[-22,37],[-19,51]]},
+   {outline:[[9,26],[16,48],[23,37],[30,23]],edge:[[21,26],[18,37],[16,48]]},
+   {outline:[[-18,26],[-14,48],[-7,55],[-3,66],[6,52],[13,38],[17,24]],edge:[[-2,30],[1,43],[-3,66]]}
+  ];
+  for(const t of tips){
+   const g=ctx.createLinearGradient(-15,23,16,65);
+   g.addColorStop(0,'#6f8796');g.addColorStop(.55,'#4c6574');g.addColorStop(1,'#344a59');
+   face(t.outline,g,'rgba(142,165,175,.46)');
+   const idx=t.outline.findIndex(v=>v[0]===t.edge.at(-1)[0]&&v[1]===t.edge.at(-1)[1]);
+   if(idx>=0)face(t.outline.slice(idx).concat(t.edge.slice(0,-1)), 'rgba(34,54,66,.51)');
+   ctx.beginPath();t.edge.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+   ctx.strokeStyle='rgba(139,166,172,.35)';ctx.lineWidth=1;ctx.stroke();
+  }
+  ctx.restore();
+ }
+ // 19：高聳的浮岩斷崖。窄小島面之下懸垂數根巨大的尖銳岩筍，
+ // 暗面與不規則層理和既有岩島相容，僅為原創奇異空域地貌。
+ function paintHangingRock(p){
+  if(!p)return;ctx.save();ctx.translate(p.x,p.y-9);
+  function face(points,fill,edge=null,w=1){
+   ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+   ctx.fillStyle=fill;ctx.fill();if(edge){ctx.strokeStyle=edge;ctx.lineWidth=w;ctx.stroke()}
+  }
+  const glow=ctx.createRadialGradient(-1,36,4,-1,36,93);
+  glow.addColorStop(0,'rgba(24,42,53,.28)');glow.addColorStop(1,'rgba(24,42,53,0)');
+  ctx.fillStyle=glow;ctx.fillRect(-95,-60,190,190);
+  const cliffs=[
+   {outline:[[-38,-3],[-45,14],[-31,34],[-26,57],[-20,37],[-14,11],[-9,-6]],spine:[[-27,4],[-29,24],[-26,57]],shade:'#354e52',lit:'#54716b'},
+   {outline:[[18,-11],[43,-5],[49,13],[40,32],[35,64],[29,50],[23,28],[11,11]],spine:[[30,1],[34,20],[35,64]],shade:'#314951',lit:'#4b6864'},
+   {outline:[[-25,-11],[-8,-20],[18,-13],[29,3],[18,19],[15,38],[5,61],[-2,95],[-12,69],[-15,47],[-22,30],[-30,12]],spine:[[0,-9],[-3,14],[0,35],[-4,55],[-2,95]],shade:'#304950',lit:'#607a70'}
+  ];
+  for(const c of cliffs){
+   const pts=c.outline,grad=ctx.createLinearGradient(-21,-15,19,72);
+   grad.addColorStop(0,c.lit);grad.addColorStop(.57,'#48655f');grad.addColorStop(1,c.shade);
+   face(pts,grad,'rgba(123,151,139,.42)',1.15);
+   const tip=c.spine.at(-1),end=pts.findIndex(v=>v[0]===tip[0]&&v[1]===tip[1]);
+   if(end>=0){
+    const right=pts.slice(0,end+1);face(right.concat(c.spine.slice(0,-1).reverse()),'rgba(35,53,61,.60)');
+   }
+   ctx.save();ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.clip();
+   // 以自然斷崖的稀疏橫向褶層及縱向裂紋加強懸垂高度。
+   for(let j=0;j<8;j++){
+    const y=2+j*10,x=-40+j*2;
+    ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(-15,y+3,7,y-4,45-j*3,y+1);
+    ctx.strokeStyle=j%2?'rgba(31,49,55,.38)':'rgba(128,155,142,.30)';ctx.lineWidth=1.2;ctx.stroke();
+   }
+   ctx.beginPath();c.spine.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='rgba(124,150,139,.40)';ctx.lineWidth=1.15;ctx.stroke();
+   ctx.restore();
+  }
+  ctx.restore();
+ }
+ // 18/24：在狹長岩脊上加尖銳的高山稜線與岩壁陰影；保持橫向島體、不是第二座島。
+ function paintMountainSpine(left,right){
+  if(!left||!right)return;
+  ctx.save();ctx.translate((left.x+right.x)/2,(left.y+right.y)/2-1);ctx.rotate(Math.atan2(right.y-left.y,right.x-left.x));
+  function poly(points,fill,stroke=null,w=1){
+   ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+   ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}
+  }
+  const ridge=[[-106,0],[-95,-11],[-82,-6],[-72,-25],[-64,-16],[-51,-36],[-41,-18],[-31,-25],[-21,-10],[-7,-30],[5,-42],[17,-23],[29,-16],[40,-32],[49,-20],[64,-12],[73,-24],[89,-9],[103,1]];
+  const foot=[[100,7],[82,15],[61,12],[46,20],[26,12],[7,17],[-12,14],[-32,22],[-54,10],[-75,18],[-100,10]];
+  poly(ridge.concat(foot),'rgba(56,78,79,.94)','rgba(129,155,142,.46)',1.1);
+  // 較高山峰以三角岩面與曲折支脈建立高低差，陰影偏青灰。
+  const peaks=[[-72,-25,-93,8,-57,15],[-51,-36,-76,17,-28,9],[-31,-25,-51,7,-12,14],[5,-42,-24,12,27,12],[40,-32,23,12,62,14],[73,-24,57,13,96,7]];
+  for(let i=0;i<peaks.length;i++){
+   const [x,y,l,ly,r,ry]=peaks[i],mid=x+3+(i%2)*3;
+   // 以漸層和不規則側脈取代平整色塊，讓高山與等高線岩島融合。
+   const lit=ctx.createLinearGradient(x,y,l,ly);lit.addColorStop(0,'#80918a');lit.addColorStop(.28,i%2?'#69817a':'#70877d');lit.addColorStop(1,'#526c66');
+   const dark=ctx.createLinearGradient(x,y,r,ry);dark.addColorStop(0,'#697e78');dark.addColorStop(.38,'#465e62');dark.addColorStop(1,'#3c565c');
+   poly([[x,y],[x-7,y+13],[l+6,ly-8],[l,ly],[mid,ry-2]],lit);
+   poly([[x,y],[mid,ry-2],[r,ry],[r-5,ry-8],[x+8,y+9]],dark);
+   poly([[x,y],[x-4,y+7],[x-9,y+12],[x-2,y+11],[x+1,y+15],[mid,y+10]],'#7c9185');
+   poly([[x-7,y+13],[l+6,ly-8],[l+14,ly-3],[x-2,y+14]],'rgba(46,67,69,.35)');
+   poly([[x+8,y+11],[r-7,ry-13],[r-5,ry-8],[x+4,y+20]],'rgba(122,153,142,.20)');
+   ctx.beginPath();ctx.moveTo(x,y+1);ctx.lineTo(x+1,y+9);ctx.lineTo(mid-1,ry-5);ctx.strokeStyle='rgba(161,187,174,.42)';ctx.lineWidth=1.0;ctx.stroke();
+   ctx.beginPath();ctx.moveTo(x-5,y+13);ctx.lineTo(l+9,ly-2);ctx.strokeStyle='rgba(41,61,66,.47)';ctx.lineWidth=1.1;ctx.stroke();
+   for(let j=0;j<4;j++){
+    const f=(j+1)/5,cy=y+(ry-y)*f,spread=(r-l)*f*.20;
+    ctx.beginPath();ctx.moveTo(x-spread-2,cy+3);ctx.lineTo(x-2,cy);ctx.lineTo(x+spread*.8,cy+4);ctx.strokeStyle='rgba(158,182,167,.20)';ctx.lineWidth=.9;ctx.stroke();
+   }
+  }
+  ctx.restore();
+ }
+ // 東北未發現空域：原創直立的破碎岩塔、暗色岩面和不規則環流。
+ // 以高聳的單體岩島，而非晶柱或官方標誌作為視覺概念。
+ function paintUnknownSpire(x,y){
+  ctx.save();ctx.translate(x,y);
+  function poly(points,fill,stroke=null,w=1){
+   ctx.beginPath();points.forEach(([px,py],i)=>i?ctx.lineTo(px,py):ctx.moveTo(px,py));ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+   if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}
+  }
+  const haze=ctx.createRadialGradient(1,-6,3,1,-6,96);
+  haze.addColorStop(0,'rgba(57,80,88,.18)');haze.addColorStop(.56,'rgba(112,145,160,.13)');haze.addColorStop(1,'rgba(112,145,160,0)');
+  ctx.fillStyle=haze;ctx.fillRect(-96,-104,192,198);
+  function cloudBelt(cx,cy,rx,ry,ang0,ang1,alpha,phase){
+   // 雲環有鬆散的厚薄形變，漸淡邊緣與破口；避免畫成硬質圓圈。
+   // 一系列重疊的柔霧團沿曲線分布，沒有硬邊，外側跟末端逐漸消散。
+   for(let i=0;i<=64;i++){
+    const t=i/64,a=ang0+(ang1-ang0)*t;
+    const px=cx+Math.cos(a)*rx+3*Math.sin(a*3+phase),py=cy+Math.sin(a)*ry+2*Math.sin(a*4+phase);
+    const edge=Math.pow(Math.sin(Math.PI*t),.70),w=4.4+5.1*edge*(1+.23*Math.sin(a*3+phase));
+    ctx.save();ctx.translate(px,py);ctx.scale(w*1.8,w);
+    const fog=ctx.createRadialGradient(0,0,0,0,0,1);
+    const opacity=alpha*(.10+.10*edge);
+    fog.addColorStop(0,'rgba(151,177,185,'+opacity+')');fog.addColorStop(.47,'rgba(131,165,176,'+opacity*.70+')');fog.addColorStop(1,'rgba(117,154,170,0)');
+    ctx.fillStyle=fog;ctx.fillRect(-1,-1,2,2);ctx.restore();
+   }
+   // 雲絲連續但斷續明暗，增加環流方向感。
+   ctx.beginPath();for(let i=0;i<=39;i++){const t=i/39,a=ang0+(ang1-ang0)*t,x=cx+Math.cos(a)*rx+2*Math.sin(a*3+phase),y=cy+Math.sin(a)*ry+1.6*Math.sin(a*4+phase);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+   const fade=ctx.createLinearGradient(cx-rx,cy,cx+rx,cy);
+   fade.addColorStop(0,'rgba(131,161,176,0)');fade.addColorStop(.34,'rgba(149,176,187,'+alpha*.40+')');fade.addColorStop(.69,'rgba(133,165,178,'+alpha*.30+')');fade.addColorStop(1,'rgba(131,161,176,0)');
+   ctx.strokeStyle=fade;ctx.lineWidth=2;ctx.lineCap='round';ctx.stroke();
+  }
+  // 岩島後方的水平雲帶。
+  cloudBelt(-1,-45,39,13,Math.PI,Math.PI*2,.32,2);
+  cloudBelt(0,-10,53,15,Math.PI,Math.PI*2,.31,4);
+  cloudBelt(4,26,56,17,Math.PI,Math.PI*2,.30,6);
+  // 岩塔色調與其他島的綠灰岩面一致，但降低亮度，保留尚未探索的感覺。
+  const outline=[[-36,41],[-29,26],[-21,18],[-28,1],[-16,-12],[-22,-26],[-9,-38],[-13,-49],[-4,-68],[9,-84],[12,-63],[8,-52],[26,-37],[20,-27],[32,-9],[27,5],[40,20],[31,34],[32,43],[14,54],[0,73],[-18,53]];
+  poly(outline,'#334d4e','rgba(110,139,135,.45)',1.3);
+  poly([[9,-84],[-4,-68],[-13,-49],[-9,-38],[-22,-26],[-16,-12],[-28,1],[-21,18],[-29,26],[-36,41],[-18,53],[0,73],[-6,33],[-1,10],[-4,-10],[3,-28],[1,-43],[8,-55]],'#455f5b');
+  poly([[9,-84],[8,-55],[1,-43],[3,-28],[-4,-10],[-1,10],[-6,33],[0,73],[14,54],[32,43],[31,34],[40,20],[27,5],[32,-9],[20,-27],[26,-37],[8,-52],[12,-63]],'#2c4148');
+  poly([[-13,-49],[-9,-38],[-22,-26],[-10,-31],[3,-28],[1,-43]],'#56716a');
+  poly([[-28,1],[-16,-12],[-4,-10],[-1,10],[-11,17]],'#4d6864');
+  poly([[-29,26],[-21,18],[-6,33],[-18,53],[-36,41]],'#4b655e');
+  // 岩壁曲折的地層，與周圍等高線島嶼一致，不畫成晶體切面。
+  const strata=[
+   [[-10,-43],[-2,-38],[8,-40],[20,-34]], [[-17,-22],[-6,-17],[7,-20],[22,-15]],
+   [[-21,-1],[-9,3],[4,0],[24,7]], [[-22,18],[-8,24],[4,19],[31,24]],
+   [[-29,36],[-17,41],[-5,36],[15,43],[30,39]], [[-14,50],[-4,54],[5,51],[14,53]]
+  ];
+  for(let i=0;i<strata.length;i++){
+   ctx.beginPath();strata[i].forEach(([px,py],j)=>j?ctx.lineTo(px,py):ctx.moveTo(px,py));
+   ctx.strokeStyle=i%2?'rgba(114,144,135,.37)':'rgba(98,129,123,.38)';ctx.lineWidth=1.4;ctx.lineCap='round';ctx.stroke();
+  }
+  // 前方雲帶分段繞行山體，讓岩塔有被雲包覆的空域層次。
+  cloudBelt(-1,-45,39,13,.05,Math.PI-.18,.37,2);
+  cloudBelt(0,-10,53,15,-.09,Math.PI-.04,.39,4);
+  cloudBelt(4,26,56,17,.13,Math.PI+.09,.37,6);
+  ctx.restore();
+ }
+ paintDisturbedCloud(point('23'));
+ paintStorm(point('17'));
+ paintHangingRock(point('19'));
+ paintRoundRockTips(point('20'));
+ islands.slice().sort((a,b)=>a[1]-b[1]).forEach(paintIsland);
+ paintMountainSpine(a,b);
+ paintUnknownSpire(831,186);
+ ctx.restore();
+}
+function chartCloudTerrain(m){
+ const size=720,n=300,layer=document.createElement('canvas');
+ layer.width=layer.height=n;
+ const ctx=layer.getContext('2d'),img=ctx.createImageData(n,n),rgba=img.data;
+ const mix=(a,b,t)=>a+(b-a)*t;
+ const smooth=t=>t*t*(3-2*t);
+ const clamp=t=>Math.max(0,Math.min(1,t));
+ const hash=(x,y)=>{
+  let h=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(63,1274126177)|0;
+  h=Math.imul(h^(h>>>13),1274126177);
+  return ((h^(h>>>16))>>>0)/4294967295;
+ };
+ function noise(x,y){
+  const ix=Math.floor(x),iy=Math.floor(y),u=smooth(x-ix),v=smooth(y-iy);
+  return mix(mix(hash(ix,iy),hash(ix+1,iy),u),mix(hash(ix,iy+1),hash(ix+1,iy+1),u),v);
+ }
+ function fbm(x,y){
+  let z=0,w=.52;
+  for(let i=0;i<5;i++){z+=noise(x,y)*w;x=x*2.04+17.3;y=y*2.04+8.9;w*=.49}
+  return z;
+ }
+ const g=(x,y,cx,cy,sx,sy)=>Math.exp(-(((x-cx)/sx)**2+((y-cy)/sy)**2));
+ function atmosphere(u,v){
+  const warp=fbm(u*3+33,v*3+19)-.48;
+  const f=fbm(u*5.2+warp*1.5+10,v*6.0+warp*1.2+12);
+  const spine=.47+.16*(u-.5)+.055*Math.sin(u*7-1);
+  const bank=.26*Math.exp(-(((v-spine+warp*.10)/.105)**2));
+  const bands=bank+.14*g(u,v,.12,.26,.23,.25)+.16*g(u,v,.88,.34,.21,.20)+.20*g(u,v,.26,.89,.37,.15)+.09*g(u,v,.82,.79,.27,.15);
+  const thin=fbm(u*2.5+25,v*11+32);
+  return clamp((f+bands+.085*thin-.48)*2.55);
+ }
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const u=x/(n-1),v=y/(n-1),d=atmosphere(u,v);
+  const h=smooth(d), rim=Math.max(0,d-atmosphere(u+.008,v+.012));
+  const broad=g(u,v,.65,.13,.70,.65);
+  const edge=1-.10*Math.hypot(u-.50,v-.5);
+  const k=4*(y*n+x);
+  rgba[k]=Math.round((25+8*broad+35*h+15*rim)*edge);
+  rgba[k+1]=Math.round((48+12*broad+40*h+15*rim)*edge);
+  rgba[k+2]=Math.round((68+15*broad+46*h+17*rim)*edge);
+  rgba[k+3]=255;
+ }
+ ctx.putImageData(img,0,0);
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=size;
+ const out=canvas.getContext('2d');out.imageSmoothingQuality='high';out.drawImage(layer,0,0,size,size);
+ chartFloatingIslands(out,size,m);
+ // 輕薄雲絲在少量岩台前緣穿過，製造浮空感；保持航點圖層完全清楚。
+ out.save();out.scale(size/1000,size/1000);
+ for(const [x,y,rx,ry,angle] of [[130,349,190,22,-.27],[504,509,198,26,.15],[868,487,165,22,.28],[216,764,108,19,-.34],[757,912,130,18,.14]]){
+  out.save();out.translate(x,y);out.rotate(angle);out.scale(rx,ry);
+  const haze=out.createRadialGradient(0,0,0,0,0,1);haze.addColorStop(0,'rgba(168,197,218,.14)');haze.addColorStop(.5,'rgba(153,184,208,.09)');haze.addColorStop(1,'rgba(153,184,208,0)');
+  out.fillStyle=haze;out.fillRect(-1,-1,2,2);out.restore();
+ }
+ out.restore();
+ return canvas;
+}
+function chartTerrain(m){
+ if(chartTerrainCache.has(m.id))return chartTerrainCache.get(m.id);
+ if(m.type==='air'){
+  const cloud=chartCloudTerrain(m);chartTerrainCache.set(m.id,cloud);return cloud;
+ }
+ const size=720,n=94,steps=n-1,grid=new Float32Array(n*n);
+ const mapIndex=db.maps.filter(x=>x.type==='sub').findIndex(x=>x.id===m.id);
+ const phase=(mapIndex+1)*1.376;
+ const pts=m.sectors;
+ const gaussian=(x,y,cx,cy,sx,sy)=>Math.exp(-(((x-cx)/sx)**2+((y-cy)/sy)**2));
+ // Z 是遊戲的航行座標；地形僅用於視覺示意，未測得區域不宣稱真實地形。
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+  const u=i/steps,v=j/steps;let sum=0,weight=0;
+  for(const p of pts){
+   const dx=u-p.x/1000,dy=v-p.y/1000,w=1/Math.pow(.004+dx*dx+dy*dy,1.55);
+   sum+=w*Math.max(0,Math.min(1,p.z/1000));weight+=w;
+  }
+  const z=sum/weight;
+  // 各海域有各自的平滑相位與低頻起伏，不重製遊戲背景。
+  const waves=.070*Math.sin(u*12+v*4+phase)*Math.cos(v*9-u*3+phase*.72)
+   +.037*Math.sin(u*23+v*15+phase*2.3)*Math.cos(v*18-u*6+phase)
+   +.018*Math.sin(u*40-v*26+phase*4);
+  const relief=.06*(gaussian(u,v,.24+.08*(mapIndex%3),.32,.29,.20)-gaussian(u,v,.73,.65-.06*(mapIndex%3),.22,.28));
+  grid[j*n+i]=Math.max(0,Math.min(1,z+waves+relief));
+ }
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=size;
+ const ctx=canvas.getContext('2d'),img=ctx.createImageData(size,size),rgba=img.data;
+ // 深色海盆與較淺陸架：平滑色階加微細陰影，避免影響前景文字。
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const gx=x/(size-1)*steps,gy=y/(size-1)*steps,a=Math.min(n-2,Math.floor(gx)),b=Math.min(n-2,Math.floor(gy)),fx=gx-a,fy=gy-b;
+  const h00=grid[b*n+a],h10=grid[b*n+a+1],h01=grid[(b+1)*n+a],h11=grid[(b+1)*n+a+1];
+  const depth=(h00*(1-fx)+h10*fx)*(1-fy)+(h01*(1-fx)+h11*fx)*fy;
+  const light=1-depth,band=Math.floor(depth*24)/24,shade=(h10-h00+h01-h00)*13;
+  const edge=1-.09*Math.hypot(x/size-.5,y/size-.5);
+  const off=4*(y*size+x);
+  rgba[off]=Math.round((11+12*light+shade)*edge);
+  rgba[off+1]=Math.round((24+22*(1-band)+shade)*edge);
+  rgba[off+2]=Math.round((36+30*(1-band)+shade)*edge);
+  rgba[off+3]=255;
+ }
+ ctx.putImageData(img,0,0);
+ // Marching squares：同一平滑高度場產生原創等深線，完全離線。
+ const cell=size/steps;
+ ctx.lineJoin='round';ctx.lineCap='round';
+ function interp(a,b,h){const t=(h-a[2])/(b[2]-a[2]);return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]}
+ for(let k=1;k<19;k++){
+  const level=k/19;
+  ctx.beginPath();
+  for(let j=0;j<steps;j++)for(let i=0;i<steps;i++){
+   const corners=[[i*cell,j*cell,grid[j*n+i]],[(i+1)*cell,j*cell,grid[j*n+i+1]],[(i+1)*cell,(j+1)*cell,grid[(j+1)*n+i+1]],[i*cell,(j+1)*cell,grid[(j+1)*n+i]]];
+   const crossing=[];
+   for(let e=0;e<4;e++){const a=corners[e],b=corners[(e+1)%4];if((a[2]>=level)!==(b[2]>=level))crossing.push([e,interp(a,b,level)])}
+   const line=(a,b)=>{ctx.moveTo(a[1][0],a[1][1]);ctx.lineTo(b[1][0],b[1][1])};
+   if(crossing.length===2)line(crossing[0],crossing[1]);
+   else if(crossing.length===4){
+    const mid=corners.reduce((x,p)=>x+p[2],0)/4;
+    if((mid>=level)===(corners[0][2]>=level)){line(crossing[0],crossing[1]);line(crossing[2],crossing[3])}
+    else{line(crossing[0],crossing[3]);line(crossing[1],crossing[2])}
+   }
+  }
+  ctx.strokeStyle=k%4===0?'rgba(139,184,203,.30)':'rgba(117,164,186,.20)';
+  ctx.lineWidth=k%4===0?1.25:.75;ctx.stroke();
+ }
+ // 數字座標格只留非常淡的海圖網格。
+ ctx.strokeStyle='rgba(146,190,209,.045)';ctx.lineWidth=.8;
+ ctx.beginPath();for(let i=1;i<10;i++){const q=i*size/10;ctx.moveTo(q,0);ctx.lineTo(q,size);ctx.moveTo(0,q);ctx.lineTo(size,q)}ctx.stroke();
+ chartTerrainCache.set(m.id,canvas);
+ return canvas;
+}
+function chartPaintTerrain(root,m){
+ const target=root.querySelector('.chart-terrain'),source=chartTerrain(m);
+ target.width=source.width;target.height=source.height;target.getContext('2d').drawImage(source,0,0);
+}
+// 反向走訪所有同海圖前置航點，包含可替代的解鎖分支；不代表實際航行順序。
+function chartPathToTargets(inside,targets){
+ const nodes=new Set(targets),edges=new Set(),pending=[...targets];
+ while(pending.length){
+  const code=pending.pop();
+  for(const r of inside)if(r.to.p.code===code){
+   const parent=r.from.p.code;edges.add(parent+'>'+code);
+   if(!nodes.has(parent)){nodes.add(parent);pending.push(parent)}
+  }
+ }
+ return {nodes,edges};
+}
+
+function chartPosition(p){return 'left:'+p.x/10+'%;top:'+p.y/10+'%'}
+// 出發點只與本圖初始可探索航點連線，不代表實際航行路徑。
+function chartStartLine(a,b,related=false,muted=false){
+ return '<path class="chart-start-line'+(related?' related':muted?' chart-muted':'')+'" data-start-to="'+b.code+'" d="M '+a.x+' '+a.y+' L '+b.x+' '+b.y+'"/>';
+}
+// 開圖關係來自各航點的前置探索欄位，英名忽略開頭 The 的歷史命名差異。
+let chartUnlockIndex=null;
+function chartUnlockRelations(){
+ if(chartUnlockIndex)return chartUnlockIndex;
+ const maps=db.maps,normalize=v=>String(v).trim().toLowerCase().replace(/^the\s+/,'');
+ const names=new Map(),relations=[];
+ for(const m of maps)for(const p of m.sectors)names.set(m.type+'|'+normalize(p.name),{m,p});
+ for(const m of maps)for(const p of m.sectors){
+  if(!p.unlock||p.unlock==='—')continue;
+  for(const name of p.unlock.split(',')){
+   const from=names.get(m.type+'|'+normalize(name));
+   if(from)relations.push({from,to:{m,p}});
+  }
+ }
+ chartUnlockIndex=relations;
+ return relations;
+}
+function chartSegmentDistance(p,a,b){
+ const dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;
+ if(!d2)return Math.hypot(p.x-a.x,p.y-a.y);
+ const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/d2));
+ return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy);
+}
+const chartCurveCache=new Map();
+function chartUnlockGeometry(a,b,sectors,mapId){
+ const key=mapId+'|'+a.code+'>'+b.code;
+ // 灰海 N→O 依指定從 M 東側避讓；其餘關聯仍採最短無遮擋曲線。
+ const eastDetour=mapId==='ash'&&a.code==='N'&&b.code==='O';
+ if(chartCurveCache.has(key))return chartCurveCache.get(key);
+ const obstacles=sectors.filter(p=>p.code!==a.code&&p.code!==b.code);
+ const straight='M '+a.x+' '+a.y+' L '+b.x+' '+b.y;
+ let result=straight;
+ // 優先直連；在實際座標投影中會經過其他航點才繞行。
+ if(obstacles.some(p=>chartSegmentDistance(p,a,b)<52)){
+  const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy);
+  let best=Infinity;
+  for(const t of [.35,.5,.65])for(const offset of [-24,24,-36,36,-48,48,-65,65,-80,80,-100,100,-135,135,-170,170,-215,215,-265,265,-330,330]){
+   if(eastDetour&&offset>0)continue;
+   const c={x:a.x+t*dx-offset*dy/dist,y:a.y+t*dy+offset*dx/dist};
+   let prev=a,clearance=Infinity,length=0,inside=true;
+   for(let i=1;i<=36;i++){
+    const k=i/36,inv=1-k,q={x:inv*inv*a.x+2*inv*k*c.x+k*k*b.x,y:inv*inv*a.y+2*inv*k*c.y+k*k*b.y};
+    if(q.x<24||q.x>976||q.y<24||q.y>976){inside=false;break}
+    for(const p of obstacles)clearance=Math.min(clearance,chartSegmentDistance(p,prev,q));
+    length+=Math.hypot(q.x-prev.x,q.y-prev.y);prev=q;
+   }
+   if(inside&&clearance>=52&&length<best){
+    best=length;result='M '+a.x+' '+a.y+' Q '+c.x.toFixed(2)+' '+c.y.toFixed(2)+' '+b.x+' '+b.y;
+   }
+  }
+  // 極少數狹窄間距採圓角折線備援，仍須遠離第三航點。
+  if(result===straight){
+   for(const t of [.35,.5,.65])for(const offset of [-55,55,-75,75,-95,95,-125,125,-170,170]){
+    if(eastDetour&&offset>0)continue;
+    const q={x:a.x+t*dx-offset*dy/dist,y:a.y+t*dy+offset*dx/dist};
+    if(q.x<32||q.x>968||q.y<32||q.y>968)continue;
+    const clear=Math.min(...obstacles.map(p=>Math.min(chartSegmentDistance(p,a,q),chartSegmentDistance(p,q,b))));
+    const length=Math.hypot(q.x-a.x,q.y-a.y)+Math.hypot(q.x-b.x,q.y-b.y);
+    if(clear>=56&&length<best){best=length;result='M '+a.x+' '+a.y+' L '+q.x.toFixed(2)+' '+q.y.toFixed(2)+' L '+b.x+' '+b.y}
+   }
+  }
+ }
+ chartCurveCache.set(key,result);return result;
+}
+function chartUnlockLine(a,b,related=false,sectors=[],muted=false,mapId){
+ return '<path class="chart-unlock-line'+(related?' related':muted?' chart-muted':'')+'" data-unlock-from="'+a.code+'" data-unlock-to="'+b.code+'" d="'+chartUnlockGeometry(a,b,sectors,mapId)+'"/>';
+}
+function chartMapTransitions(m,relations){
+ const fmt=v=>escapeHTML(v.m.label+'・'+v.p.code);
+ const incoming=relations.filter(r=>r.to.m.id===m.id&&r.from.m.id!==m.id);
+ const outgoing=relations.filter(r=>r.from.m.id===m.id&&r.to.m.id!==m.id);
+ const chips=[];
+ if(!incoming.length){
+  const roots=m.sectors.filter(p=>!p.unlock||p.unlock==='—');
+  if(roots.length)chips.push('<span class="chart-transition">初始探索點：<strong>'+roots.map(p=>p.code).join('・')+'</strong></span>');
+ }
+ for(const r of incoming)chips.push('<span class="chart-transition" title="'+escapeHTML(r.from.p.zh+' → '+r.to.p.zh)+'">'+fmt(r.from)+' → <strong>'+escapeHTML(r.to.p.code)+'</strong></span>');
+ for(const r of outgoing)chips.push('<span class="chart-transition" title="'+escapeHTML(r.from.p.zh+' → '+r.to.p.zh)+'"><strong>'+escapeHTML(r.from.p.code)+'</strong> → '+fmt(r.to)+'</span>');
+ return chips.length?'<div class="chart-transitions">'+chips.join('')+'</div>':'';
+}
+function toggleChartUI(grid,chart,toggle,enabled,available=true){
+ const show=available&&enabled;
+ $(grid).hidden=show;$(chart).hidden=!show;$(toggle).hidden=!available;
+ for(const b of $(toggle).querySelectorAll('[data-chart-view]')){
+  b.setAttribute('aria-pressed',String(b.dataset.chartView===(show?'map':'list')));
+ }
+ return show;
+}
+function bindChartViewSwitch(toggle,onChange){
+ for(const b of $(toggle).querySelectorAll('[data-chart-view]')){
+  b.onclick=()=>{if(b.getAttribute('aria-pressed')!=='true')onChange(b.dataset.chartView==='map')};
+ }
+}
+function renderCoordinateChart(container,m,pointState,onSelect,route=null){
+ const root=$(container),focused=root.contains(document.activeElement)?document.activeElement.dataset.chartCode:null;
+ const relations=chartUnlockRelations(),inside=relations.filter(r=>r.from.m.id===m.id&&r.to.m.id===m.id);
+ const targetMode=container!=='recUnlockedChart';
+ const states=new Map(m.sectors.map(p=>[p.code,pointState(p)]));
+ const targets=targetMode?m.sectors.filter(p=>states.get(p.code).active).map(p=>p.code):[];
+ const highlight=targets.length>0,{nodes:pathNodes,edges:pathEdges}=chartPathToTargets(inside,targets);
+ const unlockLines=inside.map(r=>{
+  const related=pathEdges.has(r.from.p.code+'>'+r.to.p.code);
+  return {related,markup:chartUnlockLine(r.from.p,r.to.p,related,m.sectors,highlight&&!related,m.id)};
+ });
+ const entry=new Set(relations.filter(r=>r.to.m.id===m.id&&r.from.m.id!==m.id).map(r=>r.to.p.code));
+ const exit=new Set(relations.filter(r=>r.from.m.id===m.id&&r.to.m.id!==m.id).map(r=>r.from.p.code));
+ const roots=new Set(m.sectors.filter(p=>!p.unlock||p.unlock==='—'||entry.has(p.code)).map(p=>p.code));
+ const startLines=m.sectors.filter(p=>roots.has(p.code)).map(p=>{
+  const related=pathNodes.has(p.code);
+  return {related,markup:chartStartLine(m.home,p,related,highlight&&!related)};
+ });
+ const links=[...unlockLines,...startLines].sort((a,b)=>Number(a.related)-Number(b.related)).map(v=>v.markup).join('');
+ const points=m.sectors.map(p=>{
+  const v=states.get(p.code),i=route?.order?.findIndex(s=>s.code===p.code)??-1;
+  const related=pathNodes.has(p.code),muted=highlight&&!related;
+  const prev=relations.filter(r=>r.to.m.id===m.id&&r.to.p.code===p.code).map(r=>(r.from.m.id===m.id?'':r.from.m.label+'・')+r.from.p.code);
+  const next=relations.filter(r=>r.from.m.id===m.id&&r.from.p.code===p.code).map(r=>(r.to.m.id===m.id?'':r.to.m.label+'・')+r.to.p.code);
+  const title=p.code+' · '+(p.zh||p.name)+' · R'+p.rank+(prev.length?' · 前置：'+prev.join('、'):' · 初始探索點')+(next.length?' · 解鎖：'+next.join('、'):'')+(v.reason?' · '+v.reason:'');
+  return '<button type="button" class="chart-point'+(v.active?' active':'')+(v.invalid?' required-invalid':'')+(roots.has(p.code)?' chart-entry':'')+(exit.has(p.code)?' chart-exit':'')+(related&&!v.active?' chart-path':'')+(muted?' chart-muted':'')+'" data-chart-code="'+p.code+'" style="'+chartPosition(p)+'" aria-pressed="'+!!v.active+'" aria-label="'+escapeHTML(title)+'" '+(v.disabled?'disabled':'')+'><span>'+p.code+'</span><small>R'+p.rank+'</small>'+(i>=0?'<span class="chart-order" aria-hidden="true">'+(i+1)+'</span>':'')+'</button>';
+ }).join('');
+ root.innerHTML='<div class="chart-frame"><div class="chart-plot'+(m.type==='air'?' chart-air':'')+'" role="group" aria-label="'+escapeHTML(m.zh+(m.type==='air'?'航點雲圖，背景為示意雲層與浮空島嶼':'航點海圖，等深線依航行座標生成，僅為地形示意'))+'">'+'<canvas class="chart-terrain" aria-hidden="true"></canvas><svg class="chart-link-layer" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">'+links+'</svg>'+'<span class="chart-home" aria-hidden="true" style="'+chartPosition(m.home)+'"></span>'+points+'</div></div>';
+ chartPaintTerrain(root,m);
+ root.querySelectorAll('[data-chart-code]').forEach(b=>b.onclick=()=>onSelect(b.dataset.chartCode));
+ if(focused)root.querySelector('[data-chart-code="'+focused+'"]')?.focus({preventScroll:true});
+}
+function renderSectorChart(m,s,route){
+ $('sectorChartToggle').querySelector('[data-chart-view=map]').textContent=m.type==='air'?'雲圖':'海圖';
+ if(!toggleChartUI('sectorGrid','sectorChart','sectorChartToggle',sectorChartEnabled))return;
+ renderCoordinateChart('sectorChart',m,p=>{
+  const active=settings.route?settings.routeCodes.includes(p.code):s?.code===p.code;
+  return {active,disabled:settings.route&&!active&&settings.routeCodes.length>=5};
+ },switchSector,route);
+}
+function sectorSelectionElement(){return $('sectorChart').hidden?$('sectorGrid'):$('sectorChart')}
+
 function renderMap(){
  const m=map(),s=sector(),all=m.sectors,ranks=all.map(s=>s.rank);
  syncBuildMode(m.type);
@@ -13938,9 +14859,10 @@ function renderMap(){
  $('sectorGrid').innerHTML=all.map(x=>{
   const checked=settings.route?settings.routeCodes.includes(x.code):s?.code===x.code;
   const order=route?.order.findIndex(p=>p.code===x.code)??-1;
-  return '<button class="sector-btn '+(checked?'active ':'')+'" data-code="'+x.code+'" aria-pressed="'+!!checked+'" '+(settings.route&&!checked&&settings.routeCodes.length>=5?'disabled':'')+' title="'+escapeHTML(x.zh||x.name)+'"><span>'+x.code+'</span><small>R'+x.rank+'</small>'+(order>=0?'<span class="route-num">'+(order+1)+'</span>':'')+'</button>';
+  return '<button class="sector-btn '+(checked?'active ':'')+'" data-code="'+x.code+'" aria-pressed="'+!!checked+'" '+(settings.route&&!checked&&settings.routeCodes.length>=5?'disabled':'')+' aria-label="'+escapeHTML(x.code+' · '+(x.zh||x.name)+' · R'+x.rank)+'"><span>'+x.code+'</span><small>R'+x.rank+'</small>'+(order>=0?'<span class="route-num">'+(order+1)+'</span>':'')+'</button>';
  }).join('');
  $('sectorGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>switchSector(b.dataset.code));
+ renderSectorChart(m,s,route);
  $('allsectors').classList.toggle('active',!settings.route&&!s);$('allsectors').setAttribute('aria-pressed',String(!settings.route&&!s));
  $('routeToggle').classList.toggle('active',settings.route);$('routeToggle').setAttribute('aria-pressed',String(settings.route));
  $('sectorHint').textContent=settings.route?'勾選 1–5 個航點；再次點選可移除':'選擇探索點、查看全圖物品或試算航線';
@@ -13962,7 +14884,7 @@ function renderMap(){
 const WIKI_ITEM_NAMES={"36206":"迷彩棉","24902":"南方度假獭獭","44017":"相思木原木","44022":"相思木木材","12538":"精金矿","12927":"魔科学纤维","36097":"星外洋葱","15855":"阿尔基克薰衣草种子","41651":"阿尔扎达尔宝物地毯","33871":"古代生物的骨头","36181":"铁云母","14932":"古董革","14931":"古董毯","32214":"仿古清洗台","27293":"古董瓶","45073":"香木屑","5226":"星砂砾","12606":"星极油","21921":"舞海月","12533":"皇金沙","12925":"轻木木材","12924":"轻木废材","5365":"竹材","12923":"竹片","37083":"黑色黏土","5680":"刚柔魔晶石贰型","5681":"刚柔魔晶石叁型","5682":"刚柔魔晶石肆型","5683":"刚柔魔晶石伍型","18021":"刚柔魔晶石陆型","25190":"刚柔魔晶石柒型","12609":"熊脂","19930":"山毛榉原木","7040":"贝拉哈迪亚玻璃","33695":"本本石","12586":"桦树枝","12579":"桦木原木","36164":"铋矿","12921":"石粉黏土","5564":"黑蝎","44012":"黑星石","37485":"蓝色印花阳伞","41143":"蓝帽蘑菇台灯","27698":"灵青岩","44055":"狞豹的粗皮","44060":"狞豹革","33848":"管弦乐琴乐谱：蓄意","12221":"铁刀木","5384":"雪松原木","44015":"木棉原木","24505":"天然青水晶","39382":"炭火熨斗","12222":"合成生物的粗皮","36180":"绿片岩","44018":"克拉洛胡桃木原木","44023":"克拉洛胡桃木木材","40638":"经典桌上餐具","39387":"古典水壶","5512":"玻璃板","7671":"纯净棱晶","44895":"抱石攀岩隔离墙","12539":"白云母","20791":"白云花","20792":"白云花种子","5116":"钴铁矿","43999":"钴钨锭","43994":"钴钨矿","26528":"黄檀木材","36087":"椰子","46146":"管弦乐琴乐谱：咖啡时间","22442":"石像的碎片","15976":"精梳毛布地毯","15111":"远航黄铜通货","5710":"巨匠魔晶石贰型","5711":"巨匠魔晶石叁型","5712":"巨匠魔晶石肆型","5713":"巨匠魔晶石伍型","18027":"巨匠魔晶石陆型","5700":"名匠魔晶石贰型","5701":"名匠魔晶石叁型","5702":"名匠魔晶石肆型","5703":"名匠魔晶石伍型","18025":"名匠魔晶石陆型","5705":"魔匠魔晶石贰型","5706":"魔匠魔晶石叁型","5707":"魔匠魔晶石肆型","5708":"魔匠魔晶石伍型","18026":"魔匠魔晶石陆型","22441":"红莲珊瑚","26529":"柳杉原木","23875":"天然水晶","12610":"水晶板","7009":"切石","38619":"雪峰瞭望塔遗迹","33873":"坏掉的冰盒","40699":"坏掉的边桌","12585":"暗栗树枝","12578":"暗栗木原木","44016":"深红木原木","44021":"深红木木材","10335":"暗物质晶簇","36083":"裸麦","5121":"玄铁矿","20014":"极光灵砂","9733":"聚灵棺","12230":"深蓝晶簇","12229":"深蓝水晶","12228":"深绿晶簇","12227":"深绿水晶","12226":"深红晶簇","12225":"深红水晶","37489":"深海大理石","41652":"深海灵性岩","12628":"深瞳之泪","27708":"深金锭","5188":"钻石","27703":"暗银矿","27702":"暗银沙","14934":"古代野兽的化石片","13745":"恐龙革","19953":"饼铁矿","13756":"龙堡浮草","39618":"管弦乐琴乐谱：梦中的天空","37490":"漂流种子","19952":"翠银沙","12658":"黄昏鞣革","20013":"夜光灵砂","27759":"矮人棉","17":"土之晶簇","11":"土之水晶","5":"土之碎晶","5066":"绿金锭","5115":"绿金矿","5189":"祖母绿","24490":"天然绿水晶","12929":"深色晶簇","12928":"深色水晶","39586":"青蓝之手齿轮","22505":"上等沉船手镯","22506":"上等沉船耳饰","22507":"上等沉船项链","22504":"上等沉船戒指","14272":"陈旧的乐谱：走向世界","23337":"陈旧的乐谱：海中","15839":"陈旧的乐谱：苍翼","37487":"幻象经典眼镜","12653":"东方小判金币","7588":"钨铁矿","12655":"除臭明矾","14":"火之晶簇","8":"火之水晶","2":"火之碎晶","38608":"石制夹层楼板","38607":"石制台阶","41820":"水小滴轻飘飘玩偶","48099":"荧光管吊灯","41665":"管弦乐琴乐谱：不屈不挠","7047":"磨砂玻璃板","5695":"器识魔晶石贰型","5696":"器识魔晶石叁型","5697":"器识魔晶石肆型","5698":"器识魔晶石伍型","18024":"器识魔晶石陆型","5686":"达识魔晶石叁型","5687":"达识魔晶石肆型","5688":"达识魔晶石伍型","18022":"达识魔晶石陆型","5690":"博识魔晶石贰型","5691":"博识魔晶石叁型","5692":"博识魔晶石肆型","5693":"博识魔晶石伍型","18023":"博识魔晶石陆型","30386":"装有结晶的背包","36089":"巨人新薯","44014":"五加木原木","7621":"驱幻晶","21800":"幻象棱晶","40381":"遮光器土偶","5069":"黄金锭","5118":"金矿","5273":"金沙","28980":"天然黄水晶","28136":"黄金水瓶","27996":"2级巧力之幻药","27998":"2级智力之幻药","27995":"2级刚力之幻药","10386":"6级暗物质","17837":"7级暗物质","7008":"花岗岩","44059":"锤头鳄革","44054":"锤头鳄的粗皮","27801":"硬泥岩","31671":"管弦乐琴乐谱：宿命","12520":"硬银块","12532":"硬银沙","5665":"神眼魔晶石贰型","5666":"神眼魔晶石叁型","5667":"神眼魔晶石肆型","5668":"神眼魔晶石伍型","18018":"神眼魔晶石陆型","25187":"神眼魔晶石柒型","48102":"砖石圈","41806":"高压缩纤维板","36190":"马栗木原木","15":"冰之晶簇","9":"冰之水晶","3":"冰之碎晶","44009":"河岸石","48224":"管弦乐琴乐谱：仰望黎明的天空","36194":"完满木原木","40697":"绿柄桑木木材","13003":"铁巨人核心","15112":"远航白钢通货","36193":"铁木原木","25008":"铁纹矿石","19938":"白铜块","19980":"葛布","44900":"实验桌","44002":"混金矿","18":"雷之晶簇","12":"雷之水晶","6":"雷之碎晶","27687":"愈疮木原木","5230":"石灰岩","16725":"辉金矿","14955":"光银沙","12657":"莫古力的王冠","44007":"氧化镁粉","5391":"红木原木","27699":"魔银沙","36165":"锰矿","7010":"大理石","23222":"海产油脂","28621":"狐獴","43987":"牧豆树豆子","5274":"铅丹","41427":"夺心小魔庭院喷水器","27684":"仙果木原木","19957":"辉钼矿","40698":"布满苔藓的圆木","43997":"奥阔铬铁锭","43992":"奥阔铬铁矿","44025":"高山亚麻","44030":"高山亚麻布","43982":"高山岩盐","43977":"高山食盐","12534":"灵银矿","12531":"灵银沙","20270":"纳夏薄绢","7589":"自然金","45037":"管弦乐琴乐谱：自然的礼物","33120":"管弦乐琴乐谱：复仇","14957":"樟木古树","39588":"不祥装甲板","13757":"多玛芒草苗","48731":"大面幅水晶板","46104":"摄影棚顶灯","19956":"钯金沙","36086":"棕榈糖浆","32248":"景观树","29590":"海底黏土","41664":"管弦乐琴乐谱：枪旗飘扬","19932":"柿木原木","36175":"白镴矿","36176":"弗里金矿","5630":"信力魔晶石贰型","5631":"信力魔晶石叁型","5632":"信力魔晶石肆型","5633":"信力魔晶石伍型","18011":"信力魔晶石陆型","25186":"信力魔晶石柒型","44010":"粉绿柱石","27753":"仙子棉","9360":"白金锭","5120":"白金矿","46262":"易弯胶合板","31322":"紫漆油纸伞","17019":"仿制财宝","8028":"偏光玻璃板","33287":"格斯塔拉的肖像画","13751":"浮岛陶石","26531":"纯钛矿","5715":"战技魔晶石贰型","5716":"战技魔晶石叁型","5717":"战技魔晶石肆型","5718":"战技魔晶石伍型","18028":"战技魔晶石陆型","25197":"战技魔晶石柒型","5720":"咏唱魔晶石贰型","5721":"咏唱魔晶石叁型","5722":"咏唱魔晶石肆型","5723":"咏唱魔晶石伍型","18029":"咏唱魔晶石陆型","25198":"咏唱魔晶石柒型","44001":"卡扎纳尔锭","43996":"黑铁矿","36174":"紫黄晶原石","44006":"黑星石原石","36177":"蓝锆石原石","12223":"苍天石原石","44003":"河岸石原石","12551":"水淙石原石","40659":"自然原木隔离矮墙","44004":"粉绿柱石原石","36178":"星点石英原石","5141":"锆石原石","12920":"天然黏土","12220":"红莫柯草","19967":"蔷薇辉石","5067":"玫瑰金锭","48131":"圆形地灯","32223":"皇家狮子雕像","43979":"高级枫树树汁","43974":"高级枫糖浆","5187":"红宝石","27287":"天然赤水晶","33872":"生锈的甲胄","43998":"钌金锭","43993":"钌金矿","22501":"沉船手镯","24908":"打捞上来的古钱","22502":"沉船耳饰","22503":"沉船项链","22500":"沉船戒指","27686":"沙柚木原木","5192":"蓝宝石","44026":"薄绢茧","44031":"薄绢织物","5670":"武略魔晶石贰型","5671":"武略魔晶石叁型","5672":"武略魔晶石肆型","5673":"武略魔晶石伍型","18019":"武略魔晶石陆型","25188":"武略魔晶石柒型","5675":"雄略魔晶石贰型","5676":"雄略魔晶石叁型","5677":"雄略魔晶石肆型","5678":"雄略魔晶石伍型","18020":"雄略魔晶石陆型","25189":"雄略魔晶石柒型","36205":"绛红莫柯草","7590":"绯红树汁","16706":"闪烁锭","46110":"卷轴柜","27736":"海燕的粗皮","26802":"鮣鱼级潜水艇","12656":"灌木树苗","36094":"高山茶叶","5231":"粉砂岩","30093":"银山雀儿","44053":"奥阔银狼的粗皮","44058":"银狼革","5113":"银矿","30034":"烧结磨刀石","14151":"菱锌矿","44024":"雪木棉","44029":"雪木棉布","44488":"脊龙","5494":"六识之血","5395":"云杉原木","12544":"星红石","12545":"星蓝石","19964":"星尖石","5232":"硅岩","27709":"石金锭","41818":"六角小螈螈玩偶","41821":"海牛玩偶","44326":"管弦乐琴乐谱：地下湖的水滴","39476":"铃小龙","36096":"无花果","32848":"希尔德拉级潜水艇P型","12926":"炼金纤维","12922":"炼金树脂","32205":"麦酒杯","5392":"柚木原木","16908":"强化玻璃板","44261":"面部配饰：经典眼镜","46836":"面部配饰：左侧秘银镶边眼罩","46837":"面部配饰：右侧秘银镶边眼罩","46846":"面部配饰：小夹鼻眼镜","48149":"面部配饰：彩色护目镜","39585":"古旧的咒术道具碎片","14933":"八面硼砂","27789":"智力之幻药","44327":"管弦乐琴乐谱：技师工房","27701":"钛铜矿","27700":"钛铜沙","44000":"钛金块","43995":"钛金矿","12537":"白钛矿","44486":"小小巨嘴鸟","19934":"榧木原木","12654":"玩具箱设计图","19962":"锂辉石","27697":"硬金矿","27696":"硬金沙","43981":"图拉尔玉米","43976":"图拉尔玉米油","43988":"图拉尔菠萝","15840":"硬灵性岩","10099":"无属性水晶","24503":"海底的财宝","43978":"乌托姆番茄","27773":"吸血草杯的卷须","27774":"吸血藤的树汁","12224":"蓝铁矿","15856":"虚无界风茄种子","27803":"凝灰岩","38580":"活常春藤壁饰","19":"水之晶簇","13":"水之水晶","7":"水之碎晶","40696":"古旧连接管","38685":"破旧的轻量管","44911":"旧化的舷窗","38684":"防尘疏水布","27685":"白梣木原木","44011":"白黄金锭","44005":"白黄金矿","39587":"白花岗岩","27683":"白橡木原木","43986":"白胡椒","5563":"白蝎","16":"风之晶簇","10":"风之水晶","4":"风之碎晶","13744":"风绢","41103":"原木夹层楼板","16906":"精梳毛布","27817":"黄明矾","43985":"亚斯拉尼蒜头","19933":"榉木原木"};
 // Wiki 簡中正式名稱依物品 ID 對照，來源為固定版 FFXIV 簡中資料。
 // 只在此保留名稱索引，不變更既有掉落、價格、門檻資料。
-function wikiItemURL(id){const name=WIKI_ITEM_NAMES[id];return name?'https://ff14.huijiwiki.com/wiki/物品:'+encodeURIComponent(name):''}
+function wikiItemURL(id){const name=WIKI_ITEM_NAMES[id]||[...db.submarineParts,...db.airshipParts].find(p=>p.itemId===id)?.wikiName;return name?'https://ff14.huijiwiki.com/wiki/物品:'+encodeURIComponent(name):''}
 function itemAction(id,name,href,kind,label,short){
  return href?'<a class="item-action '+kind+'" href="'+escapeHTML(href)+'" '+(kind==='market-link'?'data-market-item':'data-wiki-item')+'="'+id+'" target="_blank" rel="noopener noreferrer" title="'+label+'" aria-label="'+escapeHTML(name+'：'+label+'（另開分頁）')+'">'+short+'</a>':'';
 }
@@ -13992,7 +14914,7 @@ function legacyCopy(text){
  return ok;
 }
 async function copyItemName(btn){
- const id=Number(btn.dataset.copyItem),item=Object.values(db.items).find(it=>it.id===id);if(!item)return;
+ const id=Number(btn.dataset.copyItem),item=Object.values(db.items).find(it=>it.id===id)||[...db.submarineParts,...db.airshipParts].find(p=>p.itemId===id);if(!item)return;
  const epoch=analytics.enabled?analytics.consentEpoch:null;
  let ok=false;try{if(typeof navigator.clipboard?.writeText==='function'){await navigator.clipboard.writeText(item.name);ok=true}}catch{}
  if(!ok){try{ok=legacyCopy(item.name)}catch{}}
@@ -14043,7 +14965,7 @@ function renderTable(){
   const pointHTML=c=>settings.route?'<span class="point static" title="'+escapeHTML(pointTitle(c))+'">'+escapeHTML(pointLabel(c))+'</span>':'<button class="point" data-jump="'+c+'" title="'+escapeHTML(air?pointTitle(c):'查看探索點 '+c)+'">'+escapeHTML(air&&!sector()?pointLabel(c):c)+'</button>';
   return '<tr><td><span class="item-label'+(npcPrice!=null?' item-npc':r.trade===false?' item-untradable':'')+'">'+renderItemName({...r,marketPriceAvailable:[p.min,p.avg].some(v=>Number.isFinite(v)&&v>0)},tags+state)+'</span></td><td><span class="point-list">'+r.points.map(pointHTML).join('')+'</span></td><td class="number '+(minPrice!=null?'price':'dim')+'">'+(npcPrice!=null?num(npcPrice):marketCell(p,'min',r.trade))+(npcPrice!=null?'<span class="npc-suffix">(NPC)</span>':'')+'</td><td class="number '+(p.avg!=null?'':'dim')+'">'+marketCell(p,'avg',r.trade)+'</td><td class="number '+(p.vol!=null?'':'dim')+'">'+marketCell(p,'vol',r.trade)+'</td><td class="'+(p.world?'':'dim')+'">'+marketCell(p,'world',r.trade)+'</td></tr>';
  }).join(''):'<tr><td colspan="6" class="empty">沒有符合篩選條件的物品。</td></tr>';
- $('loot').querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{switchSector(b.dataset.jump);$('sectorGrid').scrollIntoView({behavior:'smooth',block:'center'})});
+ $('loot').querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{switchSector(b.dataset.jump);sectorSelectionElement().scrollIntoView({behavior:'smooth',block:'center'})});
  $('rowcount').textContent=rows.length?('第 '+(start+1)+'–'+(start+selected.length)+' 筆，共 '+rows.length+' 筆'):'0 筆';
  $('pageLabel').textContent=settings.page+' / '+pages;$('prev').disabled=settings.page<=1;$('next').disabled=settings.page>=pages;
 }
@@ -14167,7 +15089,7 @@ function cleanMarketData(raw,scope){
 function marketLoadScope(scope){
  if(marketLoadedScopes.has(scope))return;
  marketLoadedScopes.add(scope);
- const now=Date.now(),saved=marketSessionRead(MARKET_SESSION_PREFIX+scope),validIds=new Set(Object.values(db.items).filter(it=>it.trade).map(it=>it.id));
+ const now=Date.now(),saved=marketSessionRead(MARKET_SESSION_PREFIX+scope),validIds=new Set([...Object.values(db.items).filter(it=>it.trade).map(it=>it.id),...db.submarineParts.map(p=>p.itemId),...db.airshipParts.map(p=>p.itemId)]);
  if(saved?.v===1){
   if(Array.isArray(saved.records))for(const row of saved.records){
    if(!Array.isArray(row)||!validIds.has(row[0])||!Number.isFinite(row[1])||row[1]<=0||row[1]>now+60000||now-row[1]>MARKET_MAX_AGE*2)continue;
@@ -14402,7 +15324,7 @@ function voyageHistoryView(){
 function parseVoyageHistory(raw){
  if(raw?.v!==1)return null;
  const m=db.maps.find(m=>m.id===raw.map);if(!m)return null;
- return {m,view:raw.view==='recommend'&&m.type==='sub'?'recommend':'explore',state:cleanMapView(m,raw)};
+ return {m,view:raw.view==='ship'?'ship':raw.view==='recommend'&&m.type==='sub'?'recommend':'explore',state:cleanMapView(m,raw)};
 }
 function rememberVoyageScroll(){
  try{
@@ -14436,25 +15358,26 @@ function initVoyageHistory(){
   flushAnalytics();
   if(recJob)resetRecommendation('已停止試算。');
   if(loading){++requestToken;activeAbort?.abort();loading=false;$('refresh').textContent='更新行情'}
-  installVoyageHistoryView(target);settings.page=1;
+  cancelShipMarket();installVoyageHistoryView(target);settings.page=1;
   if(previousMap!==settings.map){settings.query='';$('search').value=''}
   renderNav();renderMap();setWorkspaceDisplay();persistPreferences();
-  if(workspaceView==='explore')refresh();
+  if(workspaceView==='explore')refresh();else if(workspaceView==='ship')refreshShipMarket();
   requestAnimationFrame(()=>window.scrollTo({top:Math.max(0,Number(e.state?.voyageScroll)||0),behavior:'auto'}));
   trackAnalytics('history_navigation');
  });
 }
 
 function resetView(){settings.page=1;buildState.page=1;buildState.applied=null;renderMap();persistPreferences();refresh()}
-function switchMap(id){
+function switchMap(id,keepShip=false){
  const next=db.maps.find(m=>m.id===id);if(!next)return;
- if(id===settings.map){if(workspaceView==='recommend')switchWorkspace('explore');return}
+ if(id===settings.map){if(!keepShip&&workspaceView!=='explore')switchWorkspace('explore');return}
  rememberVoyageScroll();
  if(workspaceView==='recommend'){if(recJob)resetRecommendation('已停止試算。');workspaceView='explore'}
+ if(workspaceView==='ship'){cancelShipMarket();if(!keepShip)workspaceView='explore'}
  flushAnalytics();const oldMode=settings.mode,oldMap=settings.map;
  rememberMapView();buildState.page=1;buildState.applied=null;
  loadMapView(next);settings.page=1;settings.query='';$('search').value='';
- renderNav();setWorkspaceDisplay();renderMap();persistPreferences();saveVoyageHistory();refresh();
+ renderNav();renderMap();setWorkspaceDisplay();persistPreferences();saveVoyageHistory();if(workspaceView==='ship')refreshShipMarket();else refresh();
  trackAnalytics(oldMode===settings.mode?'map_select':'vessel_switch',{previous_map:oldMap});
 }
 function switchSector(code){
@@ -14509,7 +15432,7 @@ function cleanRecPrefs(raw){
  }
  const result={maps:Array.isArray(raw?.maps)?maps.filter(m=>raw.maps.includes(m.id)).map(m=>m.id):maps.map(m=>m.id),points,
   price:choose(raw?.price,['min','avg'],'min'),deadline:choose(String(raw?.deadline),['0','24','36','48','60','72'],'0'),
-  pointMap:choose(raw?.pointMap,maps.map(m=>m.id),maps[0].id),
+  pointMap:choose(raw?.pointMap,maps.map(m=>m.id),maps[0].id),pointChart:raw?.pointChart===true,requiredChart:raw?.requiredChart===true,
   requiredMap:choose(raw?.requiredMap,maps.map(m=>m.id),choose(raw?.pointMap,maps.map(m=>m.id),maps[0].id))};
  const requiredCodes=Array.isArray(raw?.required)?raw.required:[];
  result.required=maps.find(m=>m.id===result.requiredMap).sectors.map(s=>s.code).filter(c=>requiredCodes.includes(c)).slice(0,5);
@@ -14538,16 +15461,22 @@ function renderRecRequired(){
  $('recRequiredPoints').innerHTML=m.sectors.map(s=>{
   const chosen=selected.has(s.code),available=active&&unlocked.has(s.code)&&s.rank<=Number(recPrefs.rank);
   const reason=!active?'海圖未勾選':!unlocked.has(s.code)?'航點未勾選':s.rank>Number(recPrefs.rank)?'需要 R'+s.rank:selected.size>=5&&!chosen?'已選滿 5 點':'';
-  return '<button type="button" data-rec-required="'+s.code+'" class="'+(chosen?'active':'')+(chosen&&!available?' required-invalid':'')+'" aria-pressed="'+chosen+'" title="'+escapeHTML((s.zh||s.name)+' · R'+s.rank+(reason?'・'+reason:''))+'" '+(!chosen&&(!available||selected.size>=5)?'disabled':'')+'>'+s.code+'</button>';
+  return '<button type="button" data-rec-required="'+s.code+'" class="'+(chosen?'active':'')+(chosen&&!available?' required-invalid':'')+'" aria-pressed="'+chosen+'" aria-label="'+escapeHTML(s.code+' · '+(s.zh||s.name)+' · R'+s.rank+(reason?'・'+reason:''))+'" '+(!chosen&&(!available||selected.size>=5)?'disabled':'')+'>'+s.code+'</button>';
  }).join('');
- $('recRequiredPoints').querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  const code=b.dataset.recRequired;
+ const selectRequired=code=>{
   if(selected.has(code))selected.delete(code);
   else if(active&&unlocked.has(code)&&selected.size<5&&m.sectors.find(s=>s.code===code)?.rank<=Number(recPrefs.rank))selected.add(code);
   else return;
   recPrefs.required=m.sectors.map(s=>s.code).filter(c=>selected.has(c));
   saveRecPrefs();renderRecRequired();resetRecommendation();
- });
+ };
+ $('recRequiredPoints').querySelectorAll('button').forEach(b=>b.onclick=()=>selectRequired(b.dataset.recRequired));
+ if(toggleChartUI('recRequiredPoints','recRequiredChart','recRequiredChartToggle',recPrefs.requiredChart)){
+  renderCoordinateChart('recRequiredChart',m,p=>{
+   const chosen=selected.has(p.code),available=active&&unlocked.has(p.code)&&p.rank<=Number(recPrefs.rank);
+   return {active:chosen,invalid:chosen&&!available,disabled:!chosen&&(!available||selected.size>=5),reason:!active?'海圖未勾選':!unlocked.has(p.code)?'航點未勾選':p.rank>Number(recPrefs.rank)?'超過目前等級':selected.size>=5&&!chosen?'已選滿 5 點':''};
+  },selectRequired);
+ }
  const issue=recRequiredIssue(recPrefs),notice=$('recRequiredStatus');
  notice.textContent=issue||(selected.size?'僅試算此海圖・所有航線包含已選 '+selected.size+' 點。':!active?'請先勾選此海圖。':'指定 1–5 個同海圖航點。');
  notice.classList.toggle('invalid',!!issue);
@@ -14572,12 +15501,14 @@ function renderRecMaps(){
 }
 function renderRecPoints(){
  const m=recSubMaps().find(m=>m.id===recPrefs.pointMap),enabled=new Set(recPrefs.points[m.id]);
- $('recPoints').innerHTML=m.sectors.map(s=>'<button type="button" data-rec-point="'+s.code+'" class="'+(enabled.has(s.code)?'active':'')+'" aria-pressed="'+enabled.has(s.code)+'" title="'+escapeHTML(s.zh||s.name)+'">'+s.code+'</button>').join('');
- $('recPoints').querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  if(enabled.has(b.dataset.recPoint))enabled.delete(b.dataset.recPoint);else enabled.add(b.dataset.recPoint);
+ $('recPoints').innerHTML=m.sectors.map(s=>'<button type="button" data-rec-point="'+s.code+'" class="'+(enabled.has(s.code)?'active':'')+'" aria-pressed="'+enabled.has(s.code)+'" aria-label="'+escapeHTML(s.code+' · '+(s.zh||s.name)+' · R'+s.rank)+'">'+s.code+'</button>').join('');
+ const selectPoint=code=>{
+  if(enabled.has(code))enabled.delete(code);else enabled.add(code);
   recPrefs.points[m.id]=m.sectors.map(s=>s.code).filter(c=>enabled.has(c));
   saveRecPrefs();renderRecPoints();renderRecMaps();renderRecRequired();resetRecommendation();
- });
+ };
+ $('recPoints').querySelectorAll('button').forEach(b=>b.onclick=()=>selectPoint(b.dataset.recPoint));
+ if(toggleChartUI('recPoints','recUnlockedChart','recPointChartToggle',recPrefs.pointChart))renderCoordinateChart('recUnlockedChart',m,p=>({active:enabled.has(p.code)}),selectPoint);
 }
 function renderRecFields(){
  for(const [id,k] of REC_FIELDS)$(id).value=recPrefs[k];
@@ -14593,6 +15524,8 @@ function initRecommendation(){
  $('recRequiredMap').innerHTML=$('recPointMap').innerHTML;
  $('recRequiredSettings').open=recPrefs.required.length>0;
  renderRecFields();
+ bindChartViewSwitch('recPointChartToggle',enabled=>{recPrefs.pointChart=enabled;saveRecPrefs();renderRecPoints();trackAnalytics('recommend_chart_view',{chart_context:'unlocked',chart_view:enabled?'map':'list'})});
+ bindChartViewSwitch('recRequiredChartToggle',enabled=>{recPrefs.requiredChart=enabled;saveRecPrefs();renderRecRequired();trackAnalytics('recommend_chart_view',{chart_context:'required',chart_view:enabled?'map':'list'})});
  $('recRequiredMap').onchange=e=>{if(recPrefs.required.length){renderRecRequired();return}recPrefs.requiredMap=e.target.value;saveRecPrefs();renderRecRequired()};
  $('recRequiredClear').onclick=()=>{recPrefs.required=[];saveRecPrefs();renderRecRequired();resetRecommendation()};
  for(const [id,k,min,max] of REC_FIELDS)$(id).oninput=()=>{
@@ -14615,35 +15548,39 @@ function initRecommendation(){
  $('recRun').onclick=()=>recJob?resetRecommendation('已停止試算。'):runRecommendation();
 }
 function setWorkspaceDisplay(){
- const recommending=workspaceView==='recommend';
- $('functionTabs').hidden=settings.mode!=='sub';
- $('exploreTab').classList.toggle('active',!recommending);
- $('recommendTab').classList.toggle('active',recommending);
- $('exploreTab').setAttribute('aria-pressed',String(!recommending));
- $('recommendTab').setAttribute('aria-pressed',String(recommending));
- document.querySelector('.sectors-panel').hidden=recommending;
- document.querySelector('.results-panel').hidden=recommending;
- document.querySelector('.hero-meta').hidden=recommending;
- $('recommendPanel').hidden=!recommending;
+ const recommending=workspaceView==='recommend',shipping=workspaceView==='ship',exploring=workspaceView==='explore';
+ document.documentElement.dataset.workspace=workspaceView;
+ $('functionTabs').hidden=false;$('recommendTab').hidden=settings.mode!=='sub';
+ for(const [id,on] of [['exploreTab',exploring],['recommendTab',recommending],['shipMarketTab',shipping]]){$(id).classList.toggle('active',on);$(id).setAttribute('aria-pressed',String(on))}
+ document.querySelector('.sectors-panel').hidden=!exploring;
+ document.querySelector('.results-panel').hidden=!exploring;
+ document.querySelector('.hero-meta').hidden=!exploring;
+ $('recommendPanel').hidden=!recommending;$('shipMarketPanel').hidden=!shipping;
  if(recommending){
   $('breadcrumb').textContent='潛水艇 / 航線推薦';
   $('mapname').textContent='智慧航線推薦';
   $('mapenglish').textContent='依機體性能與市場行情尋找高價航線';
   $('recScope').textContent=recCurrentScope();
+ }else if(shipping){
+  $('breadcrumb').textContent=(settings.mode==='air'?'飛空艇':'潛水艇')+' / 船裝行情';
+  $('mapname').textContent='船裝行情';
+  $('mapenglish').textContent='船裝零件市場行情';
+  renderShipControls();renderShipMarket();
  }
 }
 function switchWorkspace(view){
  if(view==='recommend'&&settings.mode!=='sub')return;
  if(workspaceView===view)return;
- rememberVoyageScroll();workspaceView=view;
+ rememberVoyageScroll();
+ if(loading){++requestToken;activeAbort?.abort();loading=false;$('refresh').textContent='更新行情'}
+ if(recJob)resetRecommendation('已停止試算。');
+ cancelShipMarket();workspaceView=view;
  if(view==='recommend'){
-  // 停止看不見的手動查價；保留已完成的共享快取。
-  if(loading){++requestToken;activeAbort?.abort();loading=false;$('refresh').textContent='更新行情'}
-  setWorkspaceDisplay();
-  trackRecommendation('recommend_view',recommendationConditions(recPrefs));
+  setWorkspaceDisplay();trackRecommendation('recommend_view',recommendationConditions(recPrefs));
+ }else if(view==='ship'){
+  setWorkspaceDisplay();refreshShipMarket();trackAnalytics('ship_market_view');
  }else{
-  if(recJob)resetRecommendation('已停止試算。');
-  setWorkspaceDisplay();renderMap();refresh();
+  renderMap();setWorkspaceDisplay();refresh();
  }
  saveVoyageHistory();
 }
@@ -14879,17 +15816,96 @@ function applyRecommendation(i){
  workspaceView='explore';renderNav();setWorkspaceDisplay();renderMap();persistPreferences();saveVoyageHistory();refresh();
  trackAnalytics('route_select',{route_enabled:'yes'});
  trackRecommendation('recommend_apply',recommendationRouteParams(r,i,p),recResultContext.scope);
- $('sectorGrid').scrollIntoView({behavior:'smooth',block:'center'});
+ sectorSelectionElement().scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// 船裝行情：全列當前船型的成品零件，沿用既有行情驗證、快取和同意制統計。
+const shipState={sub:{slot:'all',variant:'all',sort:'series:asc',query:''},air:{slot:'all',variant:'all',sort:'series:asc',query:''}};
+const shipSlots={sub:['船體','船尾','船首','艦橋'],air:['船體','艤裝','船首','船尾']};
+let shipJob=null,shipSerial=0,shipDisplayedMode=null;
+const shipParts=(mode=settings.mode)=>mode==='air'?db.airshipParts:db.submarineParts;
+const shipIds=()=>shipParts().map(p=>p.itemId);
+const shipCurrent=()=>shipState[settings.mode];
+function renderShipControls(){
+ const air=settings.mode==='air',st=shipCurrent();
+ shipDisplayedMode=settings.mode;
+ $('shipSlot').innerHTML='<option value="all">全部部位</option>'+shipSlots[settings.mode].map((name,i)=>'<option value="'+i+'">'+name+'</option>').join('');
+ $('shipSlot').value=st.slot;$('shipVariant').hidden=air;$('shipVariant').value=st.variant;$('shipSort').value=st.sort;$('shipSearch').value=st.query;
+}
+function renderShipPartCode(p){
+ const code=String(p.series)+(p.modified?'+':'');
+ const cells=Array.from({length:4},(_,i)=>'<span class="'+(i===p.slot?'code-active':'code-empty')+'" aria-hidden="true">'+(i===p.slot?escapeHTML(code):'-')+'</span>').join('');
+ return '<span class="ship-part-code" role="img" aria-label="'+escapeHTML(Array.from({length:4},(_,i)=>i===p.slot?code:'-').join(' '))+'">'+cells+'</span>';
+}
+function renderShipMarket(){
+ if(workspaceView!=='ship'||shipDisplayedMode!==settings.mode)return;
+ const st=shipCurrent(),parts=shipParts(),scope=settings.world;
+ const shipQuotes=marketRead(scope,shipIds());
+ $('shipMarketScope').textContent=worldName(scope)==='—'?String(scope):worldName(scope);
+ const q=st.query.trim().toLocaleLowerCase(),visible=parts.filter(p=>(st.slot==='all'||p.slot===Number(st.slot))&&(settings.mode==='air'||st.variant==='all'||p.modified===(st.variant==='modified'))&&(!q||[p.name,p.wikiName,p.itemId].some(x=>String(x).toLocaleLowerCase().includes(q))));
+ const [metric,direction]=st.sort.split(':');const bySlot=(a,b)=>a.slot-b.slot||Number(a.modified)-Number(b.modified)||a.series-b.series;
+ visible.sort((a,b)=>{
+  if(metric==='series'){
+   // 以配裝碼的級別分組，普通型 1–5 後接改型 1+–5+；反向只反轉級別組，組內維持配裝碼部位順序。
+   const group=Number(a.modified)-Number(b.modified)||a.series-b.series;
+   return (direction==='desc'?-group:group)||a.slot-b.slot;
+  }
+  if(metric==='slot')return bySlot(a,b);
+  if(metric==='name')return a.name.localeCompare(b.name,'zh-Hant');
+  const x=shipQuotes.get(a.itemId)?.[metric],y=shipQuotes.get(b.itemId)?.[metric];
+  if(x==null||y==null)return x==null&&y==null?bySlot(a,b):x==null?1:-1;
+  return (direction==='asc'?x-y:y-x)||bySlot(a,b);
+ });
+ $('shipLoot').innerHTML=visible.length?visible.map(p=>{
+  const quote=shipQuotes.get(p.itemId)||{},item={...p,id:p.itemId,trade:true,marketPriceAvailable:[quote.min,quote.avg].some(v=>Number.isFinite(v)&&v>0)};
+  return '<tr><td><span class="item-label">'+renderItemName(item)+'</span></td><td>'+renderShipPartCode(p)+'</td><td class="number '+(quote.min!=null?'price':'dim')+'">'+marketCell(quote,'min',true)+'</td><td class="number">'+marketCell(quote,'avg',true)+'</td><td class="number">'+marketCell(quote,'vol',true)+'</td><td>'+marketCell(quote,'world',true)+'</td></tr>';
+ }).join(''):'<tr><td colspan="6" class="empty">沒有符合篩選條件的零件。</td></tr>';
+ $('shipRowCount').textContent='顯示 '+visible.length+' / '+parts.length+' 件船裝';
+ const stats=marketStats(scope,shipIds());
+ $('shipLastQuery').textContent=stats.latest?'取得時間 '+marketTimeText(stats.latest)+(stats.earliest!==null&&stats.latest-stats.earliest>60000?'（部分較早快取）':''):'尚未查詢';
+}
+function shipStatus(message,error=false){$('shipStatus').textContent=message;$('shipStatus').classList.toggle('error',error)}
+function cancelShipMarket(){if(shipJob){++shipSerial;shipJob.abort();shipJob=null}$('shipRefresh').textContent='更新行情'}
+function shipMarketDone(scope,ids,r,force){
+ const st=marketStats(scope,ids),notes=[];
+ if(r.updated)notes.push('完成・'+r.updated+' 筆更新');else if(st.known)notes.push('已沿用 '+st.known+' 筆快取');
+ if(r.limited)notes.push('Universalis 限流中，約 '+marketRateSeconds()+' 秒後再試');
+ if(r.failed)notes.push(r.failed+' 筆更新失敗');if(r.retryFailed)notes.push('行情驗證失敗');
+ if(st.anomalous)notes.push(st.anomalous+' 筆資料異常');if(st.unverified)notes.push(st.unverified+' 筆成交統計待驗證');
+ if(st.empty)notes.push(st.empty+' 筆無行情');if(st.unqueried)notes.push(st.unqueried+' 筆尚無結果');
+ if(st.failedOld)notes.push(st.failedOld+' 筆保留舊行情');
+ if(force&&!r.attempted&&!r.limited){const seconds=marketWaitSeconds(scope,ids);if(seconds)notes.push('約 '+seconds+' 秒後可再次更新')}
+ if(!notes.length)notes.push('尚無可用行情');shipStatus(notes.join(' · '),!!(r.failed||r.retryFailed||r.limited||st.anomalous||st.unverified||st.unqueried));
+}
+async function refreshShipMarket(force=false){
+ cancelShipMarket();if(workspaceView!=='ship')return;
+ const token=++shipSerial,scope=settings.world,ids=shipIds(),policy=force?'manual':'auto';
+ renderShipMarket();
+ if(!ids.some(id=>marketNeeds(scope,id,policy))){shipMarketDone(scope,ids,marketReport(),force);return}
+ const controller=new AbortController();shipJob=controller;$('shipRefresh').textContent='停止查詢';shipStatus('查詢行情中…');
+ const timeout=setTimeout(()=>controller.abort(),120000);
+ try{
+  const report=await querySharedMarket(scope,ids,policy,controller.signal,(done,total,r,message)=>{if(token!==shipSerial)return;renderShipMarket();shipStatus(message||'查詢中 '+done+' / '+total)});
+  if(token!==shipSerial)return;renderShipMarket();shipMarketDone(scope,ids,report,force);
+ }catch(err){if(token===shipSerial){renderShipMarket();shipStatus(err.name==='AbortError'?'已停止或逾時，保留已取得行情':'查價失敗，保留已取得行情',true)}}
+ finally{clearTimeout(timeout);if(token===shipSerial){shipJob=null;$('shipRefresh').textContent='更新行情'}}
+}
+function initShipMarket(){
+ $('shipMarketTab').onclick=()=>switchWorkspace('ship');
+ $('shipSearch').oninput=e=>{shipCurrent().query=e.target.value;renderShipMarket()};
+ for(const [id,k] of [['shipSlot','slot'],['shipVariant','variant'],['shipSort','sort']])$(id).onchange=e=>{shipCurrent()[k]=e.target.value;renderShipMarket();trackAnalytics('ship_market_filter',{filter_type:k,option_value:e.target.value})};
+ $('shipRefresh').onclick=()=>{if(shipJob){shipJob.abort();return}trackAnalytics('ship_market_refresh',{market_item_count:shipIds().length});refreshShipMarket(true)};
 }
 
 async function init(){
  try{db=JSON.parse(document.getElementById('voyage-data').textContent);}
  catch(e){status('無法載入航行資料，請重新整理',true);return}
- restorePreferences();marketLoadScope(settings.world);initRecommendation();
+ restorePreferences();marketLoadScope(settings.world);initRecommendation();initShipMarket();
  $('world').innerHTML=worlds.map(w=>'<option value="'+w.id+'">'+w.name+'</option>').join('');$('world').value=settings.world;
- $('world').onchange=e=>{flushAnalytics();settings.world=e.target.value;settings.page=1;persistPreferences();if(workspaceView==='recommend'||recJob||recResultContext)resetRecommendation('行情範圍已變更，請重新試算。');if(workspaceView==='recommend')$('recScope').textContent=recCurrentScope();else refresh();trackAnalytics('market_world_select')};
- document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>switchMap(lastMaps[b.dataset.mode]));
+ $('world').onchange=e=>{flushAnalytics();settings.world=e.target.value;settings.page=1;persistPreferences();if(workspaceView==='recommend'||recJob||recResultContext)resetRecommendation('行情範圍已變更，請重新試算。');if(workspaceView==='recommend')$('recScope').textContent=recCurrentScope();else if(workspaceView==='ship')refreshShipMarket();else refresh();trackAnalytics('market_world_select')};
+ document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>switchMap(lastMaps[b.dataset.mode],true));
  $('allsectors').onclick=()=>switchSector('all');$('routeToggle').onclick=toggleRoute;
+ bindChartViewSwitch('sectorChartToggle',enabled=>{sectorChartEnabled=enabled;renderSectorChart(map(),sector(),settings.route?bestRoute(map(),selectedSectors()):null);persistPreferences();trackAnalytics('sector_chart_view',{chart_view:enabled?'map':'list'})});
  $('clearRoute').onclick=()=>{if(!settings.routeCodes.length)return;cancelAnalytics('route');settings.routeCodes=[];resetView();saveVoyageHistory(true);trackAnalytics('route_clear')};
  $('routeSpeed').oninput=e=>{settings.routeSpeeds[map().type]=e.target.value;buildState.applied=null;routeResult();if(!$('buildDetails').hidden&&$('buildDetails').open)renderBuild();persistPreferences();const speed=intText(e.target.value,1,9999,null);if(speed!=null)queueAnalytics('speed','route_speed_set',{ship_speed:Number(speed)});else cancelAnalytics('speed')};
  for(const [id,k] of buildBinding){const el=$(id);el[el.tagName==='INPUT'?'oninput':'onchange']=e=>updateBuildInput(k,e.target.value)}
@@ -14906,7 +15922,7 @@ async function init(){
   if(market&&/^\d+$/.test(market.dataset.marketItem))trackAnalytics('item_market_click',{game_item_id:market.dataset.marketItem});
   else if(wiki&&/^\d+$/.test(wiki.dataset.wikiItem))trackAnalytics('item_wiki_click',{game_item_id:wiki.dataset.wikiItem});
  };
- for(const area of [$('loot'),$('recResults')]){
+ for(const area of [$('loot'),$('recResults'),$('shipLoot')]){
   area.addEventListener('click',e=>{const copy=e.target.closest('button[data-copy-item]');if(copy)copyItemName(copy);else itemLink(e)});
   area.addEventListener('auxclick',e=>{if(e.button===1)itemLink(e)});
  }
@@ -14923,7 +15939,7 @@ async function init(){
    dialog.addEventListener('click',e=>{if(outsidePress&&isBackdrop(e))dialog.close();outsidePress=false});
    dialog.addEventListener('close',()=>{outsidePress=false});
  }
- initVoyageHistory();renderNav();renderMap();setWorkspaceDisplay();persistPreferences();initAnalytics();if(workspaceView==='explore')refresh();
+ initVoyageHistory();renderNav();renderMap();setWorkspaceDisplay();persistPreferences();initAnalytics();if(workspaceView==='explore')refresh();else if(workspaceView==='ship')refreshShipMarket();
 }
 init();
 
